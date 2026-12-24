@@ -1,6 +1,5 @@
 +++
 title = "rust 实现线性数据结构"
-author = ["李伟"]
 date = 2025-05-20T10:12:00+08:00
 aliases = ["/blog/data-struct-rust-base/"]
 tags = ["rust"]
