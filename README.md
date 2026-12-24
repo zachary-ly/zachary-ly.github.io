@@ -23,7 +23,7 @@ http://localhost:1313
 
 编辑 `hugo.yaml`：
 
-- `baseURL`：改成你的正式域名（部署到 GitHub Pages 时，workflow 会自动用 Pages 的地址覆盖它）
+- `baseURL`：正式域名，当前是 `https://fe.rustic.org.cn/`。换域名时同时改这里和 GitHub 仓库 Settings → Pages 里的自定义域名
 - `title`：改成你的博客标题
 - `params.author`：改成你的名字
 - `params.profileMode.title` / `subtitle`：首页大标题和简介

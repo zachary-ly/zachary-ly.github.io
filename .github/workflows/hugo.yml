@@ -42,9 +42,9 @@ jobs:
           extended: true
 
       - name: Build
-        # Use the real Pages URL (custom domain or <user>.github.io/<repo>/) so RSS,
-        # canonical links and social-card image URLs are absolute and correct.
-        run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+        # baseURL comes from hugo.yaml (https://fe.rustic.org.cn/). The Pages-provided
+        # base_url reported http:// for the custom domain, so it is not used here.
+        run: hugo --minify
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
