@@ -1,0 +1,19 @@
+{{- define "main" }}
+<div class="game-over">
+  <p class="go-code">ERROR 404</p>
+  <h1 class="go-title">GAME OVER</h1>
+  <p class="go-sub">这一关不存在，或者已经被移走了。</p>
+  <p class="go-continue">CONTINUE? <span class="go-count">9</span></p>
+  <div class="go-actions">
+    <a class="px-btn" href="{{ site.Home.RelPermalink }}">▶ YES · 回到首页</a>
+    <a class="px-btn px-btn-alt" href="{{ "posts/" | relURL }}">文章列表</a>
+  </div>
+</div>
+<script>
+  (function () {
+    var el = document.querySelector('.go-count'); var n = 9;
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var t = setInterval(function () { n = n > 0 ? n - 1 : 9; el.textContent = n; }, 1000);
+  })();
+</script>
+{{- end }}

@@ -1,0 +1,9 @@
+{{- /* lvnote: same as PaperMod's index.json, but with a local variable instead of .Scratch,
+       which accumulated duplicate entries across `hugo server` rebuilds. */ -}}
+{{- $index := slice -}}
+{{- range site.RegularPages -}}
+    {{- if and (not .Params.searchHidden) (ne .Layout `archives`) (ne .Layout `search`) }}
+    {{- $index = $index | append (dict "title" .Title "content" .Plain "permalink" .Permalink "summary" .Summary) -}}
+    {{- end }}
+{{- end -}}
+{{- $index | jsonify -}}

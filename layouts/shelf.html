@@ -1,0 +1,50 @@
+{{- /*
+  Shelf as an RPG inventory. Front matter:
+    layout: shelf
+    items:
+      - name: "Designing Data-Intensive Applications"
+        kind: book          # book | tool | article | podcast | resource (anything else shows as "item")
+        url: "https://..."  # optional
+        note: "一句话说明"     # optional
+        status: done        # done | doing | todo (optional)
+  The page body (markdown) is shown above the grid.
+*/ -}}
+{{- define "main" }}
+{{- $icons := dict "book" "▤" "tool" "⚒" "article" "✎" "podcast" "♫" "resource" "◆" }}
+{{- $labels := dict "done" "已通关" "doing" "进行中" "todo" "待解锁" }}
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . | markdownify }}</div>{{ end }}
+</header>
+
+{{- with .Content }}
+<div class="post-content md-content inventory-intro">{{ . }}</div>
+{{- end }}
+
+{{- $items := .Params.items | default slice }}
+<section class="inventory" aria-label="inventory">
+  <header class="inventory-head">
+    <span>INVENTORY</span>
+    <span>{{ printf "%02d" (len $items) }} / {{ printf "%02d" (math.Max 16 (mul (math.Ceil (div (float (len $items)) 4)) 4) | int) }}</span>
+  </header>
+  <div class="inventory-grid">
+    {{- range $items }}
+    {{- $kind := .kind | default "item" }}
+    {{- if .url }}
+    <a class="slot slot--{{ $kind }}" href="{{ .url }}" rel="noopener">
+    {{- else }}
+    <div class="slot slot--{{ $kind }}">
+    {{- end }}
+      <span class="slot-icon" aria-hidden="true">{{ index $icons $kind | default "✦" }}</span>
+      <span class="slot-kind">{{ upper $kind }}</span>
+      <span class="slot-name">{{ .name }}</span>
+      {{- with .note }}<span class="slot-note">{{ . }}</span>{{ end }}
+      {{- with .status }}<span class="slot-status slot-status--{{ . }}">{{ index $labels . | default . }}</span>{{ end }}
+    {{- if .url }}</a>{{ else }}</div>{{ end }}
+    {{- end }}
+    {{- $empty := sub (math.Max 16 (mul (math.Ceil (div (float (len $items)) 4)) 4) | int) (len $items) }}
+    {{- range seq $empty }}{{ if gt $empty 0 }}<div class="slot slot--empty" aria-hidden="true"></div>{{ end }}{{ end }}
+  </div>
+</section>
+{{- end }}

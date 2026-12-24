@@ -1,0 +1,18 @@
+{{- /* Status badge, stack chips and repo/demo links for a project page. Context: the project page. */ -}}
+{{- $labels := dict "active" "进行中" "maintained" "维护中" "archived" "已归档" }}
+<div class="project-meta">
+  {{- with .Params.status }}
+  <span class="project-status project-status--{{ . }}">{{ index $labels . | default . }}</span>
+  {{- end }}
+  {{- with .Params.stack }}
+  <ul class="project-stack">
+    {{- range . }}<li>{{ . }}</li>{{ end }}
+  </ul>
+  {{- end }}
+  {{- if or .Params.repo .Params.demo }}
+  <span class="project-links">
+    {{- with .Params.repo }}<a href="{{ . }}" target="_blank" rel="noopener">Source ↗</a>{{ end }}
+    {{- with .Params.demo }}<a href="{{ . | relURL }}"{{ if strings.HasPrefix . "http" }} target="_blank" rel="noopener"{{ end }}>Demo ↗</a>{{ end }}
+  </span>
+  {{- end }}
+</div>

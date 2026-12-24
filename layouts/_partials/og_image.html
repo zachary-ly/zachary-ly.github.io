@@ -1,0 +1,85 @@
+{{- /*
+  Pixel-art social card (1200x630), generated at build time.
+  Base art: assets/images/og-base.png (scripts/make-og-base.py)
+  Font:     assets/fonts/fusion-pixel-12px-zh_hans-subset.ttf (scripts/subset-fonts.py)
+  Returns a dict shaped like PaperMod's get-page-images entries, or nil.
+*/ -}}
+{{- $base := resources.Get "images/og-base.png" }}
+{{- $font := resources.Get "fonts/fusion-pixel-12px-zh_hans-subset.ttf" }}
+{{- $out := false }}
+{{- if and $base $font }}
+
+  {{- /* ---- text ---- */}}
+  {{- $title := .Title | default site.Title | plainify | htmlUnescape }}
+  {{- $eyebrow := "" }}
+  {{- $meta := "" }}
+  {{- if .IsHome }}
+    {{- $title = site.Title }}
+    {{- $eyebrow = "/ 001 // PLAYER SELECT" }}
+    {{- $meta = site.Params.description | default "" }}
+  {{- else if .IsPage }}
+    {{- $eyebrow = printf "/ %s // %s" (upper (.Section | default "page")) (.Date.Format "2006.01.02") }}
+    {{- $tags := slice }}
+    {{- range first 3 (.GetTerms "tags") }}{{ $tags = $tags | append (printf "#%s" .LinkTitle) }}{{ end }}
+    {{- $meta = delimit ($tags | append (printf "%d MIN READ" .ReadingTime)) " · " }}
+  {{- else }}
+    {{- $eyebrow = printf "/ %s" (upper (.Kind)) }}
+    {{- $meta = .Description | default site.Params.description | default "" }}
+  {{- end }}
+
+  {{- /* ---- wrap the title: CJK/full-width ≈ 1em, everything else ≈ 0.5em ---- */}}
+  {{- $wide := `[\p{Han}\x{3000}-\x{303f}\x{ff00}-\x{ffef}]` }}
+  {{- $tokens := findRE (printf `%s|[^\s\p{Han}\x{3000}-\x{303f}\x{ff00}-\x{ffef}]+|\s+` $wide) $title }}
+  {{- $total := 0.0 }}
+  {{- range $tokens }}{{ $total = add $total (cond (findRE $wide .) 1.0 (mul 0.5 (float (strings.RuneCount .)))) }}{{ end }}
+  {{- $maxPx := 820.0 }}
+  {{- $size := cond (le (mul $total 72) (mul $maxPx 2)) 72 48 }}
+  {{- $maxEm := div $maxPx (float $size) }}
+  {{- $lines := slice }}
+  {{- $cur := "" }}
+  {{- $w := 0.0 }}
+  {{- range $tokens }}
+    {{- $tw := cond (findRE $wide .) 1.0 (mul 0.5 (float (strings.RuneCount .))) }}
+    {{- $isSpace := findRE `^\s+$` . }}
+    {{- /* closing punctuation never starts a line */}}
+    {{- $closing := findRE `^[，。、；：！？）》」』】〕,.;:!?)\]]` . }}
+    {{- if and (gt (add $w $tw) $maxEm) (ne (trim $cur " ") "") (not $closing) }}
+      {{- $lines = $lines | append (trim $cur " ") }}
+      {{- $cur = cond $isSpace "" . }}
+      {{- $w = cond $isSpace 0.0 $tw }}
+    {{- else }}
+      {{- $cur = printf "%s%s" $cur . }}
+      {{- $w = add $w $tw }}
+    {{- end }}
+  {{- end }}
+  {{- with trim $cur " " }}{{ $lines = $lines | append . }}{{ end }}
+  {{- $maxLines := cond (eq $size 72) 2 4 }}
+  {{- if gt (len $lines) $maxLines }}
+    {{- $lines = first $maxLines $lines }}
+    {{- $last := index $lines (sub $maxLines 1) }}
+    {{- $lines = (first (sub $maxLines 1) $lines) | append (printf "%s…" (substr $last 0 (sub (strings.RuneCount $last) 1))) }}
+  {{- end }}
+  {{- $titleText := delimit $lines "\n" }}
+  {{- $metaText := $meta | truncate 60 "…" }}
+
+  {{- /* ---- compose ---- */}}
+  {{- $filters := slice }}
+  {{- with partial "pixel_avatar.html" (dict "grid" 48 "size" 192) }}
+    {{- $filters = $filters | append (images.Overlay . 940 300) }}
+  {{- end }}
+  {{- $px := dict "font" $font }}
+  {{- $filters = $filters | append
+      (images.Text (upper site.Title) (merge $px (dict "size" 24 "x" 60 "y" 50 "color" "#ff6a1f")))
+      (images.Text "PRESS START" (merge $px (dict "size" 24 "x" 1140 "y" 50 "color" "#7fe3b2" "alignx" "right")))
+      (images.Text $eyebrow (merge $px (dict "size" 24 "x" 84 "y" 110 "color" "#7fe3b2")))
+      (images.Text $titleText (merge $px (dict "size" $size "x" 66 "y" 166 "color" "#b8461a" "linespacing" 8)))
+      (images.Text $titleText (merge $px (dict "size" $size "x" 60 "y" 160 "color" "#ffd166" "linespacing" 8)))
+  }}
+  {{- with $metaText }}
+    {{- $filters = $filters | append (images.Text . (merge $px (dict "size" 24 "x" 60 "y" 480 "color" "#f7edd3"))) }}
+  {{- end }}
+  {{- $img := $base.Filter $filters }}
+  {{- $img = $img | resources.Copy (printf "og/%s.png" (md5 (printf "%s|%s|%s|%s" .RelPermalink $titleText $eyebrow $metaText))) }}
+  {{- $out = dict "Image" $img "RelPermalink" $img.RelPermalink "Permalink" $img.Permalink }}
+{{- end }}
+{{- return $out }}

@@ -1,0 +1,133 @@
+{{- /*
+  Arcade "title screen" home. Overrides PaperMod's index_profile.html.
+  Reads site.Params.profileMode (title, subtitle, image, buttons) and site.Params.arcade (class, skills).
+*/ -}}
+{{- $pm := site.Params.profileMode }}
+{{- $arcade := site.Params.arcade | default dict }}
+{{- $posts := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- $words := 0 }}
+{{- range $posts }}{{ $words = add $words .WordCount }}{{ end }}
+{{- $tags := site.Taxonomies.tags }}
+{{- $days := 0 }}
+{{- with $posts.ByDate }}
+  {{- $first := index . 0 }}
+  {{- $days = div (sub now.Unix $first.Date.Unix) 86400 }}
+{{- end }}
+{{- $wordsLabel := cond (ge $words 1000) (printf "%.1fK" (div (float $words) 1000)) (string $words) }}
+
+<div class="arcade-home">
+
+  <div class="hud" aria-label="site stats">
+    <span class="hud-item hud-player">1P <b>{{ site.Params.author | default site.Title }}</b></span>
+    <span class="hud-item">POSTS <b>{{ printf "%02d" (len $posts) }}</b></span>
+    <span class="hud-item">TAGS <b>{{ printf "%02d" (len $tags) }}</b></span>
+    <span class="hud-item">WORDS <b>{{ $wordsLabel }}</b></span>
+    <span class="hud-item hud-days">DAYS <b>{{ $days }}</b></span>
+    <span class="hud-item hud-online"><i class="hud-dot"></i>ONLINE</span>
+  </div>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">/ 001 // PLAYER SELECT</p>
+      <h1 class="hero-title">{{ $pm.title | default site.Title | markdownify }}</h1>
+      {{- with $arcade.class }}
+      <p class="hero-class">CLASS: <b>{{ . }}</b></p>
+      {{- end }}
+      {{- with $pm.subtitle }}
+      <p class="hero-sub">{{ . | markdownify }}</p>
+      {{- end }}
+      {{- with $pm.buttons }}
+      <div class="hero-buttons">
+        {{- range . }}
+        <a class="px-btn" href="{{ trim .url " " | relURL }}">{{ .name }}</a>
+        {{- end }}
+      </div>
+      {{- end }}
+      <p class="press-start"><span>▶</span> PRESS START</p>
+    </div>
+
+    <div class="hero-card" aria-hidden="true">
+      <div class="card-screen">
+        <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span><span class="star s4"></span>
+        {{- with partial "pixel_avatar.html" (dict "grid" 48 "size" 288) }}
+        <img class="card-avatar" src="{{ .RelPermalink }}" alt="" width="144" height="144" draggable="false">
+        {{- else }}{{ with $pm.imageUrl }}
+        <img class="card-avatar" src="{{ . | relURL }}" alt="" width="144" height="144" draggable="false">
+        {{- end }}
+        {{- end }}
+        <div class="card-floor"></div>
+      </div>
+      <div class="card-name">{{ site.Params.author | default site.Title }} <span>LV.{{ add (div $days 365) 1 }}</span></div>
+      {{- with $arcade.skills }}
+      <ul class="card-skills">
+        {{- range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+      {{- end }}
+    </div>
+  </section>
+
+  {{- if $tags }}
+  <div class="ticker" aria-label="tags">
+    <div class="ticker-track">
+      {{- /* two identical halves so translateX(-50%) loops seamlessly; repeat short lists to fill the width */ -}}
+      {{- $reps := cond (lt (len $tags) 8) 3 1 }}
+      {{- range $half := seq 2 }}
+      {{- range seq $reps }}
+      {{- range $name, $_ := $tags }}
+      {{- with site.GetPage (printf "/tags/%s" $name) }}
+      <a href="{{ .RelPermalink }}"{{ if eq $half 2 }} tabindex="-1" aria-hidden="true"{{ end }}>#{{ .LinkTitle }}</a><span aria-hidden="true">★</span>
+      {{- end }}
+      {{- end }}
+      {{- end }}
+      {{- end }}
+    </div>
+  </div>
+  {{- end }}
+
+  {{- with first 4 $posts.ByDate.Reverse }}
+  <section class="home-section">
+    <header class="section-head">
+      <h2>/ 002 // LATEST QUESTS</h2>
+      <a href="{{ "posts/" | relURL }}">VIEW ALL ▶</a>
+    </header>
+    <div class="quest-grid">
+      {{- range $i, $p := . }}
+      <a class="quest" href="{{ $p.RelPermalink }}">
+        <span class="quest-no">{{ printf "%02d" (add $i 1) }}</span>
+        <span class="quest-date">{{ $p.Date.Format "2006.01.02" }}</span>
+        <span class="quest-title">{{ $p.Title }}</span>
+        <span class="quest-sum">{{ partial "clean_summary.html" (dict "page" $p "len" 72) }}</span>
+        <span class="quest-meta">
+          {{- range first 3 ($p.GetTerms "tags") }}<i>#{{ .LinkTitle }}</i>{{ end -}}
+          <em>{{ $p.ReadingTime }} MIN</em>
+        </span>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with (site.GetPage "/projects") }}
+  {{- with first 3 .RegularPages.ByWeight }}
+  <section class="home-section">
+    <header class="section-head">
+      <h2>/ 003 // LOOT · PROJECTS</h2>
+      <a href="{{ "projects/" | relURL }}">VIEW ALL ▶</a>
+    </header>
+    <div class="loot-grid">
+      {{- range . }}
+      <a class="loot" href="{{ .RelPermalink }}">
+        <span class="loot-badge">{{ cond (eq .Params.status "archived") "ARCHIVED" "ACTIVE" }}</span>
+        <span class="loot-title">{{ .Title }}</span>
+        <span class="loot-sum">{{ partial "clean_summary.html" (dict "page" . "len" 80) }}</span>
+        {{- with .Params.stack }}
+        <span class="loot-stack">{{ range . }}<i>{{ . }}</i>{{ end }}</span>
+        {{- end }}
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+  {{- end }}
+
+</div>

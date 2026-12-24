@@ -1,0 +1,21 @@
+{{- /*
+  Plain-text summary that skips code blocks, so list cards don't open with code.
+  Usage: partial "clean_summary.html" (dict "page" . "len" 140)
+  Priority: front matter `summary` / `description`, then a manual <!--more--> split, then content minus code.
+*/ -}}
+{{- $p := .page }}
+{{- $len := .len | default 140 }}
+{{- $text := "" }}
+{{- with or $p.Params.summary $p.Description }}
+  {{- $text = . }}
+{{- else }}
+  {{- $html := $p.Content }}
+  {{- if strings.Contains $p.RawContent "<!--more-->" }}{{ $html = $p.Summary }}{{ end }}
+  {{- $html = $html | replaceRE `(?s)<div class="code-window">.*?<!--/code-window-->` " " }}
+  {{- $html = $html | replaceRE `(?s)<pre[ >].*?</pre>` " " }}
+  {{- $html = $html | replaceRE `(?s)<table.*?</table>` " " }}
+  {{- $html = $html | replaceRE `(?s)<details.*?</details>` " " }}
+  {{- $text = $html | plainify | htmlUnescape }}
+{{- end }}
+{{- $text = $text | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
+{{- truncate $len "…" $text -}}

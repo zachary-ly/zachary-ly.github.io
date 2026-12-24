@@ -1,0 +1,19 @@
+{{- /*
+  Pixel-art version of the profile image, built at compile time:
+  downscale (Box) -> dither to the site palette -> upscale with NearestNeighbor.
+  Usage: partial "pixel_avatar.html" (dict "grid" 48 "size" 192)  -> returns an image resource (or nil)
+*/ -}}
+{{- $grid := .grid | default 48 }}
+{{- $size := .size | default 192 }}
+{{- $strength := 0.3 }}{{ if isset . "strength" }}{{ $strength = .strength }}{{ end }}
+{{- $out := false }}
+{{- with resources.Get "images/avatar.png" }}
+  {{- $palette := slice
+      "#0b0a12" "#1f1c3a" "#4a4775" "#3a2216" "#6b3f26" "#b9864f" "#d8b277" "#f7edd3"
+      "#fffaf0" "#b8461a" "#ff6a1f" "#ffd166" "#e5482f" "#7fe3b2" "#2c8c84" "#3a6ad4"
+      "#efb455" "#e09a45" "#f6d3a8" "#d9a77c" "#8a5a34" "#2a1a12" }}
+  {{- $small := .Resize (printf "%dx%d Box png" $grid $grid) }}
+  {{- $small = $small.Filter (images.Dither (dict "colors" $palette "method" "Atkinson" "strength" $strength)) }}
+  {{- $out = $small.Resize (printf "%dx%d NearestNeighbor png" $size $size) }}
+{{- end }}
+{{- return $out }}

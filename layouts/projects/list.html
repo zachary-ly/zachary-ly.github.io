@@ -1,0 +1,34 @@
+{{- define "main" }}
+
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <div class="post-description">{{ . | markdownify }}</div>
+  {{- end }}
+</header>
+
+{{- with .Content }}
+<div class="post-content md-content">{{ . }}</div>
+{{- end }}
+
+<div class="project-grid">
+  {{- range .RegularPages.ByWeight }}
+  <article class="post-entry project-card">
+    <header class="entry-header">
+      <h2>{{ .Title }}</h2>
+    </header>
+    {{- with .Summary }}
+    <div class="entry-content">
+      <p>{{ . | plainify | htmlUnescape }}</p>
+    </div>
+    {{- end }}
+    <footer class="entry-footer">
+      {{- partial "project_meta.html" . }}
+    </footer>
+    <a class="entry-link" aria-label="project link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+  </article>
+  {{- end }}
+</div>
+
+{{- end }}

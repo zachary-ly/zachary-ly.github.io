@@ -1,0 +1,57 @@
+{{- /*
+  About as a "character profile". Front matter:
+    layout: about
+    timeline:            # optional, newest last
+      - year: "2019"
+        title: "第一份工作"
+        note: "一句话说明"  # optional
+  Skills come from site.Params.arcade.skills; the page body is shown as the bio.
+*/ -}}
+{{- define "main" }}
+{{- $pm := site.Params.profileMode }}
+{{- $arcade := site.Params.arcade | default dict }}
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+</header>
+
+<section class="profile-sheet">
+  <div class="sheet-portrait">
+    {{- with partial "pixel_avatar.html" (dict "grid" 48 "size" 288) }}
+    <img src="{{ .RelPermalink }}" alt="{{ $pm.imageTitle | default "avatar" }}" width="144" height="144">
+    {{- end }}
+  </div>
+  <dl class="sheet-stats">
+    <div><dt>NAME</dt><dd>{{ site.Params.author | default site.Title }}</dd></div>
+    {{- with $arcade.class }}<div><dt>CLASS</dt><dd>{{ . }}</dd></div>{{ end }}
+    <div><dt>HOME</dt><dd>{{ site.Title }}</dd></div>
+    <div><dt>STATUS</dt><dd class="sheet-online">● ONLINE</dd></div>
+  </dl>
+</section>
+
+{{- with .Content }}
+<h2 class="sheet-title">/ BIO</h2>
+<div class="post-content md-content">{{ . }}</div>
+{{- end }}
+
+{{- with $arcade.skills }}
+<h2 class="sheet-title">/ SKILL TREE</h2>
+<ul class="skill-tree">
+  {{- range . }}<li>{{ . }}</li>{{ end }}
+</ul>
+{{- end }}
+
+{{- with .Params.timeline }}
+<h2 class="sheet-title">/ WORLD MAP</h2>
+<ol class="world-map">
+  {{- range $i, $e := . }}
+  <li class="stage">
+    <span class="stage-no">{{ printf "%d-%d" (add (div $i 4) 1) (add (mod $i 4) 1) }}</span>
+    <span class="stage-year">{{ $e.year }}</span>
+    <span class="stage-title">{{ $e.title }}</span>
+    {{- with $e.note }}<span class="stage-note">{{ . }}</span>{{ end }}
+  </li>
+  {{- end }}
+</ol>
+{{- end }}
+{{- end }}

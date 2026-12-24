@@ -1,0 +1,9 @@
+{{- /* Wrap highlighted code in a pixel "terminal window" with a title bar.
+       The language label and line numbers are drawn by CSS (attr / counters), so they stay
+       out of summaries, word counts, RSS and the search index. The closing comment marks the
+       end of the block for _partials/clean_summary.html. PaperMod's copy button still finds .highlight. */ -}}
+{{- $lang := .Type | default "code" }}
+<div class="code-window">
+<div class="code-bar" data-lang="{{ $lang }}" aria-hidden="true"><i></i><i></i><i></i></div>
+{{ (transform.HighlightCodeBlock .).Wrapped }}
+</div><!--/code-window-->
