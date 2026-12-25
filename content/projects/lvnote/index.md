@@ -7,7 +7,7 @@ status: "active"
 stack: ["Hugo", "PaperMod", "CSS"]
 repo: ""
 demo: "/"
-tags: ["hugo"]
+tags: ["Hugo"]
 ---
 
 ## 背景

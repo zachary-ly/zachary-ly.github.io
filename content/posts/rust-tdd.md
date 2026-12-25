@@ -2,7 +2,7 @@
 title = "Rust TDD 错误处理"
 date = 2025-03-13T09:34:00+08:00
 aliases = ["/blog/rust-tdd/"]
-tags = ["rust"]
+tags = ["Rust", "CLI"]
 categories = ["rust"]
 draft = false
 AUTHOR = "LW"

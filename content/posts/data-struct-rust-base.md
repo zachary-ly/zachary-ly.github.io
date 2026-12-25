@@ -2,7 +2,7 @@
 title = "rust 实现线性数据结构"
 date = 2025-05-20T10:12:00+08:00
 aliases = ["/blog/data-struct-rust-base/"]
-tags = ["rust"]
+tags = ["Rust", "数据结构"]
 categories = ["数据结构"]
 draft = false
 AUTHOR = "LW"

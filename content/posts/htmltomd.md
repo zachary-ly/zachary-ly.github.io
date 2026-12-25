@@ -2,7 +2,7 @@
 title = "HTML to Markdown 用TS实现思路"
 date = 2025-03-19T15:43:00+08:00
 aliases = ["/blog/htmltomd/"]
-tags = ["typescript"]
+tags = ["TypeScript", "设计模式"]
 categories = ["typescript"]
 draft = false
 AUTHOR = "LW"

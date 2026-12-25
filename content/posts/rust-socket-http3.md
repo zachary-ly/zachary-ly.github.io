@@ -1,8 +1,8 @@
 +++
 title = " Socket 编程"
 date = 2026-06-25T00:40:00+08:00
+tags = ["网络编程", "C", "Go"]
 draft = false
-IMAGE = "/images/pl-banner.jpg"
 AUTHOR = "LW"
 +++
 

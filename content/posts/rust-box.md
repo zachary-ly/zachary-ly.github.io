@@ -2,7 +2,7 @@
 title = "Rust:智能指针Box<T>"
 date = 2025-03-20T10:09:00+08:00
 aliases = ["/blog/rust-box/"]
-tags = ["rust"]
+tags = ["Rust", "内存管理"]
 categories = ["rust"]
 draft = false
 AUTHOR = "LW"

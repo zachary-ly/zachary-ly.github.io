@@ -2,7 +2,7 @@
 title = "摆脱CRUD-实现数据库（一）"
 date = 2025-03-14T11:54:00+08:00
 aliases = ["/blog/one-database-1/"]
-tags = ["Database"]
+tags = ["数据库"]
 categories = ["摆脱CRUD系列"]
 draft = false
 AUTHOR = "LW"

@@ -2,7 +2,7 @@
 title = "工厂方法模式"
 date = 2025-03-19T09:47:00+08:00
 aliases = ["/blog/rust-mod/"]
-tags = ["rust"]
+tags = ["Rust", "设计模式"]
 categories = ["设计模式"]
 draft = false
 AUTHOR = "LW"
