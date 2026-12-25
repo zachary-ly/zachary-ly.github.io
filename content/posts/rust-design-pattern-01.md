@@ -2,7 +2,7 @@
 title = "Rust Design Pattern 01"
 date = 2026-07-10T14:29:00+08:00
 tags = ["Rust", "设计模式", "内存管理"]
-categories = ["rust"]
+categories = ["设计模式"]
 draft = false
 AUTHOR = "LW"
 +++

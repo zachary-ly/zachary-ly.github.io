@@ -2,6 +2,7 @@
 title = " Socket 编程"
 date = 2026-06-25T00:40:00+08:00
 tags = ["网络编程", "C", "Go"]
+categories = ["后端工程"]
 draft = false
 AUTHOR = "LW"
 +++

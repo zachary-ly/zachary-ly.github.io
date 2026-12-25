@@ -421,6 +421,24 @@ body::after {
   color: var(--orange);
 }
 
+/* category chip at the head of post meta */
+.meta-cat,
+.post-meta a.meta-cat {
+  color: var(--orange);
+}
+
+.meta-cat::before {
+  content: "[";
+}
+
+.meta-cat::after {
+  content: "]";
+}
+
+.post-meta a.meta-cat:hover {
+  color: var(--red);
+}
+
 /* ---------- shared: pixel button ---------- */
 
 .px-btn {

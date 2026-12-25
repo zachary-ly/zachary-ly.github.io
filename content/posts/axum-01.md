@@ -3,7 +3,7 @@ title = "使用 axum 构建微服务（-）"
 date = 2025-04-29T17:00:00+08:00
 aliases = ["/blog/axum-01/"]
 tags = ["Rust", "axum", "微服务"]
-categories = ["rust"]
+categories = ["后端工程"]
 draft = false
 AUTHOR = "LW"
 +++

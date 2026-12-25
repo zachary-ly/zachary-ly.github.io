@@ -1,0 +1,40 @@
+{{- /* lvnote: PaperMod post_meta + category. Takes a page, or (dict "page" . "inList" true)
+       from list.html, where the whole card is a link, so the category is plain text there. */}}
+{{- $p := . }}
+{{- $inList := false }}
+{{- if reflect.IsMap . }}{{ $p = .page }}{{ $inList = .inList }}{{ end }}
+{{- $meta := slice }}
+
+{{- with $p.GetTerms "categories" }}
+  {{- $cats := slice }}
+  {{- range . }}
+    {{- if $inList }}
+      {{- $cats = $cats | append (printf "<span class=\"meta-cat\">%s</span>" .LinkTitle) }}
+    {{- else }}
+      {{- $cats = $cats | append (printf "<a class=\"meta-cat\" href=\"%s\">%s</a>" .RelPermalink .LinkTitle) }}
+    {{- end }}
+  {{- end }}
+  {{- $meta = $meta | append (delimit $cats " ") }}
+{{- end }}
+
+{{- if not $p.Date.IsZero -}}
+  {{- $meta = $meta | append (printf "<span title='%s'>%s</span>" $p.Date ($p.Date | time.Format (default ":date_long" site.Params.DateFormat))) }}
+{{- end }}
+
+{{- if ($p.Param "ShowReadingTime") -}}
+  {{- $meta = $meta | append (printf "<span>%s</span>" (i18n "read_time" $p.ReadingTime | default (printf "%d min" $p.ReadingTime))) }}
+{{- end }}
+
+{{- if ($p.Param "ShowWordCount") -}}
+  {{- $meta = $meta | append (printf "<span>%s</span>" (i18n "words" $p.WordCount | default (printf "%d words" $p.WordCount))) }}
+{{- end }}
+
+{{- if not ($p.Param "hideAuthor") -}}
+  {{- with (partial "author.html" $p) }}
+    {{- $meta = $meta | append (printf "<span>%s</span>" .) }}
+  {{- end }}
+{{- end }}
+
+{{- with $meta }}
+  {{- delimit . "&nbsp;·&nbsp;" | safeHTML -}}
+{{- end -}}

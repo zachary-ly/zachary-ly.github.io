@@ -3,7 +3,7 @@ title = "使用 栈 实现括号匹配"
 date = 2025-05-20T10:31:00+08:00
 aliases = ["/blog/par-match-with-rust/"]
 tags = ["Rust", "数据结构", "算法"]
-categories = ["数据结构"]
+categories = ["数据结构与算法"]
 draft = false
 AUTHOR = "LW"
 +++
