@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 06 关 · 让 Boss 会思考｜爸爸实操课</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#eaf8ff;font:17px/1.85 "PingFang SC",system-ui,sans-serif}
+main{width:min(900px,92%);margin:auto;padding-bottom:60px}
+nav,header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+nav{padding:18px 0;border-bottom:1px solid #29465f}
+a,b,summary{color:#22d3e6}summary{cursor:pointer}
+header{padding:36px 0}header div{flex:1 1 320px}
+figure{margin:0;flex:1 1 270px;text-align:center;font-size:14px;color:#afc9dc}
+svg{display:block;width:100%;border:1px solid #42617b;margin-bottom:8px}
+h1,h2{line-height:1.35;margin:12px 0}h1{font-size:clamp(32px,5vw,46px)}
+small{color:#ffc247;font:700 15px monospace}
+section{border-top:1px solid #29465f;padding:30px 0}
+blockquote{margin:16px 0;padding:12px 18px;background:#102a46;border-left:4px solid #ffc247}
+pre{background:#030b14;padding:16px;overflow:auto;line-height:1.55;font-size:15px;border:1px solid #29465f}
+code{font-family:Menlo,Consolas,monospace;overflow-wrap:anywhere}
+li{margin-bottom:10px}ol{padding-left:1.5em}
+@media print{body,pre,blockquote{color:black;background:white}a,b,summary,small{color:#13496c}pre{white-space:pre-wrap}h2{break-after:avoid}nav{display:none}}
+.old{border-left:4px solid #ffc247;background:#102a46}
+.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font: bold 16px monospace;color:#22d3e6}
+</style>
+<main>
+<nav><a href="lesson05.html#answer">← 第 05 关完成版</a><a href="dad-guide.html#mission-briefs">爸爸手册</a><a href="#answer">完整代码 ↓</a></nav>
+<header><div><small>第 06 关　/　父子实操课　90 分钟</small>
+<h1>让 Boss 会思考</h1>
+爸爸看红框，孩子负责躲。练到不用看文字也能说出下一招，再交换键盘。今天的机甲有两招，学会看懂它的动作，就能找到反击的机会。</div>
+<figure><svg viewBox="0 0 400 216" role="img" aria-label="长红框提示核心弹，短红框提示机甲身前的砸击">
+<g transform="translate(0 0)"><path stroke="#ffc247" d="M8 96H392"/><rect x="303" y="16" width="84" height="80" rx="6" fill="#b65320"/><rect x="313" y="27" width="64" height="58" fill="#26345f"/><circle cx="345" cy="56" r="12" fill="#22d3e6"/><rect x="70" y="64" width="19" height="32" fill="#22d3e6"/><rect x="8" y="76" width="295" height="10" fill="none" stroke="#ff526b" stroke-width="2"/><text x="12" y="32" fill="#eaf8ff" font-size="16">长框 · 核心弹，看准时机跳</text></g><g transform="translate(0 106)"><path stroke="#ffc247" d="M8 96H392"/><rect x="303" y="16" width="84" height="80" rx="6" fill="#b65320"/><rect x="313" y="27" width="64" height="58" fill="#26345f"/><circle cx="345" cy="56" r="12" fill="#22d3e6"/><rect x="259" y="64" width="19" height="32" fill="#22d3e6"/><rect x="237" y="76" width="66" height="19" fill="none" stroke="#ff526b" stroke-width="2"/><text x="12" y="32" fill="#eaf8ff" font-size="16">短框 · 砸击，向后退</text></g></svg>红色轮廓给提示，橙色实体能造成伤害。</figure></header>
+<section><small>课前　/　爸爸先练一次</small><h2>准备两种开局</h2>
+<p>在 VS Code 打开 pygamedemo，点“终端 → 新建终端”。逐行执行，关掉上一关窗口再运行下一关。缺少 pygame 时看<a href="lesson00.html">第 00 关课前准备</a>。</p>
+<pre>cd /Volumes/data/code/python/pygame/pygamedemo
+.venv/bin/python tutorial/lesson05.py
+.venv/bin/python tutorial/lesson06.py</pre>
+<p>上一关机甲落地后就停住了。完成版点一下游戏窗口，按 B 直接看机甲落地。先留在左边，等橙色小弹飞到身前约两个角色宽时按空格。第二招只砸机甲脚前，站远看它落空。按 R 回到开场，正常击落两架无人机也能进入同一场战斗。</p>
+<p>本课继续用几何图形。玩家 3 点血，机甲 6 点血。B 练习从 0 分开始，正常路线带着 20 分进入。今天用 CLEAR 和 GAME_OVER 判断胜负，结算特效留到后面。</p></section>
+<section><small>00–05 分钟　/　爸爸导航，孩子打字</small><h2>1　复制一份能运行的上一关</h2>
+<p>打开 play05.py。若上次改了波次数量，建议直接从 tutorial/lesson05.py 开始。按 ⇧⌘S 另存为项目根目录的 <code>play06.py</code>，与 main.py 同级。若已有同名练习先看进度。按 ⌘F 找 set_caption，按 Esc，只把引号里的 Neon Duo | 05 改为 Neon Duo | 06。按 ⌘S 保存，在终端运行。</p>
+<pre>.venv/bin/python play06.py</pre>
+<p><b>试跑</b>　标题末尾是 06，开局仍有两架无人机。后面黄边代码用来定位，深色代码用来输入。每节改完再保存，点终端按 ↑ 确认命令末尾是 play06.py，回车，点击游戏窗口测试，关窗再继续。</p></section>
+<section><small>05–20 分钟　/　把双方血量画出来</small><h2>2　做一个能反复练习的擂台</h2>
+<blockquote>“左边有 3 颗心，右边有 6 颗心。两根血条同样长，被打一次，哪一根少得更多？”</blockquote>
+<p>① 在 SceneState 里先给胜利和失败留两个名字。</p>
+<p>找到下面的代码，在它下方插入新代码。</p><pre class="old">    BOSS_FIGHT = auto()</pre><small>插入</small><pre><code>    CLEAR = auto()
+    GAME_OVER = auto()</code></pre>
+<p>② 在 Drone 和 Scene 之间新建 Duel 类，专门记录这场对战。class 顶格。血条满格都是 150 像素，左边每点占 50，右边每点占 25。// 表示整除。</p>
+<p>找到下面的代码，在它上方插入新代码。</p><pre class="old">class Scene:</pre><small>插入</small><pre><code>class Duel:
+    def __init__(self):
+        self.hp = 6
+        self.player_hp = 3
+        self.mode = "IDLE"
+        self.timer = 1.0
+        self.move = "SHOT"
+
+    def draw(self, canvas, font):
+        for x, hp, total, color in [(12, self.player_hp, 3, "#22D3E6"),
+                                     (472, self.hp, 6, "#F02D92")]:
+            pygame.draw.rect(canvas, "#26345F", (x, 48, 150, 10))
+            pygame.draw.rect(canvas, color, (x, 48, 150 * hp // total, 10))
+        label = font.render(self.move + " / " + self.mode, True, "#FFC247")
+        canvas.blit(label, label.get_rect(center=(320, 84)))
+
+</code></pre>
+<p>③ 在 Scene 的 __init__ 创建一场新对战。按 R 创建新场景时，血量自然回满。</p>
+<p>找到下面的代码，在它下方插入新代码。</p><pre class="old">        self.boss = None</pre><small>插入</small><pre><code>        self.duel = Duel()</code></pre>
+<p>④ 在 main 的事件循环里加 B 快捷键。elif 要和处理 F1 的 elif 对齐。原来的 R 分支保留。练习时跳过两架无人机，直接调用上一关的入场方法。</p>
+<p>找到下面的代码，在它下方插入新代码。</p><pre class="old">                debug = not debug</pre><small>插入</small><pre><code>            elif event.type == pygame.KEYDOWN and event.key == pygame.K_b:
+                player = Player()
+                scene = Scene()
+                drones = scene.drones
+                scene.remaining = 0
+                scene.transition(SceneState.BOSS_INTRO)
+                score = 0
+                explosions = []</code></pre>
+<p>⑤ 找到 main 末尾 BOSS_FIGHT 分支里原来的提示文字，只换这一行。</p>
+<p>替换下面的原代码。</p><pre class="old">            canvas.blit(font.render("R : REPLAY", True, "#EAF8FF"), (260, 42))</pre><small>改成</small><pre><code>            scene.duel.draw(canvas, font)</code></pre>
+<p><b>试跑</b>　按 B，等 1.5 秒。看到两条满血条和 SHOT / IDLE。临时把 Duel 里的 self.hp 改为 3，重跑按 B，只有右边缩短一半。恢复 6 并保存。</p></section>
+<section><small>20–35 分钟　/　交换键盘，爸爸写规则</small><h2>3　让孩子猜下一招</h2>
+<p class="flow">IDLE → TELEGRAPH → ATTACK → RECOVER → IDLE</p>
+<p>请孩子在纸上写“等待、预警、出招、恢复”。上一关的 SceneState 管整局，这四个词只管机甲当前在做什么。找到 Duel 的 draw，新增并排的 update 方法，注意 def 前四格。开头两行位置修正防止玩家穿过机甲。</p>
+<p>找到下面的代码，在它上方插入新代码。</p><pre class="old">    def draw(self, canvas, font):</pre><small>插入</small><pre><code>    def update(self, dt, body, player):
+        if player.rect.right > body.left:
+            player.rect.right = body.left
+            player.x = float(player.rect.x)
+
+        self.timer -= dt
+        if self.timer &lt;= 0:
+            if self.mode == "IDLE":
+                self.mode = "TELEGRAPH"
+                self.timer = 0.6
+            elif self.mode == "TELEGRAPH":
+                self.mode = "ATTACK"
+                self.timer = 0.18
+            elif self.mode == "ATTACK":
+                self.mode = "RECOVER"
+                self.timer = 1.0
+            else:
+                self.move = "SLAM" if self.move == "SHOT" else "SHOT"
+                self.mode = "IDLE"
+                self.timer = 0.5 if self.hp &lt;= 2 else 1.0
+
+</code></pre>
+<p>主循环先更新剧情，机甲落地后才更新战斗。这里的 if 与 scene.update 对齐。</p>
+<p>找到下面的代码，在它下方插入新代码。</p><pre class="old">        scene.update(dt)</pre><small>插入</small><pre><code>        if scene.state is SceneState.BOSS_FIGHT:
+            scene.duel.update(dt, scene.boss, player)</code></pre>
+<p><b>试跑</b>　按 B 后读出屏幕文字。第一轮 SHOT，第二轮 SLAM，之后交替。先等 1 秒，再预警 0.6 秒，出招 0.18 秒，恢复 1 秒。现在只有文字，血量不变。</p>
+<blockquote>“机甲只剩两点血后，我们缩短哪一段？哪一段要留给玩家看清楚？”</blockquote>
+<p>等待缩到 0.5 秒，红框预警仍有 0.6 秒。想看清短暂的 ATTACK，可暂时把 0.18 改成 1.0。实验后改回去。</p></section><section><small>35–50 分钟　/　孩子观察，爸爸画危险区</small><h2>4　先让招式看得见</h2>
+<p>① 在 Duel 的 __init__ 里记下预警区域、子弹横坐标和本招是否已经击中过玩家。找单独写着 SHOT 的那一行。</p>
+<p>找到下面的代码，在它下方插入新代码。</p><pre class="old">        self.move = "SHOT"</pre><small>插入</small><pre><code>        self.zone = None
+        self.bullet = None
+        self.hit_player = False</code></pre>
+<p>② 在 Duel.update 中刚进入预警时确定范围。SLAM 是身前 100 格宽的短框，SHOT 是从机甲左侧延伸到屏幕左边的长框。进入 ATTACK 时只发一次弹。</p>
+<p>找到下面的代码，在它下方插入新代码。</p><pre class="old">                self.timer = 0.6</pre><small>插入</small><pre><code>                self.hit_player = False
+                if self.move == "SLAM":
+                    self.zone = pygame.Rect(body.left - 100, GROUND_Y - 28, 100, 28)
+                else:
+                    self.zone = pygame.Rect(0, GROUND_Y - 30, body.left, 14)</code></pre><p>找到下面的代码，在它下方插入新代码。</p><pre class="old">                self.timer = 0.18</pre><small>插入</small><pre><code>                if self.move == "SHOT":
+                    self.bullet = float(body.left - 14)</code></pre>
+<p>③ 下面一块跨了两个方法。开头的 if 前面八格，接在 update 最后，与 self.timer -= dt 对齐。新的 def damage_box 前面四格，和 draw 对齐。</p>
+<p>找到下面的代码，在它上方插入新代码。</p><pre class="old">    def draw(self, canvas, font):</pre><small>插入</small><pre><code>        if self.bullet is not None:
+            self.bullet -= 240 * dt
+            if self.bullet &lt; -14:
+                self.bullet = None
+
+    def damage_box(self):
+        if self.bullet is not None:
+            return pygame.Rect(round(self.bullet), GROUND_Y - 30, 14, 14)
+        if self.move == "SLAM" and self.mode == "ATTACK":
+            return self.zone
+        return None
+
+</code></pre>
+<p>记住 bullet 存的是小弹左边的 x。每秒减 240，弹就向左飞。机甲收招时，发出去的小弹还会继续飞。damage_box 返回此刻真正危险的矩形，没危险就返回 None。</p>
+<p>④ 在同一个 Duel.draw 的开头加绘图代码。保留下方原来画血条的 for 循环。</p>
+<p>找到下面的代码，在它下方插入新代码。</p><pre class="old">    def draw(self, canvas, font):</pre><small>插入</small><pre><code>        if self.mode == "TELEGRAPH":
+            pygame.draw.rect(canvas, "#FF526B", self.zone, 2)
+        box = self.damage_box()
+        if box is not None:
+            pygame.draw.rect(canvas, "#FF7426", box)</code></pre>
+<p><b>试跑</b>　按 B，先看长红框变成向左飞的橙色方块，再看短红框变成橙色地面。此时可以故意站在橙色区域里，两条血都不会掉。今天时间有限的话，今天可停在这里。</p>
+<blockquote>“如果用整个长红框扣血，什么时候跳才能躲开？我们实际要检查哪个小方块？”</blockquote></section>
+<section><small>50–65 分钟　/　交换键盘，孩子接上碰撞</small><h2>5　一招只扣一次血</h2>
+<p>回到 Duel.update。把下面的代码放在移动子弹之后，仍属于 update。第一行前面八格，不要放进 if self.bullet 的内部，否则砸击无法扣血。</p>
+<p>找到下面的代码，在它上方插入新代码。</p><pre class="old">    def damage_box(self):</pre><small>插入</small><pre><code>        box = self.damage_box()
+        if box is not None and not self.hit_player and box.colliderect(player.rect):
+            self.player_hp -= 1
+            self.hit_player = True
+            self.bullet = None
+
+        blade = player.attack_rect()
+        if blade is not None and blade.colliderect(body):
+            if self not in player.hit_this_attack:
+                self.hp -= 1
+                player.hit_this_attack.add(self)
+
+</code></pre>
+<p>先读上半段。红框预警没有伤害盒，橙色方块或砸击区域碰到玩家才扣一点。hit_player 一旦为 True，同一招就不会再扣。下一次预警开始时重置。</p>
+<p>下半段沿用第 04 关的命中名单。self 在 Duel 里面代表这场对战，用它标记这一刀已经打过机甲。下一次有效按 J 时，Player.attack 会清空名单。</p>
+<p><b>试跑</b>　先按 B，留在原地吃第一发。长红框期间血条不变，小弹到达才少三分之一。再按 B，落地后按 D 贴近机甲，松手点 J。右侧血条应只少六分之一。这一步只测一两次命中就按 B 重置，下一节才接入零血停战。</p></section>
+<section><small>65–78 分钟　/　一起约定胜负</small><h2>6　把零血接到场景状态</h2>
+<p>① 回到 main，战斗更新完马上检查血量。本课约定同一帧双方归零算玩家胜，所以先判断机甲血量。</p>
+<p>找到下面的代码，在它下方插入新代码。</p><pre class="old">            scene.duel.update(dt, scene.boss, player)</pre><small>插入</small><pre><code>            if scene.duel.hp &lt;= 0:
+                scene.transition(SceneState.CLEAR)
+            elif scene.duel.player_hp &lt;= 0:
+                scene.transition(SceneState.GAME_OVER)</code></pre>
+<p>② 在 main 末尾补一个结算分支。elif 与 BOSS_FIGHT 的 elif 对齐。画面顶部的场景名会自动显示 CLEAR 或 GAME_OVER。</p>
+<p>找到下面的代码，在它下方插入新代码。</p><pre class="old">            scene.duel.draw(canvas, font)</pre><small>插入</small><pre><code>        elif scene.state in (SceneState.CLEAR, SceneState.GAME_OVER):
+            message = font.render("R : REPLAY    B : BOSS", True, "#FFC247")
+            canvas.blit(message, message.get_rect(center=(320, 90)))</code></pre>
+<p>③ 最后冻结胜负画面。下面三处都在 main。只改带括号的调用，保留 R、B、F1 和退出事件。</p>
+<p>替换下面的原代码。</p><pre class="old">        player.update(dt)</pre><small>改成</small><pre><code>        if scene.state not in (SceneState.CLEAR, SceneState.GAME_OVER):
+            player.update(dt)</code></pre><p>替换下面的原代码。</p><pre class="old">                player.jump()</pre><small>改成</small><pre><code>                if scene.state not in (SceneState.CLEAR, SceneState.GAME_OVER):
+                    player.jump()</code></pre><p>替换下面的原代码。</p><pre class="old">                player.attack()</pre><small>改成</small><pre><code>                if scene.state not in (SceneState.CLEAR, SceneState.GAME_OVER):
+                    player.attack()</code></pre>
+<p><b>试跑</b>　按 B 后留在左侧不动，三次核心弹命中后出现 GAME_OVER。再按 J、空格和 D，角色停在原处。按 B 重练，双方满血。按 R 应看到 INTRO，随后出现无人机。</p></section>
+<section><small>78–90 分钟　/　孩子当教练</small><h2>7　教爸爸打赢一局</h2>
+<ol><li><b>练躲弹</b>　按 B 站在左边。红框只是提醒，看见橙色方块离自己约两个角色宽时再按空格。跳太早会在子弹到达前落地。</li>
+<li><b>练躲砸击</b>　第一发过去后按 D 靠近。看到短红框，在它变橙前跳起。贴着机甲时也可以在预警快结束时起跳。若想退开，先站在框的左半边，看到红框就按 A。</li>
+<li><b>练反击</b>　趁 RECOVER 按 D 贴近，面朝右，每次等左上角从 RECOVER 恢复到 IDLE 或 RUN 再点 J。左上角是玩家动作，正中是机甲动作。每刀少一格，累计六刀显示 CLEAR。靠得太近时核心弹几乎立即命中，要在长框消失前起跳。</li>
+<li><b>完整跑一局</b>　按 R，击落两架无人机，确认 20 分进入战斗。再按 B，检查旧子弹消失，分数清零，机甲重新入场。</li></ol>
+<details><summary>爸爸排错速查</summary>
+<p><b>机甲只会等待</b>　确认 scene.duel.update 在 scene.update 后面，缩进在 BOSS_FIGHT 判断里。self.timer -= dt 每帧只执行一次。</p>
+<p><b>有红框却没有子弹</b>　核对 SHOT 的创建代码在进入 ATTACK 时执行，移动子弹的 if 在倒计时分支外。None 表示没有子弹，0 是有效的横坐标。</p>
+<p><b>一砸就没血</b>　检查 hit_player 只在新一轮预警时重置。不要把它放在每帧都执行的位置。</p>
+<p><b>挥刀不掉血</b>　按 F1 查看黄框，站在机甲左边，轻点 D 面朝右。黄色框要伸进橙色机身。确认检查 blade 的代码不在子弹条件里。</p>
+<p><b>提示找不到 draw 或 update</b>　Player、Drone、Scene、Duel 都有自己的方法。核对新增代码是否放在 Duel 内。按下方完成版对照每个 def 的缩进。</p></details>
+<blockquote>“如果让机甲连续出两次砸击，要改选择招式的哪一行？怎样保留让玩家躲开的时间？”</blockquote>
+<p>保存 play06.py。第 07 关会给角色换上像素动画，今天做好的碰撞规则可以继续用。</p></section><section id="answer"><small>爸爸核对用　/　完整参考</small><h2>第 06 关完成版</h2>
+<p><a href="lesson06.py" download>下载 lesson06.py</a>　项目中已有同名文件，打开项目根目录的终端即可运行。</p>
+<pre>.venv/bin/python tutorial/lesson06.py</pre>
+<pre><code>from enum import Enum, auto
+import pygame
+
+WINDOW_SIZE = (1280, 720)
+LOGICAL_SIZE = (640, 360)
+GROUND_Y = 308
+GRAVITY = 900
+JUMP_SPEED = -360
+ATTACK_TOTAL = 0.34
+HIT_START, HIT_END = 0.10, 0.22
+ATTACK_RATE = 1.0
+INTRO_TIME = 1.5
+LAND_TIME = 1.5
+
+
+class SceneState(Enum):
+    INTRO = auto()
+    DRONE_WAVE = auto()
+    BOSS_INTRO = auto()
+    BOSS_FIGHT = auto()
+    CLEAR = auto()
+    GAME_OVER = auto()
+
+
+class Player:
+    def __init__(self):
+        self.rect = pygame.Rect(80, 260, 28, 48)
+        self.x = float(self.rect.x)
+        self.speed = 150
+        self.y = float(self.rect.y)
+        self.velocity_y = 0.0
+        self.on_ground = self.rect.bottom == GROUND_Y
+        self.state = "IDLE"
+        self.facing = 1
+        self.attack_time = ATTACK_TOTAL
+        self.hit_this_attack = set()
+
+    def jump(self):
+        if self.on_ground:
+            self.velocity_y = JUMP_SPEED
+            self.on_ground = False
+
+    def attack(self):
+        if self.attack_time >= ATTACK_TOTAL:
+            self.attack_time = 0.0
+            self.hit_this_attack.clear()
+
+    def update(self, dt):
+        self.attack_time = min(ATTACK_TOTAL, self.attack_time + dt * ATTACK_RATE)
+        keys = pygame.key.get_pressed()
+        direction = keys[pygame.K_d] - keys[pygame.K_a]
+        if direction != 0:
+            self.facing = direction
+        self.x += direction * self.speed * dt
+        max_x = LOGICAL_SIZE[0] - self.rect.width
+        self.x = max(0, min(self.x, max_x))
+        self.rect.x = round(self.x)
+
+        if not self.on_ground:
+            self.velocity_y += GRAVITY * dt
+            self.y += self.velocity_y * dt
+            if self.y + self.rect.height >= GROUND_Y:
+                self.y = GROUND_Y - self.rect.height
+                self.velocity_y = 0.0
+                self.on_ground = True
+            self.rect.y = round(self.y)
+
+        if not self.on_ground:
+            self.state = "JUMP" if self.velocity_y &lt; 0 else "FALL"
+        elif direction != 0:
+            self.state = "RUN"
+        else:
+            self.state = "IDLE"
+
+        if self.attack_time &lt; HIT_START:
+            self.state = "WINDUP"
+        elif self.attack_time &lt; HIT_END:
+            self.state = "SLASH"
+        elif self.attack_time &lt; ATTACK_TOTAL:
+            self.state = "RECOVER"
+
+    def attack_rect(self):
+        if not (HIT_START &lt;= self.attack_time &lt; HIT_END):
+            return None
+        x = self.rect.right if self.facing == 1 else self.rect.left - 38
+        return pygame.Rect(x, self.rect.y + 8, 38, 32)
+
+    def draw(self, target, debug):
+        pygame.draw.rect(target, "#22D3E6", self.rect)
+        eye_x = self.rect.centerx + self.facing * 8
+        pygame.draw.circle(target, "#071426", (eye_x, self.rect.y + 10), 3)
+        box = self.attack_rect()
+        if self.attack_time &lt; ATTACK_TOTAL:
+            start = self.rect.center
+            if self.attack_time &lt; HIT_START:
+                dx, dy = 12, -42
+            elif self.attack_time &lt; HIT_END:
+                dx, dy = 47, -6
+            else:
+                dx, dy = 25, 20
+            end = (start[0] + self.facing * dx, start[1] + dy)
+            pygame.draw.line(target, "#EAF8FF", start, end, 3)
+        if debug and box is not None:
+            pygame.draw.rect(target, "#FFC247", box, 2)
+
+
+class Drone:
+    def __init__(self):
+        self.rect = pygame.Rect(LOGICAL_SIZE[0], 270, 36, 24)
+        self.x = float(self.rect.x)
+        self.hp = 2
+
+    def update(self, dt, player):
+        side = 1 if self.rect.centerx >= player.rect.centerx else -1
+        if player.rect.centerx &lt; 64:
+            side = 1
+        elif player.rect.centerx > LOGICAL_SIZE[0] - 64:
+            side = -1
+        goal = player.rect.centerx + side * 46 - self.rect.width / 2
+        step = 180 * dt
+        self.x += max(-step, min(step, goal - self.x))
+        self.rect.x = round(self.x)
+
+    def draw(self, target, debug):
+        pygame.draw.ellipse(target, "#EAF8FF", self.rect)
+        pygame.draw.circle(target, "#F02D92", self.rect.center, 7)
+        for i in range(self.hp):
+            x = self.rect.left + i * 19
+            pygame.draw.rect(target, "#22D3E6", (x, self.rect.top - 8, 17, 4))
+        if debug:
+            pygame.draw.rect(target, "#F02D92", self.rect, 1)
+
+
+class Duel:
+    def __init__(self):
+        self.hp = 6
+        self.player_hp = 3
+        self.mode = "IDLE"
+        self.timer = 1.0
+        self.move = "SHOT"
+        self.zone = None
+        self.bullet = None
+        self.hit_player = False
+
+    def update(self, dt, body, player):
+        if player.rect.right > body.left:
+            player.rect.right = body.left
+            player.x = float(player.rect.x)
+
+        self.timer -= dt
+        if self.timer &lt;= 0:
+            if self.mode == "IDLE":
+                self.mode = "TELEGRAPH"
+                self.timer = 0.6
+                self.hit_player = False
+                if self.move == "SLAM":
+                    self.zone = pygame.Rect(body.left - 100, GROUND_Y - 28, 100, 28)
+                else:
+                    self.zone = pygame.Rect(0, GROUND_Y - 30, body.left, 14)
+            elif self.mode == "TELEGRAPH":
+                self.mode = "ATTACK"
+                self.timer = 0.18
+                if self.move == "SHOT":
+                    self.bullet = float(body.left - 14)
+            elif self.mode == "ATTACK":
+                self.mode = "RECOVER"
+                self.timer = 1.0
+            else:
+                self.move = "SLAM" if self.move == "SHOT" else "SHOT"
+                self.mode = "IDLE"
+                self.timer = 0.5 if self.hp &lt;= 2 else 1.0
+
+
+        if self.bullet is not None:
+            self.bullet -= 240 * dt
+            if self.bullet &lt; -14:
+                self.bullet = None
+
+        box = self.damage_box()
+        if box is not None and not self.hit_player and box.colliderect(player.rect):
+            self.player_hp -= 1
+            self.hit_player = True
+            self.bullet = None
+
+        blade = player.attack_rect()
+        if blade is not None and blade.colliderect(body):
+            if self not in player.hit_this_attack:
+                self.hp -= 1
+                player.hit_this_attack.add(self)
+
+
+    def damage_box(self):
+        if self.bullet is not None:
+            return pygame.Rect(round(self.bullet), GROUND_Y - 30, 14, 14)
+        if self.move == "SLAM" and self.mode == "ATTACK":
+            return self.zone
+        return None
+
+
+    def draw(self, canvas, font):
+        if self.mode == "TELEGRAPH":
+            pygame.draw.rect(canvas, "#FF526B", self.zone, 2)
+        box = self.damage_box()
+        if box is not None:
+            pygame.draw.rect(canvas, "#FF7426", box)
+        for x, hp, total, color in [(12, self.player_hp, 3, "#22D3E6"),
+                                     (472, self.hp, 6, "#F02D92")]:
+            pygame.draw.rect(canvas, "#26345F", (x, 48, 150, 10))
+            pygame.draw.rect(canvas, color, (x, 48, 150 * hp // total, 10))
+        label = font.render(self.move + " / " + self.mode, True, "#FFC247")
+        canvas.blit(label, label.get_rect(center=(320, 84)))
+
+
+class Scene:
+    def __init__(self):
+        self.drones = []
+        self.remaining = 2
+        self.boss = None
+        self.duel = Duel()
+        self.transition(SceneState.INTRO)
+
+    def transition(self, state):
+        self.state = state
+        self.elapsed = 0.0
+        if state is SceneState.DRONE_WAVE:
+            self.send_drone()
+        elif state is SceneState.BOSS_INTRO:
+            self.boss = pygame.Rect(464, -116, 128, 116)
+
+    def send_drone(self):
+        self.drones.append(Drone())
+        self.remaining -= 1
+
+    def update(self, dt):
+        self.elapsed += dt
+        if self.state is SceneState.INTRO:
+            if self.elapsed >= INTRO_TIME:
+                self.transition(SceneState.DRONE_WAVE)
+        elif self.state is SceneState.DRONE_WAVE:
+            if not self.drones:
+                if self.remaining > 0:
+                    self.send_drone()
+                else:
+                    self.transition(SceneState.BOSS_INTRO)
+        elif self.state is SceneState.BOSS_INTRO:
+            progress = min(1.0, self.elapsed / LAND_TIME)
+            self.boss.bottom = round(GROUND_Y * progress ** 2)
+            if progress >= 1.0:
+                self.transition(SceneState.BOSS_FIGHT)
+
+    def draw_boss(self, target):
+        if self.boss is None:
+            return
+        pygame.draw.rect(target, "#B65320", self.boss, border_radius=10)
+        pygame.draw.rect(target, "#26345F", self.boss.inflate(-24, -32))
+        pygame.draw.circle(target, "#22D3E6", self.boss.center, 17)
+
+
+def main():
+    pygame.init()
+    screen = pygame.display.set_mode(WINDOW_SIZE)
+    pygame.display.set_caption("Neon Duo | 06")
+    canvas = pygame.Surface(LOGICAL_SIZE)
+    clock = pygame.time.Clock()
+    font = pygame.font.Font(None, 32)
+    player = Player()
+    scene = Scene()
+    drones = scene.drones
+    score = 0
+    explosions = []
+    debug = True
+    running = True
+
+    while running:
+        dt = clock.tick(60) / 1000
+
+        # 输入：接收关闭窗口的请求
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+                if scene.state not in (SceneState.CLEAR, SceneState.GAME_OVER):
+                    player.jump()
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_j:
+                if scene.state not in (SceneState.CLEAR, SceneState.GAME_OVER):
+                    player.attack()
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_F1:
+                debug = not debug
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_b:
+                player = Player()
+                scene = Scene()
+                drones = scene.drones
+                scene.remaining = 0
+                scene.transition(SceneState.BOSS_INTRO)
+                score = 0
+                explosions = []
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_r:
+                player = Player()
+                scene = Scene()
+                drones = scene.drones
+                score = 0
+                explosions = []
+
+        if scene.state not in (SceneState.CLEAR, SceneState.GAME_OVER):
+            player.update(dt)
+        explosions = [(pos, age + dt) for pos, age in explosions
+                      if age + dt &lt; 0.4]
+        hitbox = player.attack_rect()
+        for drone in drones.copy():
+            drone.update(dt, player)
+            if hitbox is not None and hitbox.colliderect(drone.rect):
+                if drone not in player.hit_this_attack:
+                    drone.hp -= 1
+                    player.hit_this_attack.add(drone)
+            if drone.hp &lt;= 0:
+                score += 10
+                explosions.append((drone.rect.center, 0.0))
+                drones.remove(drone)
+
+        scene.update(dt)
+        if scene.state is SceneState.BOSS_FIGHT:
+            scene.duel.update(dt, scene.boss, player)
+            if scene.duel.hp &lt;= 0:
+                scene.transition(SceneState.CLEAR)
+            elif scene.duel.player_hp &lt;= 0:
+                scene.transition(SceneState.GAME_OVER)
+
+        canvas.fill("#071426")
+        pygame.draw.line(canvas, "#FFC247", (0, GROUND_Y), (639, GROUND_Y))
+        scene.draw_boss(canvas)
+        player.draw(canvas, debug)
+        for drone in drones:
+            drone.draw(canvas, debug)
+        for pos, age in explosions:
+            radius = 6 + int(age * 90)
+            pygame.draw.circle(canvas, "#FF7426", pos, radius, 3)
+            pygame.draw.circle(canvas, "#FFC247", pos, radius // 2, 2)
+            bonus = font.render("+10", True, "#EAF8FF")
+            canvas.blit(bonus, (pos[0] - 16, pos[1] - radius - 22))
+        label = font.render(player.state, True, "#EAF8FF")
+        canvas.blit(label, (12, 10))
+        points = font.render(f"SCORE {score}", True, "#FFC247")
+        canvas.blit(points, (480, 10))
+        phase = font.render(scene.state.name, True, "#22D3E6")
+        canvas.blit(phase, (210, 10))
+        if scene.state is SceneState.DRONE_WAVE:
+            count = len(drones) + scene.remaining
+            text = font.render(f"LEFT {count}", True, "#EAF8FF")
+            canvas.blit(text, (264, 42))
+        elif scene.state is SceneState.BOSS_INTRO:
+            canvas.blit(font.render("WARNING", True, "#FFC247"), (260, 42))
+        elif scene.state is SceneState.BOSS_FIGHT:
+            scene.duel.draw(canvas, font)
+        elif scene.state in (SceneState.CLEAR, SceneState.GAME_OVER):
+            message = font.render("R : REPLAY    B : BOSS", True, "#FFC247")
+            canvas.blit(message, message.get_rect(center=(320, 90)))
+        pygame.transform.scale(canvas, WINDOW_SIZE, screen)
+        pygame.display.flip()
+
+    pygame.quit()
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+<a href="index.html#mission-06">回到共同教程，勾选第 06 关 →</a></section>
+<p><a href="lesson07.html">下一课 · 第 07 关　把矩形换成像素角色 →</a></p>
+</main></html>

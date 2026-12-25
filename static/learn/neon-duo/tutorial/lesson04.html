@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 04 关 · 击落无人机｜爸爸实操课</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#eaf8ff;font:17px/1.85 "PingFang SC",system-ui,sans-serif}
+main{width:min(900px,92%);margin:auto;padding-bottom:60px}
+nav,header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+nav{padding:18px 0;border-bottom:1px solid #29465f}
+a,b,summary{color:#22d3e6}summary{cursor:pointer}
+header{padding:36px 0}header div{flex:1 1 320px}
+figure{margin:0;flex:1 1 270px;text-align:center;font-size:14px;color:#afc9dc}
+svg{display:block;width:100%;border:1px solid #42617b;margin-bottom:8px}
+h1,h2{line-height:1.35;margin:12px 0}h1{font-size:clamp(32px,5vw,46px)}
+small{color:#ffc247;font:700 15px monospace}
+section{border-top:1px solid #29465f;padding:30px 0}
+blockquote{margin:16px 0;padding:12px 18px;background:#102a46;border-left:4px solid #ffc247}
+pre{background:#030b14;padding:16px;overflow:auto;line-height:1.55;font-size:15px;border:1px solid #29465f}
+code{font-family:Menlo,Consolas,monospace;overflow-wrap:anywhere}
+li{margin-bottom:10px}ol{padding-left:1.5em}
+@media print{body,pre,blockquote{color:black;background:white}a,b,summary,small{color:#13496c}pre{white-space:pre-wrap}h2{break-after:avoid}nav{display:none}}
+</style>
+<main>
+<nav><a href="lesson03.html#answer">← 第 03 关完成版</a><a href="dad-guide.html#mission-briefs">爸爸手册</a><a href="#answer">核对完整代码 ↓</a></nav>
+<header><div><small>第 04 关　/　父子实操课　75 分钟</small>
+<h1>击落无人机</h1>
+上次孩子在刀尖画出了黄色框。今天让一架无人机飞进来。第一刀打掉一格血，第二刀让它爆炸。请爸爸盯住得分，孩子盯住血格，看看哪一刻应该加分。</div>
+<figure><svg viewBox="0 0 450 188" role="img" aria-label="无人机开始两格血，第一刀剩一格，第二刀爆炸得十分">
+<g transform="translate(36 60) scale(2)"><ellipse cx="18" cy="12" rx="18" ry="12" fill="#eaf8ff"/><circle cx="18" cy="12" r="7" fill="#f02d92"/><path d="M0 -6h17 M19 -6h17" stroke="#22d3e6" stroke-width="4"/></g><g transform="translate(186 60) scale(2)"><ellipse cx="18" cy="12" rx="18" ry="12" fill="#eaf8ff"/><circle cx="18" cy="12" r="7" fill="#f02d92"/><path d="M0 -6h17 " stroke="#22d3e6" stroke-width="4"/></g>
+<circle cx="375" cy="84" r="31" stroke="#ff7426" stroke-width="5" fill="none"/><circle cx="375" cy="84" r="15" stroke="#ffc247" stroke-width="4" fill="none"/><g fill="#eaf8ff" font-size="19" text-anchor="middle"><text x="375" y="36">+10</text><text x="72" y="154">靠近</text><text x="222" y="154">第一刀</text><text x="375" y="154">第二刀</text></g></svg>同一架无人机的三个时刻</figure></header>
+<section><small>课前　/　爸爸先打两刀</small><h2>准备一次能重复的演示</h2>
+<p>用 VS Code 打开 pygamedemo，选择“终端 → 新建终端”。逐行执行，先关掉上一个游戏窗口再启动下一个。若缺少 pygame，参考<a href="lesson00.html">第 00 关课前准备</a>。</p>
+<pre>cd /Volumes/data/code/python/pygame/pygamedemo
+.venv/bin/python tutorial/lesson03.py
+.venv/bin/python tutorial/lesson04.py</pre>
+<p>第 03 关能挥刀。第 04 关点一下游戏窗口，先站着别动。等约 4 秒，无人机停在右手边。点 J，松手，看到只剩一格血。等左上角回到 IDLE 再点 J。看到橙色爆炸和 SCORE 10 后按 R 重来。F1 可切换黄框和粉框，Mac 上可试 Fn + F1。</p>
+<p>本课用椭圆、圆环练习碰撞与计分。无人机只追踪左右位置，不会伤害玩家。正式动画留到第 07 关。</p></section>
+<section><small>00–05 分钟　/　孩子驾驶，爸爸导航</small><h2>1　从上一关另存一份</h2>
+<p>打开根目录 play03.py。若上一关做过额外实验，从 tutorial/lesson03.py 开始。按 ⇧⌘S 另存到项目根目录，文件名填 <code>play04.py</code>。如果已有同名练习，先看进度。确认标签是 play04.py。</p>
+<p>按 ⌘F 找到 set_caption，按 Esc，只把引号内的 <code>Neon Duo | 03</code> 改成 <code>Neon Duo | 04</code>。确认顶部 ATTACK_RATE 是 1.0。按 ⌘S 保存，到终端运行下面这行。</p>
+<pre>.venv/bin/python play04.py</pre>
+<p><b>试跑</b>　确认标题是 04，按 J 仍能出刀。之后每节改完再运行，先保存，在终端按 ↑ 核对命令末尾是 play04.py，回车，点游戏窗口测试，关窗再继续。</p></section>
+<section><small>05–15 分钟　/　孩子设计敌人</small><h2>2　先画一架两格血的无人机</h2>
+<blockquote>“如果给无人机两次机会，怎样让没看过代码的人也知道它还能挨几刀？”</blockquote>
+<p>新建 Drone 类，和 Player 并排。class 顶格，两个 def 前各四个空格。记得保留下方的 def main()。</p>
+<p>找到 <code>def main():</code>，在它上方插入以下代码。</p><pre><code>class Drone:
+    def __init__(self):
+        self.rect = pygame.Rect(480, 270, 36, 24)
+        self.hp = 2
+
+    def draw(self, target, debug):
+        pygame.draw.ellipse(target, "#EAF8FF", self.rect)
+        pygame.draw.circle(target, "#F02D92", self.rect.center, 7)
+        for i in range(self.hp):
+            x = self.rect.left + i * 19
+            pygame.draw.rect(target, "#22D3E6", (x, self.rect.top - 8, 17, 4))
+        if debug:
+            pygame.draw.rect(target, "#F02D92", self.rect, 1)
+
+</code></pre>
+<p>rect 是机身占的矩形，hp 是剩余血量。range(2) 依次给出 0 和 1，两条血格的起点相隔 19 格。请孩子找出画红色眼睛的那行。</p>
+<p>回到 main，先在循环前创建一个列表，里面放一架无人机。接着在循环里画出列表中的每一架。</p>
+<p>找到 <code>player = Player()</code>，在它下方插入以下代码。</p><pre><code>    drones = [Drone()]</code></pre><p>找到 <code>player.draw(canvas, debug)</code>，在它下方插入以下代码。</p><pre><code>        for drone in drones:
+            drone.draw(canvas, debug)</code></pre>
+<p><b>试跑</b>　右侧出现白色机身、红色眼睛和两格青色血条。F1 隐藏粉色边框，机身仍在。现在挥刀还不会扣血。</p></section>
+<section><small>15–25 分钟　/　爸爸报距离，孩子控制速度</small><h2>3　从右边飞进来，停在刀尖前</h2>
+<p>在 Drone 的 __init__ 里改出生点。640 是画布右边界，刚出生时机身在画面外。</p>
+<p>将 <code>self.rect = pygame.Rect(480, 270, 36, 24)</code> 替换为以下内容。</p><pre><code>        self.rect = pygame.Rect(LOGICAL_SIZE[0], 270, 36, 24)
+        self.x = float(self.rect.x)</code></pre>
+<p>新方法的 def 和 Drone 里的 def draw 对齐。这里有两个 update，记得改 Drone 这一处。</p>
+<p>找到 <code>self.hp = 2</code>，在它下方插入以下代码。</p><pre><code>
+    def update(self, dt, player):
+        side = 1 if self.rect.centerx >= player.rect.centerx else -1
+        if player.rect.centerx &lt; 64:
+            side = 1
+        elif player.rect.centerx > LOGICAL_SIZE[0] - 64:
+            side = -1
+        goal = player.rect.centerx + side * 46 - self.rect.width / 2
+        step = 140 * dt
+        self.x += max(-step, min(step, goal - self.x))
+        self.rect.x = round(self.x)</code></pre>
+<p>side 是无人机所在的一侧。靠近墙时，改到有空位的一侧。目标中心距玩家中心 46 格，减掉无人机半宽才得到矩形左边的位置。step 是这一帧最多能飞的距离，最后一步只走剩余距离，避免来回抖动。</p>
+<p>最后让主循环每帧都更新无人机。注意找带 player. 的调用。</p>
+<p>找到 <code>player.update(dt)</code>，在它下方插入以下代码。</p><pre><code>        for drone in drones:
+            drone.update(dt, player)</code></pre>
+<blockquote>“玩家中心在 94，无人机中心停在 140，机身左边是 122。上次那一刀从 108 伸到 146，能碰到它吗？”</blockquote>
+<p><b>试跑</b>　先不动，等它停下再按 J，黄框应与粉框重叠。按住 D 跑一段，再停下看它追来。转身背对它，试一次挥空。</p></section><section><small>25–40 分钟　/　交换键盘，孩子当裁判</small><h2>4　让同一刀只扣一格血</h2>
+<blockquote>“黄框能停留好几帧。假如每一帧都说打中了，两格血能撑到第二刀吗？”</blockquote>
+<p>爸爸先用纸写下“这一刀碰过谁”。代码里用 set() 创建一份不重复的名单。第一处在 Player 的 __init__ 里，第二处在 attack 的 if 里面，clear 和归零那行对齐。</p>
+<p>找到 <code>self.attack_time = ATTACK_TOTAL</code>，在它下方插入以下代码。</p><pre><code>        self.hit_this_attack = set()</code></pre><p>找到 <code>self.attack_time = 0.0</code>，在它下方插入以下代码。</p><pre><code>            self.hit_this_attack.clear()</code></pre>
+<p>只有真正开始新一刀时才清空。收招时乱按 J，旧名单仍然保留。回到 main，选中刚加在 player.update(dt) 下方的两行 for 循环，连同缩进一起替换。不要动绘制区域的循环。</p>
+<p>原来的两行分别是 <code>for drone in drones:</code> 和 <code>drone.update(dt, player)</code>。</p><pre><code>        hitbox = player.attack_rect()
+        for drone in drones.copy():
+            drone.update(dt, player)
+            if hitbox is not None and hitbox.colliderect(drone.rect):
+                if drone not in player.hit_this_attack:
+                    drone.hp -= 1
+                    player.hit_this_attack.add(drone)</code></pre>
+<p>第一道判断看这一帧有没有攻击框，以及两个矩形有没有重叠。第二道判断看名单里有没有它。第一次重叠就扣血并记名，后面几帧都跳过。遍历列表副本 copy()，为下一步移除敌人做准备。</p>
+<p><b>慢动作实验</b>　把文件顶部 <code>ATTACK_RATE = 1.0</code> 暂时改为 <code>ATTACK_RATE = 0.2</code>。保存试跑。等它停稳，按住 J 两秒，孩子数血格。黄框持续约 0.6 秒，血格只从 2 变成 1。松开 J，回到 IDLE 再点一次，血格消失，机身还在。此时关窗，改回 1.0 并保存。</p></section>
+<section><small>40–50 分钟　/　孩子检查分数</small><h2>5　只在击落时加 10 分</h2>
+<p>开局准备计分器和一个存放爆炸位置的列表。放在 while 之前，否则每一帧都会把得分归零。</p>
+<p>找到 <code>drones = [Drone()]</code>，在它下方插入以下代码。</p><pre><code>    score = 0
+    explosions = []</code></pre>
+<p>下面的 if 前面有十二个空格，与判断 hitbox 的 if 对齐。让孩子指出哪一行把无人机移出了原列表。</p>
+<p>找到 <code>player.hit_this_attack.add(drone)</code>，在它下方插入以下代码。</p><pre><code>            if drone.hp &lt;= 0:
+                score += 10
+                explosions.append((drone.rect.center, 0.0))
+                drones.remove(drone)</code></pre>
+<p>最后在左上角状态文字绘制之后加上右上角分数。仍然放在画布放大之前。</p>
+<p>找到 <code>canvas.blit(label, (12, 10))</code>，在它下方插入以下代码。</p><pre><code>        points = font.render(f"SCORE {score}", True, "#FFC247")
+        canvas.blit(points, (480, 10))</code></pre>
+<p><b>试跑</b>　刚开局挥空，分数为 0。等无人机飞来，第一刀后仍是 0，第二刀后无人机消失，分数变成 10。继续挥刀，分数不再增加。此时爆炸位置已记下，下一步才画出来。</p></section>
+<section><small>50–65 分钟　/　换回孩子操作</small><h2>6　让爆炸留在原地，再加 R 重开</h2>
+<blockquote>“无人机已经从列表里消失了。要在哪里放烟花，还记得吗？”</blockquote>
+<p>每次击落时，我们把无人机的中心位置和 0 秒一起存了下来。每帧给已有爆炸增加 dt，只留下未满 0.4 秒的记录。下面的代码和 player.update(dt) 对齐。</p>
+<p>找到 <code>hitbox = player.attack_rect()</code>，在它上方插入以下代码。</p><pre><code>        explosions = [(pos, age + dt) for pos, age in explosions
+                      if age + dt &lt; 0.4]</code></pre>
+<p>在绘制无人机之后画两圈火花和上浮的 +10。注意 for pos 前面只有八格，和 for drone 对齐。这样无人机列表空了，爆炸仍能画出来。</p>
+<p>找到 <code>drone.draw(canvas, debug)</code>，在它下方插入以下代码。</p><pre><code>        for pos, age in explosions:
+            radius = 6 + int(age * 90)
+            pygame.draw.circle(canvas, "#FF7426", pos, radius, 3)
+            pygame.draw.circle(canvas, "#FFC247", pos, radius // 2, 2)
+            bonus = font.render("+10", True, "#EAF8FF")
+            canvas.blit(bonus, (pos[0] - 16, pos[1] - radius - 22))</code></pre>
+<p>最后到事件循环，给 R 键加一个分支。elif 和处理 F1 的 elif 对齐。重开会清空本局得分、爆炸和命中记录，保留调试框开关。</p>
+<p>找到 <code>debug = not debug</code>，在它下方插入以下代码。</p><pre><code>            elif event.type == pygame.KEYDOWN and event.key == pygame.K_r:
+                player = Player()
+                drones = [Drone()]
+                score = 0
+                explosions = []</code></pre>
+<p><b>试跑</b>　第二刀后观察两个圆环向外扩散，+10 向上飘，右上角保留 SCORE 10。按 R，角色回起点，分数归零，新无人机从右侧进入。再试一次，在爆炸还没消失时按 R，确认旧火花立即消失。</p></section>
+<section><small>65–75 分钟　/　孩子独立演示</small><h2>7　爸爸负责找漏洞</h2>
+<ol><li>按 R，立即按 J。距离太远，血量和分数都不变。</li><li>等无人机靠近，轻按 A 背对它再挥刀，应打空。轻按 D 转回来，等收招结束再打，应该剩一格血。</li><li>按 F1 关闭调试框，再挥一刀。无人机爆炸，得分只加 10。问孩子为什么没画黄框也能命中。</li><li>按 R 重开，再试 A、D、空格和 J。检查跑跳、落地和关窗都正常。</li></ol>
+<details><summary>爸爸排错速查</summary>
+<p><b>一刀就爆炸</b>　检查 clear() 是在 attack 的 if 内还是每帧执行的 update 内。扣血和 add 要在同一个 if 里面。</p>
+<p><b>第二刀没有效果</b>　等左上角恢复 IDLE，松开再按 J。确认清空名单的语句紧跟 attack_time 归零。按 F1 检查两个框有没有重叠。</p>
+<p><b>看不到爆炸</b>　检查 for pos 是否和绘制无人机的 for 对齐。检查 explosions 是否在 while 外初始化。</p>
+<p><b>无人机不动或提示参数不对</b>　玩家调用 player.update(dt)，无人机调用 drone.update(dt, player)。两个方法属于不同的类。</p>
+<p><b>显示分数一直是零</b>　检查 score = 0 只在开局和 R 分支内。确认 points 每一帧都重新生成。</p></details>
+<blockquote>“如果下一关还有第二架无人机，第一架被击落时能让 Boss 出来吗？程序要看哪个列表？”</blockquote>
+<p>请孩子指给爸爸看 drones。保存 play04.py，下一次用它判断一波敌人是否清空。</p></section>
+<section id="answer"><small>爸爸核对用　/　完整参考</small><h2>第 04 关完成版</h2>
+<p><a href="lesson04.py" download>下载 lesson04.py</a>　项目中已附同名文件。打开项目根目录的终端即可运行。</p>
+<pre>.venv/bin/python tutorial/lesson04.py</pre>
+<pre><code>import pygame
+
+WINDOW_SIZE = (1280, 720)
+LOGICAL_SIZE = (640, 360)
+GROUND_Y = 308
+GRAVITY = 900
+JUMP_SPEED = -360
+ATTACK_TOTAL = 0.34
+HIT_START, HIT_END = 0.10, 0.22
+ATTACK_RATE = 1.0
+
+
+class Player:
+    def __init__(self):
+        self.rect = pygame.Rect(80, 260, 28, 48)
+        self.x = float(self.rect.x)
+        self.speed = 150
+        self.y = float(self.rect.y)
+        self.velocity_y = 0.0
+        self.on_ground = self.rect.bottom == GROUND_Y
+        self.state = "IDLE"
+        self.facing = 1
+        self.attack_time = ATTACK_TOTAL
+        self.hit_this_attack = set()
+
+    def jump(self):
+        if self.on_ground:
+            self.velocity_y = JUMP_SPEED
+            self.on_ground = False
+
+    def attack(self):
+        if self.attack_time >= ATTACK_TOTAL:
+            self.attack_time = 0.0
+            self.hit_this_attack.clear()
+
+    def update(self, dt):
+        self.attack_time = min(ATTACK_TOTAL, self.attack_time + dt * ATTACK_RATE)
+        keys = pygame.key.get_pressed()
+        direction = keys[pygame.K_d] - keys[pygame.K_a]
+        if direction != 0:
+            self.facing = direction
+        self.x += direction * self.speed * dt
+        max_x = LOGICAL_SIZE[0] - self.rect.width
+        self.x = max(0, min(self.x, max_x))
+        self.rect.x = round(self.x)
+
+        if not self.on_ground:
+            self.velocity_y += GRAVITY * dt
+            self.y += self.velocity_y * dt
+            if self.y + self.rect.height >= GROUND_Y:
+                self.y = GROUND_Y - self.rect.height
+                self.velocity_y = 0.0
+                self.on_ground = True
+            self.rect.y = round(self.y)
+
+        if not self.on_ground:
+            self.state = "JUMP" if self.velocity_y &lt; 0 else "FALL"
+        elif direction != 0:
+            self.state = "RUN"
+        else:
+            self.state = "IDLE"
+
+        if self.attack_time &lt; HIT_START:
+            self.state = "WINDUP"
+        elif self.attack_time &lt; HIT_END:
+            self.state = "SLASH"
+        elif self.attack_time &lt; ATTACK_TOTAL:
+            self.state = "RECOVER"
+
+    def attack_rect(self):
+        if not (HIT_START &lt;= self.attack_time &lt; HIT_END):
+            return None
+        x = self.rect.right if self.facing == 1 else self.rect.left - 38
+        return pygame.Rect(x, self.rect.y + 8, 38, 32)
+
+    def draw(self, target, debug):
+        pygame.draw.rect(target, "#22D3E6", self.rect)
+        eye_x = self.rect.centerx + self.facing * 8
+        pygame.draw.circle(target, "#071426", (eye_x, self.rect.y + 10), 3)
+        box = self.attack_rect()
+        if self.attack_time &lt; ATTACK_TOTAL:
+            start = self.rect.center
+            if self.attack_time &lt; HIT_START:
+                dx, dy = 12, -42
+            elif self.attack_time &lt; HIT_END:
+                dx, dy = 47, -6
+            else:
+                dx, dy = 25, 20
+            end = (start[0] + self.facing * dx, start[1] + dy)
+            pygame.draw.line(target, "#EAF8FF", start, end, 3)
+        if debug and box is not None:
+            pygame.draw.rect(target, "#FFC247", box, 2)
+
+
+class Drone:
+    def __init__(self):
+        self.rect = pygame.Rect(LOGICAL_SIZE[0], 270, 36, 24)
+        self.x = float(self.rect.x)
+        self.hp = 2
+
+    def update(self, dt, player):
+        side = 1 if self.rect.centerx >= player.rect.centerx else -1
+        if player.rect.centerx &lt; 64:
+            side = 1
+        elif player.rect.centerx > LOGICAL_SIZE[0] - 64:
+            side = -1
+        goal = player.rect.centerx + side * 46 - self.rect.width / 2
+        step = 140 * dt
+        self.x += max(-step, min(step, goal - self.x))
+        self.rect.x = round(self.x)
+
+    def draw(self, target, debug):
+        pygame.draw.ellipse(target, "#EAF8FF", self.rect)
+        pygame.draw.circle(target, "#F02D92", self.rect.center, 7)
+        for i in range(self.hp):
+            x = self.rect.left + i * 19
+            pygame.draw.rect(target, "#22D3E6", (x, self.rect.top - 8, 17, 4))
+        if debug:
+            pygame.draw.rect(target, "#F02D92", self.rect, 1)
+
+
+def main():
+    pygame.init()
+    screen = pygame.display.set_mode(WINDOW_SIZE)
+    pygame.display.set_caption("Neon Duo | 04")
+    canvas = pygame.Surface(LOGICAL_SIZE)
+    clock = pygame.time.Clock()
+    font = pygame.font.Font(None, 32)
+    player = Player()
+    drones = [Drone()]
+    score = 0
+    explosions = []
+    debug = True
+    running = True
+
+    while running:
+        dt = clock.tick(60) / 1000
+
+        # 输入：接收关闭窗口的请求
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+                player.jump()
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_j:
+                player.attack()
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_F1:
+                debug = not debug
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_r:
+                player = Player()
+                drones = [Drone()]
+                score = 0
+                explosions = []
+
+        player.update(dt)
+        explosions = [(pos, age + dt) for pos, age in explosions
+                      if age + dt &lt; 0.4]
+        hitbox = player.attack_rect()
+        for drone in drones.copy():
+            drone.update(dt, player)
+            if hitbox is not None and hitbox.colliderect(drone.rect):
+                if drone not in player.hit_this_attack:
+                    drone.hp -= 1
+                    player.hit_this_attack.add(drone)
+            if drone.hp &lt;= 0:
+                score += 10
+                explosions.append((drone.rect.center, 0.0))
+                drones.remove(drone)
+
+        canvas.fill("#071426")
+        pygame.draw.line(canvas, "#FFC247", (0, GROUND_Y), (639, GROUND_Y))
+        player.draw(canvas, debug)
+        for drone in drones:
+            drone.draw(canvas, debug)
+        for pos, age in explosions:
+            radius = 6 + int(age * 90)
+            pygame.draw.circle(canvas, "#FF7426", pos, radius, 3)
+            pygame.draw.circle(canvas, "#FFC247", pos, radius // 2, 2)
+            bonus = font.render("+10", True, "#EAF8FF")
+            canvas.blit(bonus, (pos[0] - 16, pos[1] - radius - 22))
+        label = font.render(player.state, True, "#EAF8FF")
+        canvas.blit(label, (12, 10))
+        points = font.render(f"SCORE {score}", True, "#FFC247")
+        canvas.blit(points, (480, 10))
+        pygame.transform.scale(canvas, WINDOW_SIZE, screen)
+        pygame.display.flip()
+
+    pygame.quit()
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+<a href="index.html#mission-04">回到共同教程，勾选第 04 关 →</a></section>
+<p><a href="lesson05.html">下一课 · 第 05 关　编排 10 秒战斗节奏 →</a></p>
+</main></html>

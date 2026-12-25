@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 02 关 · 加入重力与角色状态｜爸爸实操课</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#eaf8ff;font:17px/1.85 "PingFang SC",system-ui,sans-serif}
+main{width:min(900px,92%);margin:auto;padding-bottom:60px}
+nav,header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+nav{padding:18px 0;border-bottom:1px solid #29465f}
+a,b,summary{color:#22d3e6}summary{cursor:pointer}
+header{padding:36px 0}header div{flex:1 1 320px}
+figure{margin:0;flex:1 1 270px;text-align:center;font-size:14px;color:#afc9dc}
+svg{display:block;width:100%;border:1px solid #42617b;margin-bottom:8px}
+h1,h2{line-height:1.35;margin:12px 0}h1{font-size:clamp(32px,5vw,46px)}
+small{color:#ffc247;font:700 15px monospace}
+section{border-top:1px solid #29465f;padding:30px 0}
+blockquote{margin:16px 0;padding:12px 18px;background:#102a46;border-left:4px solid #ffc247}
+pre{background:#030b14;padding:16px;overflow:auto;line-height:1.55;font-size:15px;border:1px solid #29465f}
+code{font-family:Menlo,Consolas,monospace;overflow-wrap:anywhere}
+li{margin-bottom:10px}ol{padding-left:1.5em}
+@media print{body,pre,blockquote{color:black;background:white}a,b,summary,small{color:#13496c}pre{white-space:pre-wrap}h2{break-after:avoid}nav{display:none}}
+</style>
+<main>
+<nav><a href="lesson01.html#answer">← 第 01 关完成版</a><a href="dad-guide.html#mission-briefs">爸爸手册</a><a href="#answer">核对完整代码 ↓</a></nav>
+<header><div><small>第 02 关　/　父子实操课　60 分钟</small>
+<h1>加入重力与角色状态</h1>
+保留 A 和 D。今天孩子要给角色一双能跳的腿，再让左上角的文字告诉爸爸，角色此刻正在做什么。</div>
+<figure><svg viewBox="0 0 480 250" role="img" aria-label="从地面起跳，上升时显示 JUMP，下落时显示 FALL，落地继续跑显示 RUN"><path d="M0 210H480" stroke="#ffc247" stroke-width="3"/><path d="M52 185 Q240 -85 428 185" stroke="#9bb1c4" stroke-dasharray="5 6" fill="none" stroke-width="2"/><g fill="#22d3e6"><rect x="38" y="162" width="28" height="48"/><rect x="132" y="60" width="28" height="48"/><rect x="320" y="60" width="28" height="48"/><rect x="414" y="162" width="28" height="48"/></g><g fill="#eaf8ff" font-size="20" font-family="monospace" text-anchor="middle"><text x="52" y="148">IDLE</text><text x="146" y="44">JUMP</text><text x="334" y="44">FALL</text><text x="428" y="148">RUN</text><text x="240" y="236">y = 308</text></g></svg>连续动作示意 · 实际窗口里只有一个角色</figure></header>
+<section><small>课前　/　爸爸试跑</small><h2>准备两个版本</h2>
+<p>用 VS Code 打开 pygamedemo，点“终端 → 新建终端”。逐行执行，先关掉上一关窗口再启动下一关。缺少 pygame 时可查看<a href="lesson00.html">第 00 关课前准备</a>。</p>
+<pre>cd /Volumes/data/code/python/pygame/pygamedemo
+.venv/bin/python tutorial/lesson01.py
+.venv/bin/python tutorial/lesson02.py</pre>
+<p>第一份只能左右跑。第二份先按住 D，再点一下空格，看到 JUMP → FALL → RUN，松开 D 回到 IDLE。先把完成版关掉，留给孩子自己发现规律。</p></section>
+<section><small>00–05 分钟　/　孩子拿键盘，爸爸导航</small><h2>1　保留上次的成果</h2>
+<ol><li>打开 play01.py。没有练习文件或上次改过很多地方，就打开 tutorial/lesson01.py。按 ⇧⌘S 另存为根目录下的 <code>play02.py</code>，与 main.py 同级。若已有同名练习，先看进度再继续。</li>
+<li>确认标签是 play02.py，按 ⌘F 搜索 Neon Duo，按 Esc，将标题里的 01 改为 02。按 ⌘S 保存，到终端运行下面这行。</li></ol>
+<pre>.venv/bin/python play02.py</pre>
+<p><b>试跑</b>　标题末尾是 02，A、D 能移动，空格还没反应。以后每次试跑都先保存，在终端按 ↑ 确认命令是 play02.py，回车，点击游戏窗口测试，最后关窗。</p></section>
+<section><small>05–12 分钟　/　孩子画地面</small><h2>2　找出脚底的坐标</h2>
+<blockquote>爸爸问“上次的矩形从第 260 格开始，高 48 格。你想把地面画在 260，还是 308？用手指给我看。”</blockquote>
+<p>画布左上角是原点。向下走，y 变大。矩形顶部在 260，脚底边界在 260 + 48 = 308。先在文件顶部加三个数，顶格写。</p>
+<p>找到 <code>LOGICAL_SIZE = (640, 360)</code>，在它下方插入以下代码。</p><pre><code>GROUND_Y = 308
+GRAVITY = 900
+JUMP_SPEED = -360</code></pre>
+<p>GROUND_Y 是地面高度，GRAVITY 表示每秒向下增加多少速度，JUMP_SPEED 是起跳速度。先用第一项画黄线。下一段缩进八格，和 fill 对齐。</p>
+<p>找到 <code>canvas.fill("#071426")</code>，在它下方插入以下代码。</p><pre><code>        pygame.draw.line(canvas, "#FFC247", (0, GROUND_Y), (639, GROUND_Y))</code></pre>
+<p><b>试跑</b>　黄线横跨整张画布，青色矩形踩在线上。按 D 走几步，脚底应一直贴着线。639 是 640 格画布最右侧的横坐标。</p></section>
+<section><small>12–25 分钟　/　先做落地实验</small><h2>3　把角色放到半空，看看它怎么落地</h2>
+<p>① 在 __init__ 中将 <code>pygame.Rect(80, 260, 28, 48)</code> 的 260 临时改成 <b>80</b>。保存试跑。角色悬在空中，按 A、D 仍能左右移动。关窗再继续。</p>
+<p>② 在 __init__ 中记住三个量。y 保存带小数的顶部位置，velocity_y 保存竖直速度，on_ground 表示脚有没有踩地。双等号用于比较。</p>
+<p>找到 <code>self.speed = 150</code>，在它下方插入以下代码。</p><pre><code>        self.y = float(self.rect.y)
+        self.velocity_y = 0.0
+        self.on_ground = self.rect.bottom == GROUND_Y</code></pre>
+<p>③ 到 update 方法的末尾加上下落规则。第一行 if 和 self.rect.x 对齐，最后一行与速度计算对齐。保留下方的 def draw。</p>
+<p>找到 <code>self.rect.x = round(self.x)</code>，在它下方插入以下代码。</p><pre><code>
+        if not self.on_ground:
+            self.velocity_y += GRAVITY * dt
+            self.y += self.velocity_y * dt
+            if self.y + self.rect.height >= GROUND_Y:
+                self.y = GROUND_Y - self.rect.height
+                self.velocity_y = 0.0
+                self.on_ground = True
+            self.rect.y = round(self.y)</code></pre>
+<blockquote>“我松开手，一颗球刚开始掉得慢，后来越来越快。代码里哪行让它越来越快？哪行真的改变了位置？”</blockquote>
+<p>给爸爸的答案是先用重力改变速度，再用速度改变位置。假设一帧是 1/60 秒，第一帧速度从 0 变成 15，位置增加 0.25 格。下一帧速度变成 30，位置增加 0.5 格。小数留在 self.y 里。</p>
+<p><b>试跑</b>　角色从半空落下，约半秒后停住。脚底可能一步跨过黄线，所以用 ≥ 判断，再把顶部放回 308 − 48，速度清零，记录已经落地。观察完把 Rect 的第二个参数从 80 改回 <b>260</b>，保存试跑，确认开局站在地上。</p></section>
+<section><small>25–37 分钟　/　交换键盘，孩子负责找漏洞</small><h2>4　按一下空格，跳一次</h2>
+<blockquote>“向下走，y 越来越大。那要往上跳，速度应该是正数还是负数？”</blockquote>
+<p>爸爸输入，孩子检查缩进。jump 和 update 是两个并排的方法，def 前都有四个空格。只有站在地面上才能起跳，离地时马上关掉再次起跳的许可。</p>
+<p>找到 <code>def update(self, dt):</code>，在它上方插入以下代码。</p><pre><code>    def jump(self):
+        if self.on_ground:
+            self.velocity_y = JUMP_SPEED
+            self.on_ground = False
+</code></pre>
+<p>接着到 main 的事件循环。下面的 elif 要和 <code>if event.type == pygame.QUIT:</code> 对齐，前面十二个空格。保留原来的关窗逻辑。</p>
+<p>找到 <code>running = False</code>，在它下方插入以下代码。</p><pre><code>            elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+                player.jump()</code></pre>
+<p>A、D 要持续读“还按着吗”。空格只听“刚刚按下了吗”。起跳时速度是 −360，重力让它逐渐接近 0，再变为正数，于是角色开始下落。</p>
+<p><b>孩子测试，爸爸观察</b>　先按住空格两秒，落地后应站住。松开再点一次，刚离地就快速再点一次，第二次不能让角色向上蹿。等它落地后松开再按，应该又能跳。最后按住 D 跳一次，确认可以边跑边跳。</p></section>
+<section><small>37–50 分钟　/　孩子接回键盘</small><h2>5　让角色说出自己在做什么</h2>
+<p>① 在 __init__ 给角色一个初始状态。下面的 IDLE 表示站着休息。</p>
+<p>找到 <code>self.on_ground = self.rect.bottom == GROUND_Y</code>，在它下方插入以下代码。</p><pre><code>        self.state = "IDLE"</code></pre>
+<p>② 在 update 末尾判断状态。注意新加的 if 前面只有八个空格，和上一个 <code>if not self.on_ground:</code> 对齐。落地时也需要判断状态。</p>
+<p>找到 <code>self.rect.y = round(self.y)</code>，在它下方插入以下代码。</p><pre><code>
+        if not self.on_ground:
+            self.state = "JUMP" if self.velocity_y &lt; 0 else "FALL"
+        elif direction != 0:
+            self.state = "RUN"
+        else:
+            self.state = "IDLE"</code></pre>
+<blockquote>“如果我按住 D 跳起来，应该显示跑步还是跳跃？电脑先看了哪一个条件？”</blockquote>
+<p>先看是否离地。在空中，速度小于零显示 JUMP，速度为零或向下显示 FALL。在地面，有方向输入显示 RUN，没方向输入显示 IDLE。这里 RUN 代表尝试移动，所以顶着墙按 D 也显示 RUN。</p>
+<p>③ 回到 main，在循环开始前准备一次字体。None 使用 Pygame 自带字体。</p>
+<p>找到 <code>clock = pygame.time.Clock()</code>，在它下方插入以下代码。</p><pre><code>    font = pygame.font.Font(None, 32)</code></pre>
+<p>④ 在每帧画完角色之后、放大画布之前，把状态变成文字图片，贴在画布左上角。下面两行与 player.draw 对齐。</p>
+<p>找到 <code>player.draw(canvas)</code>，在它下方插入以下代码。</p><pre><code>        label = font.render(player.state, True, "#EAF8FF")
+        canvas.blit(label, (12, 10))</code></pre>
+<p><b>试跑</b>　孩子操作，爸爸读出左上角。原地跳应看到 IDLE → JUMP → FALL → IDLE。按住 D 跳应看到 RUN → JUMP → FALL → RUN。最后松开 D，回到 IDLE。</p></section>
+<section><small>50–60 分钟　/　孩子调手感，全家验收</small><h2>6　怎样才能跳得更高？</h2>
+<p>先让孩子选 −240 或 −480，猜哪个跳得更高。只改文件顶部 JUMP_SPEED 的值，每改一次就关窗重跑。请爸爸用手指在屏幕旁标记最高点。−480 的向上初速度更大，跳得更高。最后恢复 −360，保存，再独立演示一遍。</p>
+<ul><li>从静止到跑动，左右都能贴墙停住。跳跃时按 A 或 D 仍能改变方向。</li><li>长按只跳一次，空中不能再跳。每次落地脚底都回到 308。</li><li>让孩子解释为什么上升时速度为负，指出决定 JUMP 和 FALL 的那一行。</li></ul>
+<details><summary>爸爸排错速查</summary>
+<p><b>按空格没反应</b>　先点游戏窗口。检查 elif 是否和处理 QUIT 的 if 对齐。确认 jump 内既设置速度，也把 on_ground 改成 False。</p>
+<p><b>落地后下沉或漂浮</b>　检查比较的是顶部加高度。落地修正要写回 self.y，最后再同步 rect.y。只改 rect.y 会留下旧的小数位置。</p>
+<p><b>跑起来一直显示 IDLE</b>　状态判断要在下落判断外面。确认 font.render 在 while 里面，每帧重新读取 player.state。</p>
+<p><b>报 AttributeError 或缩进错误</b>　核对 self.state 是否写在 __init__ 内。jump、update、draw 三个 def 都缩进四格。点击下方完整代码逐段对照。</p></details>
+<p>保留 play02.py。下一关加挥刀动作时，可以继续用左上角文字检查角色状态。</p></section>
+<section id="answer"><small>爸爸核对用　/　完整参考</small><h2>第 02 关完成版</h2>
+<p><a href="lesson02.py" download>下载 lesson02.py</a>　项目里已有这份文件，可直接在项目根目录运行。</p>
+<pre>.venv/bin/python tutorial/lesson02.py</pre>
+<pre><code>import pygame
+
+WINDOW_SIZE = (1280, 720)
+LOGICAL_SIZE = (640, 360)
+GROUND_Y = 308
+GRAVITY = 900
+JUMP_SPEED = -360
+
+
+class Player:
+    def __init__(self):
+        self.rect = pygame.Rect(80, 260, 28, 48)
+        self.x = float(self.rect.x)
+        self.speed = 150
+        self.y = float(self.rect.y)
+        self.velocity_y = 0.0
+        self.on_ground = self.rect.bottom == GROUND_Y
+        self.state = "IDLE"
+
+    def jump(self):
+        if self.on_ground:
+            self.velocity_y = JUMP_SPEED
+            self.on_ground = False
+
+    def update(self, dt):
+        keys = pygame.key.get_pressed()
+        direction = keys[pygame.K_d] - keys[pygame.K_a]
+        self.x += direction * self.speed * dt
+        max_x = LOGICAL_SIZE[0] - self.rect.width
+        self.x = max(0, min(self.x, max_x))
+        self.rect.x = round(self.x)
+
+        if not self.on_ground:
+            self.velocity_y += GRAVITY * dt
+            self.y += self.velocity_y * dt
+            if self.y + self.rect.height >= GROUND_Y:
+                self.y = GROUND_Y - self.rect.height
+                self.velocity_y = 0.0
+                self.on_ground = True
+            self.rect.y = round(self.y)
+
+        if not self.on_ground:
+            self.state = "JUMP" if self.velocity_y &lt; 0 else "FALL"
+        elif direction != 0:
+            self.state = "RUN"
+        else:
+            self.state = "IDLE"
+
+    def draw(self, target):
+        pygame.draw.rect(target, "#22D3E6", self.rect)
+
+
+def main():
+    pygame.init()
+    screen = pygame.display.set_mode(WINDOW_SIZE)
+    pygame.display.set_caption("Neon Duo | 02")
+    canvas = pygame.Surface(LOGICAL_SIZE)
+    clock = pygame.time.Clock()
+    font = pygame.font.Font(None, 32)
+    player = Player()
+    running = True
+
+    while running:
+        dt = clock.tick(60) / 1000
+
+        # 输入：接收关闭窗口的请求
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+                player.jump()
+
+        player.update(dt)
+
+        canvas.fill("#071426")
+        pygame.draw.line(canvas, "#FFC247", (0, GROUND_Y), (639, GROUND_Y))
+        player.draw(canvas)
+        label = font.render(player.state, True, "#EAF8FF")
+        canvas.blit(label, (12, 10))
+        pygame.transform.scale(canvas, WINDOW_SIZE, screen)
+        pygame.display.flip()
+
+    pygame.quit()
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+<a href="index.html#mission-02">回到共同教程，勾选第 02 关 →</a></section>
+<p><a href="lesson03.html">下一课 · 第 03 关　挥出第一刀 →</a></p>
+</main></html>

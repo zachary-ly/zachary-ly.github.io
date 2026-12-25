@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 05 关 · 编排 10 秒战斗节奏｜爸爸实操课</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#eaf8ff;font:17px/1.85 "PingFang SC",system-ui,sans-serif}
+main{width:min(900px,92%);margin:auto;padding-bottom:60px}
+nav,header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+nav{padding:18px 0;border-bottom:1px solid #29465f}
+a,b,summary{color:#22d3e6}summary{cursor:pointer}
+header{padding:36px 0}header div{flex:1 1 320px}
+figure{margin:0;flex:1 1 270px;text-align:center;font-size:14px;color:#afc9dc}
+svg{display:block;width:100%;border:1px solid #42617b;margin-bottom:8px}
+h1,h2{line-height:1.35;margin:12px 0}h1{font-size:clamp(32px,5vw,46px)}
+small{color:#ffc247;font:700 15px monospace}
+section{border-top:1px solid #29465f;padding:30px 0}
+blockquote{margin:16px 0;padding:12px 18px;background:#102a46;border-left:4px solid #ffc247}
+pre{background:#030b14;padding:16px;overflow:auto;line-height:1.55;font-size:15px;border:1px solid #29465f}
+code{font-family:Menlo,Consolas,monospace;overflow-wrap:anywhere}
+li{margin-bottom:10px}ol{padding-left:1.5em}
+@media print{body,pre,blockquote{color:black;background:white}a,b,summary,small{color:#13496c}pre{white-space:pre-wrap}h2{break-after:avoid}nav{display:none}}
+.old{border-left:4px solid #ffc247;background:#102a46}
+.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font: bold 16px monospace;color:#22d3e6}
+</style>
+<main>
+<nav><a href="lesson04.html#answer">← 第 04 关完成版</a><a href="dad-guide.html#mission-briefs">爸爸手册</a><a href="#answer">完整代码 ↓</a></nav>
+<header><div><small>第 05 关　/　父子实操课　60 分钟</small>
+<h1>编排 10 秒战斗节奏</h1>
+爸爸数到十，孩子故意不挥刀。Boss 会不会出现？今天你们要把答案写进游戏里。</div>
+<figure><svg viewBox="0 0 420 200" role="img" aria-label="两架无人机先后被击落，机甲才落地"><path d="M5 170H415" stroke="#ffc247" stroke-width="3"/><rect x="22" y="122" width="28" height="48" fill="#22d3e6"/><g fill="#eaf8ff"><ellipse cx="110" cy="111" rx="23" ry="15"/><ellipse cx="200" cy="85" rx="23" ry="15"/></g><g fill="#f02d92"><circle cx="110" cy="111" r="8"/><circle cx="200" cy="85" r="8"/></g><rect x="275" y="54" width="128" height="116" fill="#b65320" rx="10"/><rect x="287" y="70" width="104" height="84" fill="#26345f"/><circle cx="339" cy="112" r="17" fill="#22d3e6"/><path d="M339 4v36m-10 -10 10 10 10 -10" fill="none" stroke="#ffc247" stroke-width="4"/></svg>出场顺序示意 · 实际每次只来一架无人机</figure></header>
+<section><small>课前　/　爸爸先试一次</small><h2>用同一份程序，玩出两种节奏</h2>
+<p>用 VS Code 打开 pygamedemo，点“终端 → 新建终端”。逐行执行，先关上一关窗口再启动下一关。缺 pygame 时按<a href="lesson00.html">第 00 关课前准备</a>安装。</p>
+<pre>cd /Volumes/data/code/python/pygame/pygamedemo
+.venv/bin/python tutorial/lesson04.py
+.venv/bin/python tutorial/lesson05.py</pre>
+<p>第 04 关打掉一架就结束。第 05 关先点游戏窗口，站在原地等 10 秒，观察顶部仍是 DRONE_WAVE。按 R 重开。等第一架停在右侧，点 J，等左上角回到 IDLE 再点 J。第二架靠近后照做。20 分时会出现 WARNING，橙色机甲从上方落地。</p>
+<p>按这个节奏，开场 1.5 秒，两架各飞约 2.9 秒，每架用两刀，再加 1.5 秒落地，全程约 10 秒。孩子多等一会儿也可以。本课到 BOSS_FIGHT 为止，机甲还不会攻击或扣血。</p></section>
+<section><small>00–05 分钟　/　孩子导航，爸爸打字</small><h2>1　先给故事排个顺序</h2>
+<p class="flow">INTRO → DRONE_WAVE → BOSS_INTRO → BOSS_FIGHT</p>
+<blockquote>“把四个名字写在纸上。哪两条箭头可以靠秒表？哪一条必须等玩家做成一件事？”</blockquote>
+<p>第一条等开场结束，第二条等最后一架被击落，第三条等机甲落地。让孩子拿着纸，稍后对照屏幕报幕。</p>
+<p>打开 play04.py，若上次做过其他实验，打开 tutorial/lesson04.py。按 ⇧⌘S 另存为项目根目录下的 <code>play05.py</code>，与 main.py 同级。已有同名练习就先核对进度。按 ⌘F 搜索 set_caption，按 Esc，只把引号内的 Neon Duo | 04 改成 Neon Duo | 05。按 ⌘S，回终端运行。</p>
+<pre>.venv/bin/python play05.py</pre>
+<p><b>试跑</b>　标题末尾是 05，游戏仍只有一架。下文黄边代码用于找位置，深色代码是要输入的内容。每节全部改完再按 ⌘S，点终端按 ↑ 确认命令是 play05.py，回车测试，关窗再继续。</p></section>
+<section><small>05–12 分钟　/　给四幕起名</small><h2>2　让 Python 认识场景名称</h2>
+<p>找到下面的代码，在它上方插入新代码。</p><pre class="old">import pygame</pre><small>插入</small><pre><code>from enum import Enum, auto</code></pre><p>找到下面的代码，在它下方插入新代码。</p><pre class="old">ATTACK_RATE = 1.0</pre><small>插入</small><pre><code>INTRO_TIME = 1.5
+LAND_TIME = 1.5
+
+
+class SceneState(Enum):
+    INTRO = auto()
+    DRONE_WAVE = auto()
+    BOSS_INTRO = auto()
+    BOSS_FIGHT = auto()</code></pre>
+<p>以上都在文件顶部。class 和 class Player 一样顶格写。Enum 把可选名字放在一起，auto() 自动给每个名字分配不同的值。INTRO_TIME 和 LAND_TIME 的单位都是秒。</p>
+<p><b>试跑</b>　画面没变就对了。请孩子指出代表“无人机正在战斗”的名字。左上角的 JUMP、SLASH 描述角色正在做什么，DRONE_WAVE 描述整场游戏进行到哪里，两者可以同时成立。</p></section>
+<section><small>12–25 分钟　/　把开场交给计时器</small><h2>3　先等 1.5 秒，再派第一架</h2>
+<p>① 在 Drone 类结束后增加 Scene 类，class 顶格。transition 在换幕时执行一次，update 每帧执行。elapsed 只记录当前这一幕过了多久。</p>
+<p>找到下面的代码，在它上方插入新代码。</p><pre class="old">def main():</pre><small>插入</small><pre><code>class Scene:
+    def __init__(self):
+        self.drones = []
+        self.transition(SceneState.INTRO)
+
+    def transition(self, state):
+        self.state = state
+        self.elapsed = 0.0
+        if state is SceneState.DRONE_WAVE:
+            self.drones.append(Drone())
+
+    def update(self, dt):
+        self.elapsed += dt
+        if self.state is SceneState.INTRO:
+            if self.elapsed >= INTRO_TIME:
+                self.transition(SceneState.DRONE_WAVE)
+
+</code></pre>
+<p>② 在 main 中有两处创建玩家和无人机。第一处是启动游戏，第二处是按 R 重开，两处一起改。drones 和 scene.drones 指向同一份列表，旧的碰撞代码仍能用。</p>
+<p>替换下面的原代码。</p><pre class="old">    player = Player()
+    drones = [Drone()]</pre><small>改成</small><pre><code>    player = Player()
+    scene = Scene()
+    drones = scene.drones</code></pre><p>替换下面的原代码。</p><pre class="old">                player = Player()
+                drones = [Drone()]</pre><small>改成</small><pre><code>                player = Player()
+                scene = Scene()
+                drones = scene.drones</code></pre>
+<p>③ 找到旧的移除语句。新行前面只有八个空格，和 canvas.fill 对齐。它要放在遍历无人机的循环外，否则开场没有无人机，时钟也不会走。</p>
+<p>找到下面的代码，在它下方插入新代码。</p><pre class="old">                drones.remove(drone)</pre><small>插入</small><pre><code>
+        scene.update(dt)</code></pre>
+<p>④ 把当前幕的名字画在分数旁边。保留下面的 scale 和 flip。</p>
+<p>找到下面的代码，在它下方插入新代码。</p><pre class="old">        canvas.blit(points, (480, 10))</pre><small>插入</small><pre><code>        phase = font.render(scene.state.name, True, "#22D3E6")
+        canvas.blit(phase, (210, 10))</code></pre>
+<p><b>试跑</b>　开局出现 INTRO，约 1.5 秒后变成 DRONE_WAVE。按 R 再看一次。打掉第一架，分数变 10，顶部仍是 DRONE_WAVE。下一节补上这条箭头。</p></section><section><small>25–40 分钟　/　交换键盘，孩子写波次</small><h2>4　场上空了，还有谁没出发？</h2>
+<blockquote>“第一架刚爆炸，跑道上暂时是空的。第二架还在机库里。这时能让 Boss 出来吗？”</blockquote>
+<p>① 在 Scene 的 __init__ 中记录还没出发的数量。每派出一架就减一。新方法 send_drone 和 transition 的 def 对齐。先只改下面两处。</p>
+<p>找到下面的代码，在它下方插入新代码。</p><pre class="old">        self.drones = []</pre><small>插入</small><pre><code>        self.remaining = 2</code></pre><p>替换下面的原代码。</p><pre class="old">            self.drones.append(Drone())</pre><small>改成</small><pre><code>            self.send_drone()
+
+    def send_drone(self):
+        self.drones.append(Drone())
+        self.remaining -= 1</code></pre>
+<p>② 找 Scene.update 里的切换语句，新加的 elif 和检查 INTRO 的 if 对齐。先检查场上是否为空，再看机库是否还有存货。</p>
+<p>找到下面的代码，在它下方插入新代码。</p><pre class="old">                self.transition(SceneState.DRONE_WAVE)</pre><small>插入</small><pre><code>        elif self.state is SceneState.DRONE_WAVE:
+            if not self.drones:
+                if self.remaining > 0:
+                    self.send_drone()
+                else:
+                    self.transition(SceneState.BOSS_INTRO)</code></pre>
+<p>③ 回到 Drone.update，把追踪速度从 140 提到 180，让两次等候短一点。别改玩家的 speed。</p>
+<p>替换下面的原代码。</p><pre class="old">        step = 140 * dt</pre><small>改成</small><pre><code>        step = 180 * dt</code></pre>
+<p>④ 回到 main，显示 LEFT。它等于场上的数量加还没出发的数量。</p>
+<p>找到下面的代码，在它下方插入新代码。</p><pre class="old">        canvas.blit(phase, (210, 10))</pre><small>插入</small><pre><code>        if scene.state is SceneState.DRONE_WAVE:
+            count = len(drones) + scene.remaining
+            text = font.render(f"LEFT {count}", True, "#EAF8FF")
+            canvas.blit(text, (264, 42))</code></pre>
+<p><b>试跑</b>　开局等第一架靠近，LEFT 2。第一刀后还是 2，第二刀后 SCORE 10、LEFT 1。停手等十秒，第二架仍在。再用两刀打掉它，SCORE 20，顶部显示 BOSS_INTRO。此时还看不到机甲。</p>
+<p><b>给爸爸的追问</b>　为什么没有同时冒出几十架？每次派出一架，列表就有成员，下一帧的 <code>not self.drones</code> 不再成立。</p></section>
+<section><small>40–52 分钟　/　孩子设计落地动作</small><h2>5　让机甲只出现一次</h2>
+<p>① 在 Scene 中预留机甲的位置。None 表示这一局还没有机甲。</p>
+<p>找到下面的代码，在它下方插入新代码。</p><pre class="old">        self.remaining = 2</pre><small>插入</small><pre><code>        self.boss = None</code></pre>
+<p>② 下面用下一行方法名帮你定位。选中从 self.send_drone() 到 def send_drone(self): 的三行，包含空行。替换后保留原方法体里的 append 和减一操作。机甲高 116，顶部从 −116 开始，脚底刚好在画布上沿。</p>
+<p>替换下面的原代码。</p><pre class="old">            self.send_drone()
+
+    def send_drone(self):</pre><small>改成</small><pre><code>            self.send_drone()
+        elif state is SceneState.BOSS_INTRO:
+            self.boss = pygame.Rect(464, -116, 128, 116)
+
+    def send_drone(self):</code></pre>
+<p>③ 在 Scene.update 最后一行下方增加落地逻辑和绘制方法。elif 前八格，def draw_boss 前四格。换幕时只创建一次矩形，之后每帧移动同一个矩形。</p>
+<p>找到下面的代码，在它下方插入新代码。</p><pre class="old">                    self.transition(SceneState.BOSS_INTRO)</pre><small>插入</small><pre><code>        elif self.state is SceneState.BOSS_INTRO:
+            progress = min(1.0, self.elapsed / LAND_TIME)
+            self.boss.bottom = round(GROUND_Y * progress ** 2)
+            if progress >= 1.0:
+                self.transition(SceneState.BOSS_FIGHT)
+
+    def draw_boss(self, target):
+        if self.boss is None:
+            return
+        pygame.draw.rect(target, "#B65320", self.boss, border_radius=10)
+        pygame.draw.rect(target, "#26345F", self.boss.inflate(-24, -32))
+        pygame.draw.circle(target, "#22D3E6", self.boss.center, 17)</code></pre>
+<blockquote>“进度走到一半，脚底落到地面的一半了吗？”</blockquote>
+<p>0.5 的平方是 0.25，所以脚底在 308 × 0.25 = 77。后半段走得更快。min 把进度封顶在 1，脚底最终停在 308。换到 BOSS_FIGHT 后，落地分支不再执行。</p>
+<p>④ 在 main 中先画机甲再画玩家。最后给 LEFT 的判断加两个并列分支，elif 和判断 DRONE_WAVE 的 if 对齐。</p>
+<p>找到下面的代码，在它上方插入新代码。</p><pre class="old">        player.draw(canvas, debug)</pre><small>插入</small><pre><code>        scene.draw_boss(canvas)</code></pre><p>找到下面的代码，在它下方插入新代码。</p><pre class="old">            canvas.blit(text, (264, 42))</pre><small>插入</small><pre><code>        elif scene.state is SceneState.BOSS_INTRO:
+            canvas.blit(font.render("WARNING", True, "#FFC247"), (260, 42))
+        elif scene.state is SceneState.BOSS_FIGHT:
+            canvas.blit(font.render("R : REPLAY", True, "#EAF8FF"), (260, 42))</code></pre>
+<p><b>试跑</b>　击落第二架后出现 WARNING，机甲从右上方落下，约 1.5 秒后显示 BOSS_FIGHT。等五秒，机甲应稳稳停在黄线上。按 R，它应立即消失。</p></section>
+<section><small>52–60 分钟　/　爸爸计时，孩子验收</small><h2>6　试着打乱剧情</h2>
+<ol><li>按 R 后不攻击，等 10 秒。能跳、能跑，仍显示 DRONE_WAVE 和 LEFT 2。</li>
+<li>打掉第一架后停手。能看到第二架，得分 10，机甲不能出现。</li>
+<li>第二架爆炸后，在 WARNING 期间按 R。分数清零，火花和机甲消失，重新从 INTRO 开始。</li>
+<li>再完整打一次。20 分后只落下一台机甲。按 F1 可切换碰撞框，按 R 仍可重开。</li></ol>
+<p><b>孩子加试</b>　只把 self.remaining = 2 改成 3。先猜最后会得多少分，再试跑。三架都击落后应得 30 分，说明换幕靠的是敌人数量。恢复 2，保存。</p>
+<details><summary>爸爸排错速查</summary>
+<p><b>一直显示 INTRO</b>　确认 scene.update(dt) 在 while 内、for drone 外。Scene() 只在开局和按 R 时创建。</p>
+<p><b>第一架击落后没有第二架</b>　检查 drones = scene.drones 在两处都改了，不能写成 copy()。检查 send_drone 每次只减一。</p>
+<p><b>机甲反复从上方出现</b>　检查创建矩形的代码是否只在 transition 中，切换 BOSS_INTRO 的判断是否仍在 DRONE_WAVE 分支里。</p>
+<p><b>看不到 WARNING</b>　检查 LEFT、WARNING 和 R 提示的三个分支是否对齐。可临时将 LAND_TIME 调为 4.0，观察后恢复 1.5。</p></details>
+<p>请孩子指着纸上的箭头，解释为什么等十秒也不能跳过无人机。保存 play05.py。下一课从机甲落地的这一刻开始，设计它的第一招。</p></section>
+<section id="answer"><small>爸爸核对用　/　完整参考</small><h2>第 05 关完成版</h2>
+<p><a href="lesson05.py" download>下载 lesson05.py</a>　项目里已有这份文件，直接在项目根目录运行。</p>
+<pre>.venv/bin/python tutorial/lesson05.py</pre>
+<pre><code>from enum import Enum, auto
+import pygame
+
+WINDOW_SIZE = (1280, 720)
+LOGICAL_SIZE = (640, 360)
+GROUND_Y = 308
+GRAVITY = 900
+JUMP_SPEED = -360
+ATTACK_TOTAL = 0.34
+HIT_START, HIT_END = 0.10, 0.22
+ATTACK_RATE = 1.0
+INTRO_TIME = 1.5
+LAND_TIME = 1.5
+
+
+class SceneState(Enum):
+    INTRO = auto()
+    DRONE_WAVE = auto()
+    BOSS_INTRO = auto()
+    BOSS_FIGHT = auto()
+
+
+class Player:
+    def __init__(self):
+        self.rect = pygame.Rect(80, 260, 28, 48)
+        self.x = float(self.rect.x)
+        self.speed = 150
+        self.y = float(self.rect.y)
+        self.velocity_y = 0.0
+        self.on_ground = self.rect.bottom == GROUND_Y
+        self.state = "IDLE"
+        self.facing = 1
+        self.attack_time = ATTACK_TOTAL
+        self.hit_this_attack = set()
+
+    def jump(self):
+        if self.on_ground:
+            self.velocity_y = JUMP_SPEED
+            self.on_ground = False
+
+    def attack(self):
+        if self.attack_time >= ATTACK_TOTAL:
+            self.attack_time = 0.0
+            self.hit_this_attack.clear()
+
+    def update(self, dt):
+        self.attack_time = min(ATTACK_TOTAL, self.attack_time + dt * ATTACK_RATE)
+        keys = pygame.key.get_pressed()
+        direction = keys[pygame.K_d] - keys[pygame.K_a]
+        if direction != 0:
+            self.facing = direction
+        self.x += direction * self.speed * dt
+        max_x = LOGICAL_SIZE[0] - self.rect.width
+        self.x = max(0, min(self.x, max_x))
+        self.rect.x = round(self.x)
+
+        if not self.on_ground:
+            self.velocity_y += GRAVITY * dt
+            self.y += self.velocity_y * dt
+            if self.y + self.rect.height >= GROUND_Y:
+                self.y = GROUND_Y - self.rect.height
+                self.velocity_y = 0.0
+                self.on_ground = True
+            self.rect.y = round(self.y)
+
+        if not self.on_ground:
+            self.state = "JUMP" if self.velocity_y &lt; 0 else "FALL"
+        elif direction != 0:
+            self.state = "RUN"
+        else:
+            self.state = "IDLE"
+
+        if self.attack_time &lt; HIT_START:
+            self.state = "WINDUP"
+        elif self.attack_time &lt; HIT_END:
+            self.state = "SLASH"
+        elif self.attack_time &lt; ATTACK_TOTAL:
+            self.state = "RECOVER"
+
+    def attack_rect(self):
+        if not (HIT_START &lt;= self.attack_time &lt; HIT_END):
+            return None
+        x = self.rect.right if self.facing == 1 else self.rect.left - 38
+        return pygame.Rect(x, self.rect.y + 8, 38, 32)
+
+    def draw(self, target, debug):
+        pygame.draw.rect(target, "#22D3E6", self.rect)
+        eye_x = self.rect.centerx + self.facing * 8
+        pygame.draw.circle(target, "#071426", (eye_x, self.rect.y + 10), 3)
+        box = self.attack_rect()
+        if self.attack_time &lt; ATTACK_TOTAL:
+            start = self.rect.center
+            if self.attack_time &lt; HIT_START:
+                dx, dy = 12, -42
+            elif self.attack_time &lt; HIT_END:
+                dx, dy = 47, -6
+            else:
+                dx, dy = 25, 20
+            end = (start[0] + self.facing * dx, start[1] + dy)
+            pygame.draw.line(target, "#EAF8FF", start, end, 3)
+        if debug and box is not None:
+            pygame.draw.rect(target, "#FFC247", box, 2)
+
+
+class Drone:
+    def __init__(self):
+        self.rect = pygame.Rect(LOGICAL_SIZE[0], 270, 36, 24)
+        self.x = float(self.rect.x)
+        self.hp = 2
+
+    def update(self, dt, player):
+        side = 1 if self.rect.centerx >= player.rect.centerx else -1
+        if player.rect.centerx &lt; 64:
+            side = 1
+        elif player.rect.centerx > LOGICAL_SIZE[0] - 64:
+            side = -1
+        goal = player.rect.centerx + side * 46 - self.rect.width / 2
+        step = 180 * dt
+        self.x += max(-step, min(step, goal - self.x))
+        self.rect.x = round(self.x)
+
+    def draw(self, target, debug):
+        pygame.draw.ellipse(target, "#EAF8FF", self.rect)
+        pygame.draw.circle(target, "#F02D92", self.rect.center, 7)
+        for i in range(self.hp):
+            x = self.rect.left + i * 19
+            pygame.draw.rect(target, "#22D3E6", (x, self.rect.top - 8, 17, 4))
+        if debug:
+            pygame.draw.rect(target, "#F02D92", self.rect, 1)
+
+
+class Scene:
+    def __init__(self):
+        self.drones = []
+        self.remaining = 2
+        self.boss = None
+        self.transition(SceneState.INTRO)
+
+    def transition(self, state):
+        self.state = state
+        self.elapsed = 0.0
+        if state is SceneState.DRONE_WAVE:
+            self.send_drone()
+        elif state is SceneState.BOSS_INTRO:
+            self.boss = pygame.Rect(464, -116, 128, 116)
+
+    def send_drone(self):
+        self.drones.append(Drone())
+        self.remaining -= 1
+
+    def update(self, dt):
+        self.elapsed += dt
+        if self.state is SceneState.INTRO:
+            if self.elapsed >= INTRO_TIME:
+                self.transition(SceneState.DRONE_WAVE)
+        elif self.state is SceneState.DRONE_WAVE:
+            if not self.drones:
+                if self.remaining > 0:
+                    self.send_drone()
+                else:
+                    self.transition(SceneState.BOSS_INTRO)
+        elif self.state is SceneState.BOSS_INTRO:
+            progress = min(1.0, self.elapsed / LAND_TIME)
+            self.boss.bottom = round(GROUND_Y * progress ** 2)
+            if progress >= 1.0:
+                self.transition(SceneState.BOSS_FIGHT)
+
+    def draw_boss(self, target):
+        if self.boss is None:
+            return
+        pygame.draw.rect(target, "#B65320", self.boss, border_radius=10)
+        pygame.draw.rect(target, "#26345F", self.boss.inflate(-24, -32))
+        pygame.draw.circle(target, "#22D3E6", self.boss.center, 17)
+
+
+def main():
+    pygame.init()
+    screen = pygame.display.set_mode(WINDOW_SIZE)
+    pygame.display.set_caption("Neon Duo | 05")
+    canvas = pygame.Surface(LOGICAL_SIZE)
+    clock = pygame.time.Clock()
+    font = pygame.font.Font(None, 32)
+    player = Player()
+    scene = Scene()
+    drones = scene.drones
+    score = 0
+    explosions = []
+    debug = True
+    running = True
+
+    while running:
+        dt = clock.tick(60) / 1000
+
+        # 输入：接收关闭窗口的请求
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+                player.jump()
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_j:
+                player.attack()
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_F1:
+                debug = not debug
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_r:
+                player = Player()
+                scene = Scene()
+                drones = scene.drones
+                score = 0
+                explosions = []
+
+        player.update(dt)
+        explosions = [(pos, age + dt) for pos, age in explosions
+                      if age + dt &lt; 0.4]
+        hitbox = player.attack_rect()
+        for drone in drones.copy():
+            drone.update(dt, player)
+            if hitbox is not None and hitbox.colliderect(drone.rect):
+                if drone not in player.hit_this_attack:
+                    drone.hp -= 1
+                    player.hit_this_attack.add(drone)
+            if drone.hp &lt;= 0:
+                score += 10
+                explosions.append((drone.rect.center, 0.0))
+                drones.remove(drone)
+
+        scene.update(dt)
+
+        canvas.fill("#071426")
+        pygame.draw.line(canvas, "#FFC247", (0, GROUND_Y), (639, GROUND_Y))
+        scene.draw_boss(canvas)
+        player.draw(canvas, debug)
+        for drone in drones:
+            drone.draw(canvas, debug)
+        for pos, age in explosions:
+            radius = 6 + int(age * 90)
+            pygame.draw.circle(canvas, "#FF7426", pos, radius, 3)
+            pygame.draw.circle(canvas, "#FFC247", pos, radius // 2, 2)
+            bonus = font.render("+10", True, "#EAF8FF")
+            canvas.blit(bonus, (pos[0] - 16, pos[1] - radius - 22))
+        label = font.render(player.state, True, "#EAF8FF")
+        canvas.blit(label, (12, 10))
+        points = font.render(f"SCORE {score}", True, "#FFC247")
+        canvas.blit(points, (480, 10))
+        phase = font.render(scene.state.name, True, "#22D3E6")
+        canvas.blit(phase, (210, 10))
+        if scene.state is SceneState.DRONE_WAVE:
+            count = len(drones) + scene.remaining
+            text = font.render(f"LEFT {count}", True, "#EAF8FF")
+            canvas.blit(text, (264, 42))
+        elif scene.state is SceneState.BOSS_INTRO:
+            canvas.blit(font.render("WARNING", True, "#FFC247"), (260, 42))
+        elif scene.state is SceneState.BOSS_FIGHT:
+            canvas.blit(font.render("R : REPLAY", True, "#EAF8FF"), (260, 42))
+        pygame.transform.scale(canvas, WINDOW_SIZE, screen)
+        pygame.display.flip()
+
+    pygame.quit()
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+<a href="index.html#mission-05">回到共同教程，勾选第 05 关 →</a></section>
+<p><a href="lesson06.html">下一课 · 第 06 关　让 Boss 会思考 →</a></p>
+</main></html>

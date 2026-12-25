@@ -1,0 +1,81 @@
+{
+  "logical_resolution": [640, 360],
+  "display_resolution": [1280, 720],
+  "pixel_scale": 2,
+  "prototype_files": {
+    "background": "assets/backgrounds/rooftop_640x360.png",
+    "player_idle": "assets/sprites/player/player_idle.png",
+    "player_idle_strip": "assets/sprites/player/player_idle_strip.png",
+    "player_run_strip": "assets/sprites/player/player_run_strip.png",
+    "player_attack_strip": "assets/sprites/player/player_attack_1_strip.png",
+    "player_hurt_strip": "assets/sprites/player/player_hurt_strip.png",
+    "drone_idle": "assets/sprites/enemies/drone_idle.png",
+    "drone_fly_strip": "assets/sprites/enemies/drone_fly_strip.png",
+    "drone_explode_strip": "assets/sprites/enemies/drone_explode_strip.png",
+    "boss_idle": "assets/sprites/enemies/boss_idle.png",
+    "boss_idle_strip": "assets/sprites/enemies/boss_idle_strip.png",
+    "boss_slam_strip": "assets/sprites/enemies/boss_slam_placeholder_strip.png",
+    "slash_strip": "assets/effects/slash_strip.png",
+    "explosion_strip": "assets/effects/explosion_strip.png",
+    "hud": "assets/ui/hud_frame.png"
+  },
+  "palette": {
+    "background_dark": "#071426",
+    "city_shadow": "#102A46",
+    "indigo": "#26345F",
+    "neon_cyan": "#22D3E6",
+    "neon_magenta": "#F02D92",
+    "energy_yellow": "#FFC247",
+    "spark_orange": "#FF7426",
+    "highlight": "#EAF8FF"
+  },
+  "sprites": {
+    "player": {
+      "frame_size": [64, 64],
+      "animations": {
+        "idle": {"frames": 6, "fps": 8},
+        "run": {"frames": 8, "fps": 12},
+        "jump": {"frames": 2, "fps": 8},
+        "fall": {"frames": 2, "fps": 8},
+        "attack_1": {"frames": 6, "fps": 18},
+        "dash": {"frames": 4, "fps": 16},
+        "hurt": {"frames": 3, "fps": 12},
+        "defeat": {"frames": 8, "fps": 10}
+      }
+    },
+    "drone": {
+      "frame_size": [48, 48],
+      "animations": {
+        "idle": {"frames": 4, "fps": 8},
+        "fly": {"frames": 4, "fps": 10},
+        "attack": {"frames": 6, "fps": 12},
+        "hurt": {"frames": 2, "fps": 12},
+        "explode": {"frames": 8, "fps": 20}
+      }
+    },
+    "boss": {
+      "frame_size": [176, 176],
+      "animations": {
+        "idle": {"frames": 6, "fps": 8},
+        "walk": {"frames": 8, "fps": 10},
+        "slam": {"frames": 8, "fps": 12},
+        "core_shot": {"frames": 6, "fps": 12},
+        "hurt": {"frames": 3, "fps": 12},
+        "defeat": {"frames": 12, "fps": 12}
+      }
+    }
+  },
+  "effects": {
+    "slash": {"frame_size": [96, 96], "frames": 6, "fps": 18},
+    "explosion_small": {"frame_size": [64, 64], "frames": 8, "fps": 20},
+    "spark": {"frame_size": [32, 32], "frames": 6, "fps": 20},
+    "landing_dust": {"frame_size": [32, 16], "frames": 5, "fps": 16}
+  },
+  "backgrounds": {
+    "sky": [640, 360],
+    "far_city": [960, 240],
+    "mid_city": [960, 260],
+    "near_structures": [1280, 280],
+    "floor_tile": [64, 32]
+  }
+}

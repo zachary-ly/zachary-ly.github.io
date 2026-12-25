@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 03 关 · 挥出第一刀｜爸爸实操课</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#eaf8ff;font:17px/1.85 "PingFang SC",system-ui,sans-serif}
+main{width:min(900px,92%);margin:auto;padding-bottom:60px}
+nav,header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+nav{padding:18px 0;border-bottom:1px solid #29465f}
+a,b,summary{color:#22d3e6}summary{cursor:pointer}
+header{padding:36px 0}header div{flex:1 1 320px}
+figure{margin:0;flex:1 1 270px;text-align:center;font-size:14px;color:#afc9dc}
+svg{display:block;width:100%;border:1px solid #42617b;margin-bottom:8px}
+h1,h2{line-height:1.35;margin:12px 0}h1{font-size:clamp(32px,5vw,46px)}
+small{color:#ffc247;font:700 15px monospace}
+section{border-top:1px solid #29465f;padding:30px 0}
+blockquote{margin:16px 0;padding:12px 18px;background:#102a46;border-left:4px solid #ffc247}
+pre{background:#030b14;padding:16px;overflow:auto;line-height:1.55;font-size:15px;border:1px solid #29465f}
+code{font-family:Menlo,Consolas,monospace;overflow-wrap:anywhere}
+li{margin-bottom:10px}ol{padding-left:1.5em}
+@media print{body,pre,blockquote{color:black;background:white}a,b,summary,small{color:#13496c}pre{white-space:pre-wrap}h2{break-after:avoid}nav{display:none}}
+</style>
+<main>
+<nav><a href="lesson02.html#answer">← 第 02 关完成版</a><a href="dad-guide.html#mission-briefs">爸爸手册</a><a href="#answer">核对完整代码 ↓</a></nav>
+<header><div><small>第 03 关　/　父子实操课　75 分钟</small>
+<h1>挥出第一刀</h1>
+今天请孩子做裁判。爸爸按 J，孩子喊出哪一刻能打中目标。先用五倍慢动作看清楚，再恢复正常速度。无人机和扣血留到下一课。</div>
+<figure><svg viewBox="0 0 480 220" role="img" aria-label="抬刀、挥出、收刀三幅图，中间一幅有黄色攻击框">
+<g transform="translate(32 46) scale(1.5)"><rect width="28" height="48" fill="#22d3e6"/><circle cx="22" cy="10" r="3" fill="#071426"/><path d="M14 24l12 -42" stroke="#eaf8ff" stroke-width="3"/></g><g transform="translate(192 46) scale(1.5)"><rect width="28" height="48" fill="#22d3e6"/><circle cx="22" cy="10" r="3" fill="#071426"/><path d="M14 24l47 -6" stroke="#eaf8ff" stroke-width="3"/><rect x="28" y="8" width="38" height="32" stroke="#ffc247" stroke-width="2" fill="none"/></g><g transform="translate(352 46) scale(1.5)"><rect width="28" height="48" fill="#22d3e6"/><circle cx="22" cy="10" r="3" fill="#071426"/><path d="M14 24l25 20" stroke="#eaf8ff" stroke-width="3"/></g>
+<g font-size="19" fill="#eaf8ff" text-anchor="middle"><text x="80" y="150">准备</text><text x="240" y="150">命中有效</text><text x="400" y="150">收招</text></g><path d="M20 180H460" stroke="#29465f" stroke-width="14"/><path d="M149 180H305" stroke="#ffc247" stroke-width="14"/></svg>一刀共 0.34 秒 · 黄色区间持续 0.12 秒</figure></header>
+<section><small>课前　/　爸爸先练一次</small><h2>检查起点与完成版</h2>
+<p>在 VS Code 打开 pygamedemo，点击“终端 → 新建终端”。逐行执行，关掉前一个游戏窗口再运行下一行。缺少 pygame 时看<a href="lesson00.html">第 00 关课前准备</a>。</p>
+<pre>cd /Volumes/data/code/python/pygame/pygamedemo
+.venv/bin/python tutorial/lesson02.py
+.venv/bin/python tutorial/lesson03.py</pre>
+<p>第一份能跑能跳。第二份点一下游戏窗口，按 J 看刀光，按 F1 切换黄框，再按 J 比较。Mac 若弹出亮度控制，试 Fn + F1。完成版直接用 Pygame 画线，无需加载图片。</p></section>
+<section><small>00–05 分钟　/　孩子导航，爸爸打字</small><h2>1　保留上次的游戏</h2>
+<p>打开根目录 play02.py。若上次做了额外实验，就从 tutorial/lesson02.py 开始。按 ⇧⌘S 另存为根目录的 <code>play03.py</code>，与 main.py 同级。已有同名文件就先确认进度。后面只改 play03.py。</p>
+<p>只把标题中的 02 改成 03。整行应为</p><pre><code>    pygame.display.set_caption("Neon Duo | 03")</code></pre>
+<p>保留 set_caption 和引号。按 ⌘S 保存，在终端运行下面这行。</p>
+<pre>.venv/bin/python play03.py</pre>
+<p><b>试跑</b>　标题末尾为 03。试 A、D 和空格，确认能跑能跳。之后每次试跑都先保存，在终端按 ↑ 核对命令末尾是 play03.py，回车运行，观察完关窗。每个小节改完再运行。</p></section>
+<section><small>05–15 分钟　/　孩子指方向</small><h2>2　松开 A 后，还记得面朝哪里吗？</h2>
+<blockquote>“你往左跑，再站住。现在速度是零，可你想往哪边挥刀？我们给角色加一只眼睛，让爸爸也看得出来。”</blockquote>
+<p>在 __init__ 中找到第一处 <code>self.state = "IDLE"</code>，在它下面插入以下内容。</p><pre><code>        self.facing = 1</code></pre><p>在 update 中找到 <code>direction = keys[pygame.K_d] - keys[pygame.K_a]</code>，在它下面插入以下内容。</p><pre><code>        if direction != 0:
+            self.facing = direction</code></pre><p>在 draw 中找到 <code>pygame.draw.rect(target, "#22D3E6", self.rect)</code>，在它下面插入以下内容。</p><pre><code>        eye_x = self.rect.centerx + self.facing * 8
+        pygame.draw.circle(target, "#071426", (eye_x, self.rect.y + 10), 3)</code></pre>
+<p>1 代表右，−1 代表左。只有方向不为零时才更新 facing。眼睛从身体中线向前移 8 格，离头顶 10 格。</p>
+<p><b>试跑</b>　按 A 松开，眼睛留在左边。按 D 松开，眼睛留在右边。同时按 A 和 D，角色停下，眼睛保持原方向。</p></section>
+<section><small>15–25 分钟　/　爸爸画框，孩子量距离</small><h2>3　先让攻击范围一直可见</h2>
+<p>新增一个方法，和 draw 一样缩进四格。它返回一个矩形，下一关会用这个矩形检测无人机。</p>
+<p>在 Player 中找到 <code>def draw(self, target):</code>，在它上面插入以下内容。</p><pre><code>    def attack_rect(self):
+        x = self.rect.right if self.facing == 1 else self.rect.left - 38
+        return pygame.Rect(x, self.rect.y + 8, 38, 32)
+</code></pre><p>找到刚画眼睛的 <code>pygame.draw.circle(target, "#071426", (eye_x, self.rect.y + 10), 3)</code>，在它下面插入以下内容。</p><pre><code>        box = self.attack_rect()
+        if box is not None:
+            pygame.draw.rect(target, "#FFC247", box, 2)</code></pre>
+<blockquote>“角色左边在 80，右边在 108。朝右时框从 108 开始。朝左时，如果也从 80 开始画，框会盖住谁？”</blockquote>
+<p>矩形总从左上角往右下画。向左攻击的起点是 80 − 38 = 42。框高 32，上下各空 8 格，正好放在 48 格高的身体中段。末尾的 2 表示两格粗的边线。</p>
+<p><b>试跑</b>　站在画布中间左右转身，再跳一下。黄色空心框始终贴在身前。靠墙朝外时框会在屏幕外，先回中间测试。</p></section>
+<section><small>25–40 分钟　/　交换键盘，孩子写计时器</small><h2>4　让 J 键启动一刀</h2>
+<p>先约定时间。第 0.10 秒开始有效，到 0.22 秒就结束，剩下的时间用来收招。ATTACK_RATE 暂时设成 0.2，只让刀慢下来，跑跳仍用原来的 dt。</p>
+<p>在文件顶部找到 <code>JUMP_SPEED = -360</code>，在它下面插入以下内容。</p><pre><code>ATTACK_TOTAL = 0.34
+HIT_START, HIT_END = 0.10, 0.22
+ATTACK_RATE = 0.2</code></pre><p>在 __init__ 中找到 <code>self.facing = 1</code>，在它下面插入以下内容。</p><pre><code>        self.attack_time = ATTACK_TOTAL</code></pre>
+<p>开局把时间设在终点，表示上一刀已经结束，随时可以出刀。攻击时把计时器拨回零。attack 和 update 的 def 都缩进四格。</p>
+<p>在 Player 中找到 <code>def update(self, dt):</code>，在它上面插入以下内容。</p><pre><code>    def attack(self):
+        if self.attack_time >= ATTACK_TOTAL:
+            self.attack_time = 0.0
+</code></pre><p>在 main 的事件循环中找到 <code>player.jump()</code>，在它下面插入以下内容。</p><pre><code>            elif event.type == pygame.KEYDOWN and event.key == pygame.K_j:
+                player.attack()</code></pre>
+<p>这里的 elif 要和处理空格的 elif 对齐。J 用 KEYDOWN，按下时触发一次。收招前再按，attack 里的条件会挡住它。</p>
+<p>在 Player 中找到 <code>def update(self, dt):</code>，在它下面插入以下内容。</p><pre><code>        self.attack_time = min(ATTACK_TOTAL, self.attack_time + dt * ATTACK_RATE)</code></pre>
+<p>每帧把经过的时间加进去，最多加到 0.34。下面两行缩进八格和十二格，原来计算 x 的行仍然缩进八格。</p>
+<p>找到 <code>def attack_rect(self):</code>，在它下面插入以下内容。</p><pre><code>        if not (HIT_START &lt;= self.attack_time &lt; HIT_END):
+            return None</code></pre>
+<blockquote>“假如现在走到 0.09 秒、0.10 秒、0.22 秒，哪次能打中？”</blockquote>
+<p>只有 0.10 秒在有效区间。其余时候返回 None，第 3 步的绘制代码就会跳过黄框。</p>
+<p><b>试跑</b>　开局没有黄框。按住 J 三秒，约半秒后框出现，持续约 0.6 秒，只出现一次。松开再按，黄框重新出现。如果一开局就自动出刀，检查 attack_time 的初始值。</p></section>
+<section><small>40–50 分钟　/　爸爸读秒，孩子报状态</small><h2>5　看清准备、挥刀和收招</h2>
+<p>保留原有的 IDLE、RUN、JUMP、FALL 判断。以下代码属于 update 的最后一段，第一行 if 缩进八格，与前面判断是否在空中的 if 对齐。</p>
+<p>在 update 的末尾，找到下一个方法 <code>def attack_rect(self):</code>，在它上面插入以下内容。</p><pre><code>        if self.attack_time &lt; HIT_START:
+            self.state = "WINDUP"
+        elif self.attack_time &lt; HIT_END:
+            self.state = "SLASH"
+        elif self.attack_time &lt; ATTACK_TOTAL:
+            self.state = "RECOVER"
+</code></pre>
+<p>每一帧先计算跑跳状态。只在出刀期间临时显示攻击状态。收招结束后，程序自然显示当前的跑跳状态。</p>
+<p><b>试跑</b>　按 J 后，左上角依次显示 WINDUP（准备约 0.5 秒）、SLASH（挥刀约 0.6 秒）、RECOVER（收招约 0.6 秒）。只有 SLASH 有框。收招时快速再点 J，状态不应退回 WINDUP。等回到 IDLE 再按才能出下一刀。</p></section>
+<section><small>50–65 分钟　/　再换键盘，爸爸画刀，孩子当裁判</small><h2>6　按 F1 隐藏黄框，刀还在吗？</h2>
+<p>先在 main 增加一个显示开关。F1 分支和 J 分支对齐。</p>
+<p>在 main 中找到 <code>player = Player()</code>，在它下面插入以下内容。</p><pre><code>    debug = True</code></pre><p>在事件循环中找到 <code>player.attack()</code>，在它下面插入以下内容。</p><pre><code>            elif event.type == pygame.KEYDOWN and event.key == pygame.K_F1:
+                debug = not debug</code></pre>
+<p>把开关传给绘制方法。下面两处要一并修改。</p>
+<p>将 <code>def draw(self, target):</code> 替换为以下内容。</p><pre><code>    def draw(self, target, debug):</code></pre><p>将 <code>player.draw(canvas)</code> 替换为以下内容。</p><pre><code>        player.draw(canvas, debug)</code></pre>
+<p>回到 draw 内，找到画黄框的地方。把旧的 if 和它下面的 pygame.draw.rect 一起换掉。</p>
+<p>保留 box = self.attack_rect()，把后面两行 <code>if box is not None:
+            pygame.draw.rect(target, "#FFC247", box, 2)</code> 替换为以下内容。</p><pre><code>        if self.attack_time &lt; ATTACK_TOTAL:
+            start = self.rect.center
+            if self.attack_time &lt; HIT_START:
+                dx, dy = 12, -42
+            elif self.attack_time &lt; HIT_END:
+                dx, dy = 47, -6
+            else:
+                dx, dy = 25, 20
+            end = (start[0] + self.facing * dx, start[1] + dy)
+            pygame.draw.line(target, "#EAF8FF", start, end, 3)
+        if debug and box is not None:
+            pygame.draw.rect(target, "#FFC247", box, 2)</code></pre>
+<p>白线从身体中心出发，另一端用 dx、dy 表示向前和向下的距离。准备时刀尖上抬，挥出时向前伸，收招时垂下。facing 只改变左右方向。debug 只决定是否画框，attack_rect 仍会计算有效范围。</p>
+<p><b>试跑</b>　保持慢动作，按 F1 隐藏黄框。爸爸出刀，孩子看到白刀前伸时喊“现在！”再打开框验证。边跑边出刀时可以转身，空中也能挥刀。</p></section>
+<section><small>65–75 分钟　/　孩子恢复正常速度，独立演示</small><h2>7　完成第一刀</h2>
+<p>最后把顶部的 <code>ATTACK_RATE = 0.2</code> 替换为以下内容。</p><pre><code>ATTACK_RATE = 1.0</code></pre>
+<p>保存，重新运行 <code>.venv/bin/python play03.py</code>。请孩子逐项演示。</p>
+<ul><li>按 A 松手再按 J，刀朝左。按 D 松手再按 J，刀朝右。</li><li>按住 J 两秒只挥一次。松开重新按下，可以再挥。</li><li>跳起来出刀，正常落地。一直按 D，挥刀结束回到 RUN，松手回到 IDLE。</li><li>按 F1 隐藏黄框，白刀和状态仍正常。关窗后能回到终端。</li></ul>
+<details><summary>爸爸排错速查</summary>
+<p><b>看不到黄框</b>　先走到画布中央，确认 F1 开关，再临时把 ATTACK_RATE 改回 0.2。若没有 WINDUP，检查窗口焦点和 J 的 elif 缩进。</p>
+<p><b>一直准备，挥不出去</b>　检查是否每帧都把 attack_time 设为零。归零只写在 attack 方法的条件内，累加要写在 update 内。</p>
+<p><b>报错提到 debug</b>　对照第 6 步，定义和调用都要改。调用时 Python 会自动传入 self。</p>
+<p><b>一直显示 IDLE</b>　确认攻击状态判断放在跑跳判断后面，且没有缩进到 else 里面。</p></details>
+<blockquote>“下一关如果一架无人机在黄框里停了好几帧，一刀应该扣几次血？你会怎么记住这一刀已经碰过它？”</blockquote>
+<p>把孩子的想法写在 play03.py 顶部的 # 注释里，保存留给第 04 关。</p></section>
+<section id="answer"><small>爸爸核对用　/　完整参考</small><h2>第 03 关完成版</h2>
+<p><a href="lesson03.py" download>下载 lesson03.py</a>　项目里已有同名文件。在项目根目录运行以下命令。</p>
+<pre>.venv/bin/python tutorial/lesson03.py</pre>
+<pre><code>import pygame
+
+WINDOW_SIZE = (1280, 720)
+LOGICAL_SIZE = (640, 360)
+GROUND_Y = 308
+GRAVITY = 900
+JUMP_SPEED = -360
+ATTACK_TOTAL = 0.34
+HIT_START, HIT_END = 0.10, 0.22
+ATTACK_RATE = 1.0
+
+
+class Player:
+    def __init__(self):
+        self.rect = pygame.Rect(80, 260, 28, 48)
+        self.x = float(self.rect.x)
+        self.speed = 150
+        self.y = float(self.rect.y)
+        self.velocity_y = 0.0
+        self.on_ground = self.rect.bottom == GROUND_Y
+        self.state = "IDLE"
+        self.facing = 1
+        self.attack_time = ATTACK_TOTAL
+
+    def jump(self):
+        if self.on_ground:
+            self.velocity_y = JUMP_SPEED
+            self.on_ground = False
+
+    def attack(self):
+        if self.attack_time >= ATTACK_TOTAL:
+            self.attack_time = 0.0
+
+    def update(self, dt):
+        self.attack_time = min(ATTACK_TOTAL, self.attack_time + dt * ATTACK_RATE)
+        keys = pygame.key.get_pressed()
+        direction = keys[pygame.K_d] - keys[pygame.K_a]
+        if direction != 0:
+            self.facing = direction
+        self.x += direction * self.speed * dt
+        max_x = LOGICAL_SIZE[0] - self.rect.width
+        self.x = max(0, min(self.x, max_x))
+        self.rect.x = round(self.x)
+
+        if not self.on_ground:
+            self.velocity_y += GRAVITY * dt
+            self.y += self.velocity_y * dt
+            if self.y + self.rect.height >= GROUND_Y:
+                self.y = GROUND_Y - self.rect.height
+                self.velocity_y = 0.0
+                self.on_ground = True
+            self.rect.y = round(self.y)
+
+        if not self.on_ground:
+            self.state = "JUMP" if self.velocity_y &lt; 0 else "FALL"
+        elif direction != 0:
+            self.state = "RUN"
+        else:
+            self.state = "IDLE"
+
+        if self.attack_time &lt; HIT_START:
+            self.state = "WINDUP"
+        elif self.attack_time &lt; HIT_END:
+            self.state = "SLASH"
+        elif self.attack_time &lt; ATTACK_TOTAL:
+            self.state = "RECOVER"
+
+    def attack_rect(self):
+        if not (HIT_START &lt;= self.attack_time &lt; HIT_END):
+            return None
+        x = self.rect.right if self.facing == 1 else self.rect.left - 38
+        return pygame.Rect(x, self.rect.y + 8, 38, 32)
+
+    def draw(self, target, debug):
+        pygame.draw.rect(target, "#22D3E6", self.rect)
+        eye_x = self.rect.centerx + self.facing * 8
+        pygame.draw.circle(target, "#071426", (eye_x, self.rect.y + 10), 3)
+        box = self.attack_rect()
+        if self.attack_time &lt; ATTACK_TOTAL:
+            start = self.rect.center
+            if self.attack_time &lt; HIT_START:
+                dx, dy = 12, -42
+            elif self.attack_time &lt; HIT_END:
+                dx, dy = 47, -6
+            else:
+                dx, dy = 25, 20
+            end = (start[0] + self.facing * dx, start[1] + dy)
+            pygame.draw.line(target, "#EAF8FF", start, end, 3)
+        if debug and box is not None:
+            pygame.draw.rect(target, "#FFC247", box, 2)
+
+
+def main():
+    pygame.init()
+    screen = pygame.display.set_mode(WINDOW_SIZE)
+    pygame.display.set_caption("Neon Duo | 03")
+    canvas = pygame.Surface(LOGICAL_SIZE)
+    clock = pygame.time.Clock()
+    font = pygame.font.Font(None, 32)
+    player = Player()
+    debug = True
+    running = True
+
+    while running:
+        dt = clock.tick(60) / 1000
+
+        # 输入：接收关闭窗口的请求
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+                player.jump()
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_j:
+                player.attack()
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_F1:
+                debug = not debug
+
+        player.update(dt)
+
+        canvas.fill("#071426")
+        pygame.draw.line(canvas, "#FFC247", (0, GROUND_Y), (639, GROUND_Y))
+        player.draw(canvas, debug)
+        label = font.render(player.state, True, "#EAF8FF")
+        canvas.blit(label, (12, 10))
+        pygame.transform.scale(canvas, WINDOW_SIZE, screen)
+        pygame.display.flip()
+
+    pygame.quit()
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+<a href="index.html#mission-03">回到共同教程，勾选第 03 关 →</a></section>
+<p><a href="lesson04.html">下一课 · 第 04 关　击落无人机 →</a></p>
+</main></html>

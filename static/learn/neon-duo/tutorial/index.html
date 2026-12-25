@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <title>霓虹搭档｜父子 Pygame 结对编程教程</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #eaf8ff;
+      --muted: #91a8bd;
+      --night: #071426;
+      --panel: #0d2035;
+      --panel-2: #102a46;
+      --line: #27445f;
+      --cyan: #22d3e6;
+      --magenta: #f02d92;
+      --yellow: #ffc247;
+      --orange: #ff7426;
+      --green: #6ee7a8;
+      --danger: #ff667d;
+      --shadow: rgba(0, 0, 0, .36);
+      --display: "Arial Black", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --body: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--night);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--body);
+      line-height: 1.65;
+      background:
+        linear-gradient(rgba(34, 211, 230, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 230, .035) 1px, transparent 1px),
+        var(--night);
+      background-size: 32px 32px;
+    }
+
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 3px;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(7, 20, 38, .97) 0%, rgba(7, 20, 38, .82) 48%, rgba(7, 20, 38, .26) 100%),
+        url("../assets/concept/cyber_rooftop_keyframe.png") center / cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: repeating-linear-gradient(100deg, transparent 0 24px, rgba(135, 229, 255, .09) 25px 27px, transparent 28px 57px);
+      transform: translateY(-12%);
+      animation: rain 7s linear infinite;
+    }
+
+    @keyframes rain {
+      to { transform: translate(40px, 12%); }
+    }
+
+    .hero-inner {
+      padding: 72px 0 64px;
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--cyan);
+      font: 700 13px/1 var(--mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 3px;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+      font-family: var(--display);
+      line-height: 1.12;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 20px;
+      font-size: clamp(46px, 8vw, 92px);
+      letter-spacing: -.055em;
+      text-shadow: 5px 5px 0 rgba(240, 45, 146, .3);
+    }
+
+    .hero-lead {
+      max-width: 620px;
+      margin: 0 0 28px;
+      color: #c7d9e8;
+      font-size: clamp(17px, 2vw, 21px);
+    }
+
+    .hero-actions,
+    .tool-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid var(--cyan);
+      border-radius: 3px;
+      background: var(--cyan);
+      color: var(--night);
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 5px 5px 0 rgba(34, 211, 230, .18);
+    }
+
+    .button.secondary {
+      background: rgba(7, 20, 38, .8);
+      color: var(--ink);
+      border-color: var(--line);
+      box-shadow: none;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 20, 38, .93);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner {
+      min-height: 64px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .brand {
+      font-family: var(--display);
+      font-size: 18px;
+      letter-spacing: -.03em;
+    }
+
+    .brand span { color: var(--magenta); }
+
+    .progress-track {
+      height: 8px;
+      border: 1px solid var(--line);
+      background: #030b14;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: var(--yellow);
+      box-shadow: 0 0 14px rgba(255, 194, 71, .7);
+      transition: width .25s ease;
+    }
+
+    .progress-label {
+      min-width: 72px;
+      color: var(--yellow);
+      font: 700 12px/1 var(--mono);
+      text-align: right;
+    }
+
+    section { scroll-margin-top: 88px; }
+
+    .section {
+      padding: 88px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 420px);
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 38px;
+    }
+
+    .section h2 {
+      margin-bottom: 0;
+      font-size: clamp(34px, 5vw, 62px);
+      letter-spacing: -.045em;
+    }
+
+    .section-intro {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: 10px 10px 0 var(--shadow);
+    }
+
+    .quick-item {
+      min-height: 138px;
+      padding: 22px;
+      border-right: 1px solid var(--line);
+    }
+
+    .quick-item:last-child { border-right: 0; }
+    .quick-item strong { display: block; color: var(--cyan); font-size: 24px; }
+    .quick-item span { color: var(--muted); font-size: 14px; }
+
+    .cockpit {
+      display: grid;
+      grid-template-columns: 1fr 118px 1fr;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: 12px 12px 0 var(--shadow);
+    }
+
+    .role-panel {
+      min-height: 310px;
+      padding: 30px;
+    }
+
+    .role-panel:first-child { border-right: 1px solid var(--line); }
+    .role-panel:last-child { border-left: 1px solid var(--line); }
+
+    .role-tag {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 5px 9px;
+      border: 1px solid currentColor;
+      font: 700 12px/1 var(--mono);
+      letter-spacing: .08em;
+    }
+
+    .parent-tag { color: var(--cyan); }
+    .child-tag { color: var(--yellow); }
+    .role-panel h3 { font-size: 28px; }
+    .role-panel ul { padding-left: 20px; color: #bfd1df; }
+
+    .handoff {
+      display: grid;
+      place-content: center;
+      gap: 14px;
+      text-align: center;
+      background: #091a2c;
+    }
+
+    .handoff-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin: auto;
+      border: 2px solid var(--magenta);
+      color: var(--magenta);
+      font: 900 25px/1 var(--mono);
+      transform: rotate(45deg);
+      box-shadow: 0 0 18px rgba(240, 45, 146, .25);
+    }
+
+    .handoff-icon span { transform: rotate(-45deg); }
+    .handoff small { color: var(--muted); font: 700 11px/1.4 var(--mono); }
+
+    .timer-box {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 22px;
+      align-items: center;
+      margin-top: 24px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      background: #091a2c;
+    }
+
+    .timer {
+      min-width: 142px;
+      color: var(--yellow);
+      font: 900 38px/1 var(--mono);
+    }
+
+    .timer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .mini-button {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--panel-2);
+      cursor: pointer;
+    }
+
+    .mini-button:hover { border-color: var(--cyan); }
+
+    .mission-map {
+      display: grid;
+      gap: 22px;
+    }
+
+    .mission {
+      position: relative;
+      display: grid;
+      grid-template-columns: 118px minmax(0, 1fr);
+      border: 1px solid var(--line);
+      background: rgba(13, 32, 53, .92);
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, .18);
+      overflow: hidden;
+    }
+
+    .mission.completed { border-color: rgba(110, 231, 168, .7); }
+    .mission.completed .mission-index { color: var(--green); }
+
+    .mission-index {
+      display: grid;
+      place-content: center;
+      border-right: 1px solid var(--line);
+      color: var(--magenta);
+      font: 900 42px/1 var(--mono);
+      background: #091a2c;
+    }
+
+    .mission-body { padding: 28px; }
+
+    .mission-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font: 700 11px/1 var(--mono);
+      text-transform: uppercase;
+    }
+
+    .mission h3 { margin-bottom: 8px; font-size: 28px; }
+    .mission-summary { margin: 0 0 18px; color: var(--muted); }
+
+    details {
+      margin-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    summary {
+      padding: 16px 0;
+      color: var(--cyan);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pair-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 6px 0 18px;
+    }
+
+    .pair-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: #0a1b2e;
+    }
+
+    .pair-card strong { color: var(--yellow); }
+
+    .checkpoint {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--green);
+      background: rgba(110, 231, 168, .07);
+    }
+
+    pre {
+      position: relative;
+      overflow: auto;
+      margin: 14px 0;
+      padding: 18px;
+      border: 1px solid #31516d;
+      border-radius: 2px;
+      color: #d8f7ff;
+      font: 13px/1.65 var(--mono);
+      background: #030b14;
+      tab-size: 4;
+    }
+
+    .copy {
+      float: right;
+      margin: 8px 0 8px 12px;
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--muted);
+      font: 700 11px/1 var(--mono);
+      cursor: pointer;
+    }
+
+    .complete-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: #cfe0ec;
+      font-weight: 700;
+    }
+
+    .complete-row input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--green);
+    }
+
+    .video-lab {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(280px, .6fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    video {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: black;
+      box-shadow: 10px 10px 0 var(--shadow);
+    }
+
+    .chapter-list { display: grid; gap: 10px; }
+
+    .chapter {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 12px;
+      align-items: center;
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .chapter:hover { border-color: var(--magenta); }
+    .chapter time { color: var(--magenta); font: 800 12px/1 var(--mono); }
+    .chapter span { color: #c9dbe7; }
+
+    .rule-grid,
+    .debug-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .asset-preview {
+      width: 100%;
+      display: block;
+      margin-bottom: 24px;
+      border: 1px solid var(--line);
+      box-shadow: 10px 10px 0 var(--shadow);
+      image-rendering: pixelated;
+    }
+
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .asset-card {
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .asset-stage {
+      height: 140px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background:
+        linear-gradient(45deg, #102033 25%, transparent 25%),
+        linear-gradient(-45deg, #102033 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #102033 75%),
+        linear-gradient(-45deg, transparent 75%, #102033 75%),
+        #0a1828;
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    .asset-stage img {
+      max-width: 92%;
+      max-height: 126px;
+      image-rendering: pixelated;
+    }
+
+    .asset-card b { display: block; color: var(--cyan); }
+    .asset-card code { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+
+    .rule-card {
+      min-height: 190px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .rule-card b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--yellow);
+      font-family: var(--mono);
+    }
+
+    .rule-card p { margin: 0; color: var(--muted); }
+
+    .finale {
+      padding: 90px 0 110px;
+      text-align: center;
+    }
+
+    .finale h2 { font-size: clamp(38px, 7vw, 78px); }
+    .finale p { max-width: 650px; margin: 0 auto 26px; color: var(--muted); }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      padding: 12px 16px;
+      border: 1px solid var(--green);
+      background: #0b2a25;
+      color: var(--green);
+      font-weight: 800;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: .2s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 850px) {
+      .hero { min-height: 76vh; }
+      .hero::before { background-position: 60% center; }
+      .quick-grid { grid-template-columns: 1fr 1fr; }
+      .quick-item:nth-child(2) { border-right: 0; }
+      .quick-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .cockpit { grid-template-columns: 1fr; }
+      .role-panel:first-child, .role-panel:last-child { border: 0; }
+      .handoff { padding: 22px; border-block: 1px solid var(--line); }
+      .section-head, .video-lab { grid-template-columns: 1fr; gap: 24px; }
+      .rule-grid, .debug-grid { grid-template-columns: 1fr; }
+      .asset-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .shell { width: min(100% - 22px, 1180px); }
+      .topbar-inner { grid-template-columns: auto 1fr; }
+      .progress-track { grid-column: 1 / -1; order: 3; margin-bottom: 12px; }
+      .section { padding: 64px 0; }
+      .quick-grid { grid-template-columns: 1fr; }
+      .quick-item { border-right: 0; border-bottom: 1px solid var(--line); }
+      .quick-item:last-child { border-bottom: 0; }
+      .mission { grid-template-columns: 58px minmax(0, 1fr); }
+      .mission-index { font-size: 24px; }
+      .mission-body { padding: 20px 16px; }
+      .pair-grid { grid-template-columns: 1fr; }
+      .timer-box { grid-template-columns: 1fr; }
+      .asset-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero::after { animation: none; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+
+    @media print {
+      .hero { min-height: auto; }
+      .hero::before { opacity: .2; }
+      .topbar, .hero-actions, .timer-box, .copy, .toast, video { display: none !important; }
+      body { color: #111; background: white; }
+      .section, .mission, .rule-card, .pair-card, details { break-inside: avoid; }
+      .mission, .rule-card, .pair-card, .cockpit { color: #111; background: white; box-shadow: none; }
+      details { display: block; }
+      details > * { display: block; }
+    }
+  </style>
+</head>
+<body>
+<a class="lw-back" href="/projects/neon-duo/" style="display:block;padding:10px 16px;background:#071426;color:#22d3e6;font:bold 13px monospace;letter-spacing:2px;text-decoration:none;border-bottom:1px solid #27445f">← LW NOTES</a>
+  <header class="hero" id="top">
+    <div class="shell hero-inner">
+      <p class="eyebrow">Pygame Pair Programming Quest</p>
+      <h1>父子一起，造一场霓虹战斗。</h1>
+      <p class="hero-lead">一人敲代码，一人看方向；每 25 分钟交换。11 次结对任务后，你们会拥有一个能移动、攻击、打无人机、挑战 Boss 并通关的小游戏。</p>
+      <div class="hero-actions">
+        <a class="button" href="#mission-map">开始第一关</a>
+        <a class="button secondary" href="#rules">先读结对规则</a>
+        <a class="button secondary" href="dad-guide.html">爸爸先看导航员手册</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="topbar" aria-label="教程进度">
+    <div class="shell topbar-inner">
+      <div class="brand">霓虹<span>搭档</span></div>
+      <div class="progress-track" aria-label="任务完成进度"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">0 / 11</div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="section" id="overview">
+      <div class="shell">
+        <div class="section-head">
+          <h2>先看终点</h2>
+          <p class="section-intro">本教程面向“孩子能照着输入基础代码，爸爸能帮助拆问题”的组合。不会的概念先运行再解释，不要求预先学完 Python。</p>
+        </div>
+        <div class="quick-grid">
+          <div class="quick-item"><strong>11 次</strong><span>每次 45–90 分钟</span></div>
+          <div class="quick-item"><strong>640×360</strong><span>逻辑画布，2 倍显示</span></div>
+          <div class="quick-item"><strong>60 FPS</strong><span>稳定的游戏循环</span></div>
+          <div class="quick-item"><strong>1 个 Boss</strong><span>两种招式即可通关</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rules">
+      <div class="shell">
+        <div class="section-head">
+          <h2>结对驾驶舱</h2>
+          <p class="section-intro">“驾驶员”拥有键盘，“导航员”只提问和提醒。卡住时也不要抢键盘；把问题缩小，下一轮再交换。</p>
+        </div>
+
+        <div class="cockpit">
+          <article class="role-panel">
+            <span class="role-tag parent-tag">爸爸 · 导航员</span>
+            <h3>看目标，不代打</h3>
+            <ul>
+              <li>先问：“我们希望屏幕发生什么？”</li>
+              <li>发现错误时指出行号或现象，不直接给答案。</li>
+              <li>每完成一个小步骤，就提醒孩子运行一次。</li>
+              <li>守住范围：本轮不顺手增加新功能。</li>
+            </ul>
+          </article>
+          <div class="handoff" aria-label="交换角色">
+            <div class="handoff-icon"><span>⇄</span></div>
+            <small>25 分钟<br>交换一次</small>
+          </div>
+          <article class="role-panel">
+            <span class="role-tag child-tag">孩子 · 驾驶员</span>
+            <h3>说出来，再输入</h3>
+            <ul>
+              <li>输入前先说这几行代码要做什么。</li>
+              <li>一次只改一小块，马上运行观察。</li>
+              <li>遇到报错先读最后一行，再找对应文件和行号。</li>
+              <li>完成后向爸爸演示并解释，而不是只说“好了”。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="timer-box">
+          <div class="timer" id="timer" aria-live="polite">25:00</div>
+          <div>
+            <div class="timer-actions">
+              <button class="mini-button" id="timerStart" type="button">开始</button>
+              <button class="mini-button" id="timerPause" type="button">暂停</button>
+              <button class="mini-button" id="timerReset" type="button">重置</button>
+              <button class="mini-button" id="roleSwap" type="button">交换角色</button>
+            </div>
+            <small id="roleStatus">当前：孩子驾驶，爸爸导航</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="video-lab">
+      <div class="shell">
+        <div class="section-head">
+          <h2>一起拆视频</h2>
+          <p class="section-intro">先别急着写代码。点击右侧章节，轮流说出“看到的对象、发生的事件、需要的规则”。</p>
+        </div>
+        <div class="video-lab">
+          <video id="referenceVideo" controls preload="metadata">
+            <source src="../game.mp4" type="video/mp4">
+            浏览器无法播放该视频，请直接打开项目中的 game.mp4。
+          </video>
+          <div class="chapter-list" aria-label="视频章节">
+            <button class="chapter" type="button" data-time="0"><time>00:00</time><span>角色与屋顶场景</span></button>
+            <button class="chapter" type="button" data-time="2"><time>00:02</time><span>移动与 HUD</span></button>
+            <button class="chapter" type="button" data-time="3.5"><time>00:03</time><span>无人机入场</span></button>
+            <button class="chapter" type="button" data-time="4.7"><time>00:05</time><span>攻击、爆炸和得分</span></button>
+            <button class="chapter" type="button" data-time="6"><time>00:06</time><span>Boss 登场</span></button>
+            <button class="chapter" type="button" data-time="8"><time>00:08</time><span>胜利与结算</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="assets">
+      <div class="shell">
+        <div class="section-head">
+          <h2>原型素材仓</h2>
+          <p class="section-intro">这些是按 640×360 逻辑画布导出的透明素材，可直接用于前八关。高清源稿保存在 <code>assets/source_ai/</code>。</p>
+        </div>
+        <img class="asset-preview" src="../assets/preview/gameplay_mockup.png" alt="背景、玩家、无人机、Boss、光刃和 HUD 按实际游戏比例合成的预览">
+        <div class="asset-grid">
+          <article class="asset-card">
+            <div class="asset-stage"><img src="../assets/sprites/player/player_idle.png" alt="玩家角色"></div>
+            <b>玩家 · 64×64</b>
+            <code>player_idle.png</code>
+          </article>
+          <article class="asset-card">
+            <div class="asset-stage"><img src="../assets/sprites/enemies/drone_idle.png" alt="无人机敌人"></div>
+            <b>无人机 · 48×48</b>
+            <code>drone_idle.png</code>
+          </article>
+          <article class="asset-card">
+            <div class="asset-stage"><img src="../assets/sprites/enemies/boss_idle.png" alt="机甲 Boss"></div>
+            <b>Boss · 176×176</b>
+            <code>boss_idle.png</code>
+          </article>
+          <article class="asset-card">
+            <div class="asset-stage"><img src="../assets/effects/slash.png" alt="光刃攻击效果"></div>
+            <b>光刃 · 96×96</b>
+            <code>slash.png</code>
+          </article>
+          <article class="asset-card">
+            <div class="asset-stage"><img src="../assets/effects/explosion.png" alt="爆炸效果"></div>
+            <b>爆炸 · 64×64</b>
+            <code>explosion.png</code>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mission-map">
+      <div class="shell">
+        <div class="section-head">
+          <h2>11 次结对任务</h2>
+          <p class="section-intro">每关都先约定完成画面，再动手。展开任务可查看分工、关键代码和验收方式；勾选后进度会保存在当前浏览器。</p>
+        </div>
+
+        <div class="mission-map">
+          <article class="mission" data-mission="0">
+            <div class="mission-index">00</div>
+            <div class="mission-body">
+              <div class="mission-meta"><span class="chip">45 分钟</span><span class="chip">环境</span></div>
+              <h3>启动第一块游戏画布</h3>
+              <p class="mission-summary">目标：运行项目，看到一个 1280×720 窗口和清晰放大的 640×360 像素画布。</p>
+              <details open>
+                <summary>展开结对步骤</summary>
+                <div class="pair-grid">
+                  <div class="pair-card"><strong>爸爸导航</strong><br>解释“逻辑画布”和“显示窗口”为什么分开，提醒每次循环只做输入、更新、绘制三件事。</div>
+                  <div class="pair-card"><strong>孩子驾驶</strong><br>在终端运行项目；把当前紫色背景改成深蓝色；尝试关闭窗口。</div>
+                </div>
+                <p><a class="button" href="lesson00.html">打开第 00 关父子实操课</a>　<a href="lesson00.py">查看参考代码</a></p>
+                <p>在项目根目录另存 main.py 为 play00.py，按实操课逐步修改。以下命令运行已附的完成版。</p>
+                <button class="copy" type="button">复制</button>
+                <pre><code>.venv/bin/python tutorial/lesson00.py</code></pre>
+                <div class="checkpoint"><strong>通关画面</strong>　固定 1280×720 窗口显示深蓝背景和中央青球，点击关闭按钮可正常退出。</div>
+              </details>
+              <label class="complete-row"><input type="checkbox"> 我们一起演示过本关成果</label>
+            </div>
+          </article>
+
+          <article class="mission" id="mission-01" style="scroll-margin-top:100px" data-mission="1">
+            <div class="mission-index">01</div>
+            <div class="mission-body">
+              <div class="mission-meta"><span class="chip">60 分钟</span><span class="chip">移动</span></div>
+              <h3>让角色跑起来</h3>
+              <a class="button" href="lesson01.html">打开第 01 关父子实操课</a>　<a href="lesson01.py">查看参考代码</a>
+              <p class="mission-summary">目标：用 A/D 左右移动，角色不会跑出屏幕；先用矩形代替正式素材。</p>
+              <details>
+                <summary>展开结对步骤</summary>
+                <div class="pair-grid">
+                  <div class="pair-card"><strong>孩子导航</strong><br>说出输入、速度、时间三者的关系；观察爸爸是否忘记乘以 <code>dt</code>。</div>
+                  <div class="pair-card"><strong>爸爸驾驶</strong><br>建立 Player 类，但每写一个方法先让孩子预测运行结果。</div>
+                </div>
+                <button class="copy" type="button">复制</button>
+                <pre><code>class Player:
+    def __init__(self):
+        self.rect = pygame.Rect(80, 260, 28, 48)
+        self.x = float(self.rect.x)
+        self.speed = 150
+
+    def update(self, dt):
+        keys = pygame.key.get_pressed()
+        direction = keys[pygame.K_d] - keys[pygame.K_a]
+        self.x += direction * self.speed * dt
+        max_x = LOGICAL_SIZE[0] - self.rect.width
+        self.x = max(0, min(self.x, max_x))
+        self.rect.x = round(self.x)
+
+    def draw(self, target):
+        pygame.draw.rect(target, "#22D3E6", self.rect)</code></pre>
+                <div class="checkpoint"><strong>通关画面：</strong>青色角色能平滑左右移动，在 30 FPS 和 60 FPS 下速度接近一致。</div>
+              </details>
+              <label class="complete-row"><input type="checkbox"> 我们一起演示过本关成果</label>
+            </div>
+          </article>
+
+          <article class="mission" id="mission-02" style="scroll-margin-top:100px" data-mission="2">
+            <div class="mission-index">02</div>
+            <div class="mission-body">
+              <div class="mission-meta"><span class="chip">60 分钟</span><span class="chip">跳跃</span><span class="chip">状态</span></div>
+              <h3>加入重力与角色状态</h3>
+              <a class="button" href="lesson02.html">打开第 02 关父子实操课</a>　<a href="lesson02.py">查看参考代码</a>
+              <p class="mission-summary">目标：Space 跳跃，落回屋顶；屏幕左上角显示当前状态 IDLE、RUN、JUMP 或 FALL。</p>
+              <details>
+                <summary>展开结对步骤</summary>
+                <div class="pair-grid">
+                  <div class="pair-card"><strong>爸爸导航</strong><br>用抛球解释速度和重力；只问“每一帧哪个量在改变？”</div>
+                  <div class="pair-card"><strong>孩子驾驶</strong><br>加入 y 方向速度、地面检测和状态文字，自己调一个舒服的跳跃高度。</div>
+                </div>
+                <p>在 play01.py 的副本 play02.py 中练习。用 KEYDOWN 接收空格，只有脚踩地面才能跳。下面的命令可在项目根目录试跑完成版。</p>
+                <button class="copy" type="button">复制</button>
+                <pre><code>.venv/bin/python tutorial/lesson02.py</code></pre>
+                <div class="checkpoint"><strong>通关画面</strong>　长按空格只跳一次。上升显示 JUMP，下落显示 FALL，落地后根据方向输入显示 IDLE 或 RUN。</div>
+              </details>
+              <label class="complete-row"><input type="checkbox"> 我们一起演示过本关成果</label>
+            </div>
+          </article>
+
+          <article class="mission" id="mission-03" style="scroll-margin-top:100px" data-mission="3">
+            <div class="mission-index">03</div>
+            <div class="mission-body">
+              <div class="mission-meta"><span class="chip">75 分钟</span><span class="chip">攻击盒</span></div>
+              <h3>挥出第一刀</h3>
+              <a class="button" href="lesson03.html">打开第 03 关父子实操课</a>　<a href="lesson03.py">查看参考代码</a>
+              <p class="mission-summary">目标：按 J 产生短暂攻击盒；攻击盒只在挥刀中段有效，调试模式下可见。</p>
+              <details>
+                <summary>展开结对步骤</summary>
+                <div class="pair-grid">
+                  <div class="pair-card"><strong>孩子导航</strong><br>从视频里指出“准备、命中、收招”三个阶段，决定哪一段应该伤害敌人。</div>
+                  <div class="pair-card"><strong>爸爸驾驶</strong><br>实现攻击计时器和冷却；故意展示一次没有冷却会发生什么。</div>
+                </div>
+                <button class="copy" type="button">复制</button>
+                <pre><code>ATTACK_TOTAL = 0.34
+HIT_START, HIT_END = 0.10, 0.22
+
+def attack_rect(self):
+    if not (HIT_START &lt;= self.attack_time &lt; HIT_END):
+        return None
+    x = self.rect.right if self.facing == 1 else self.rect.left - 38
+    return pygame.Rect(x, self.rect.y + 8, 38, 32)</code></pre>
+                <div class="checkpoint"><strong>通关画面：</strong>按住 J 不会每帧重启攻击；人物身前只短暂出现黄色攻击框。</div>
+              </details>
+              <label class="complete-row"><input type="checkbox"> 我们一起演示过本关成果</label>
+            </div>
+          </article>
+
+          <article class="mission" id="mission-04" style="scroll-margin-top:100px" data-mission="4">
+            <div class="mission-index">04</div>
+            <div class="mission-body">
+              <div class="mission-meta"><span class="chip">75 分钟</span><span class="chip">敌人</span><span class="chip">得分</span></div>
+              <h3>击落无人机</h3>
+              <a class="button" href="lesson04.html">打开第 04 关父子实操课</a>　<a href="lesson04.py">查看参考代码</a>
+              <p class="mission-summary">目标：无人机从右侧进入、追踪玩家，受到两次攻击后爆炸并增加 10 分。</p>
+              <details>
+                <summary>展开结对步骤</summary>
+                <div class="pair-grid">
+                  <div class="pair-card"><strong>爸爸导航</strong><br>把敌人行为画成三格：进入、追踪、死亡；提醒死亡对象应从列表移除。</div>
+                  <div class="pair-card"><strong>孩子驾驶</strong><br>创建 Drone 类、设置生命值、用碰撞函数判断是否命中。</div>
+                </div>
+                <button class="copy" type="button">复制</button>
+                <pre><code>hitbox = player.attack_rect()
+if hitbox and drone.rect.colliderect(hitbox):
+    if drone not in player.hit_this_attack:
+        drone.hp -= 1
+        player.hit_this_attack.add(drone)
+
+if drone.hp &lt;= 0:
+    score += 10
+    drones.remove(drone)</code></pre>
+                <div class="checkpoint"><strong>通关画面：</strong>一次挥刀最多扣一次血；两刀后无人机消失，分数准确增加 10。</div>
+              </details>
+              <label class="complete-row"><input type="checkbox"> 我们一起演示过本关成果</label>
+            </div>
+          </article>
+
+          <article class="mission" id="mission-05" style="scroll-margin-top:100px" data-mission="5">
+            <div class="mission-index">05</div>
+            <div class="mission-body">
+              <div class="mission-meta"><span class="chip">60 分钟</span><span class="chip">场景状态机</span></div>
+              <h3>编排 10 秒战斗节奏</h3>
+              <a class="button" href="lesson05.html">打开第 05 关父子实操课</a>　<a href="lesson05.py">查看参考代码</a>
+              <p class="mission-summary">目标：用事件推进 INTRO → DRONE_WAVE → BOSS_INTRO，而不是写死 10 秒倒计时。</p>
+              <details>
+                <summary>展开结对步骤</summary>
+                <div class="pair-grid">
+                  <div class="pair-card"><strong>孩子导航</strong><br>负责读状态图：当前发生什么、什么事件让它进入下一阶段？</div>
+                  <div class="pair-card"><strong>爸爸驾驶</strong><br>建立 SceneState 枚举和 transition 函数，把生成敌人的逻辑移出主循环。</div>
+                </div>
+                <button class="copy" type="button">复制</button>
+                <pre><code>        elif self.state is SceneState.DRONE_WAVE:
+            if not self.drones:
+                if self.remaining &gt; 0:
+                    self.send_drone()
+                else:
+                    self.transition(SceneState.BOSS_INTRO)</code></pre>
+                <div class="checkpoint"><strong>通关画面：</strong>最后一架无人机被击毁后 Boss 才入场；玩家不攻击时游戏不会偷偷跳过波次。</div>
+              </details>
+              <label class="complete-row"><input type="checkbox"> 我们一起演示过本关成果</label>
+            </div>
+          </article>
+
+          <article class="mission" id="mission-06" style="scroll-margin-top:100px" data-mission="6">
+            <div class="mission-index">06</div>
+            <div class="mission-body">
+              <div class="mission-meta"><span class="chip">90 分钟</span><span class="chip">Boss</span><span class="chip">预警</span></div>
+              <h3>让 Boss 会思考</h3>
+              <a class="button" href="lesson06.html">打开第 06 关父子实操课</a>　<a href="lesson06.py">查看参考代码</a>
+              <p class="mission-summary">目标：Boss 轮流使用砸击和核心弹；所有攻击先预警，再产生伤害。</p>
+              <details>
+                <summary>展开结对步骤</summary>
+                <div class="pair-grid">
+                  <div class="pair-card"><strong>爸爸导航</strong><br>用“红灯亮起—机械臂抬起—砸下”解释预警、公平性和状态切换。</div>
+                  <div class="pair-card"><strong>孩子驾驶</strong><br>实现 IDLE、TELEGRAPH、ATTACK、RECOVER 四个 Boss 状态并画出血条。</div>
+                </div>
+                <button class="copy" type="button">复制</button>
+                <pre><code>.venv/bin/python tutorial/lesson06.py</code></pre>
+                <p>按 B 直达机甲入场。长框提示核心弹，短框提示砸击。按 R 从无人机波次前重新开始。</p>
+                <div class="checkpoint"><strong>通关画面：</strong>Boss 出招前至少有 0.4 秒红色预警；玩家看到预警后有时间离开危险区。</div>
+              </details>
+              <label class="complete-row"><input type="checkbox"> 我们一起演示过本关成果</label>
+            </div>
+          </article>
+
+          <article class="mission" id="mission-07" style="scroll-margin-top:100px" data-mission="7">
+            <div class="mission-index">07</div>
+            <div class="mission-body">
+              <div class="mission-meta"><span class="chip">75 分钟</span><span class="chip">素材</span><span class="chip">动画</span></div>
+              <h3>把矩形换成像素角色</h3>
+              <a class="button" href="lesson07.html">打开第 07 关父子实操课</a>　<a href="lesson07.py">查看参考代码</a>
+              <p class="mission-summary">目标：按素材清单加载透明 PNG strip，播放 idle、run、attack 和 hurt。</p>
+              <details>
+                <summary>展开结对步骤</summary>
+                <div class="pair-grid">
+                  <div class="pair-card"><strong>孩子导航</strong><br>核对每格 64×64、帧数和播放速度；发现素材尺寸不对就先停下。</div>
+                  <div class="pair-card"><strong>爸爸驾驶</strong><br>实现切片函数和 Animation 类，确保切换状态时动画可重置。</div>
+                </div>
+                <button class="copy" type="button">复制</button>
+                <pre><code>def slice_strip(image, frame_width, frame_height):
+    frames = []
+    for x in range(0, image.get_width(), frame_width):
+        frame = image.subsurface((x, 0, frame_width, frame_height)).copy()
+        frames.append(frame)
+    return frames
+
+frame_index = int(animation_time * fps) % len(frames)
+target.blit(frames[frame_index], draw_position)</code></pre>
+                <div class="checkpoint"><strong>通关画面：</strong>站立和跑步动画不会混帧；图片可以左右翻转；碰撞盒不随透明留白变化。</div>
+              </details>
+              <label class="complete-row"><input type="checkbox"> 我们一起演示过本关成果</label>
+            </div>
+          </article>
+
+          <article class="mission" id="mission-08" style="scroll-margin-top:100px" data-mission="8">
+            <div class="mission-index">08</div>
+            <div class="mission-body">
+              <div class="mission-meta"><span class="chip">90 分钟</span><span class="chip">打磨</span><span class="chip">通关</span></div>
+              <h3>加入反馈并完成通关</h3>
+              <a class="button" href="lesson08.html">打开第 08 关父子实操课</a>　<a href="lesson08.py">查看参考代码</a>
+              <p class="mission-summary">目标：加入视差背景、命中闪光、粒子、震屏、HUD 和 CLEAR 结算。</p>
+              <details>
+                <summary>展开结对步骤</summary>
+                <div class="pair-grid">
+                  <div class="pair-card"><strong>爸爸导航</strong><br>坚持每次只加一种反馈，并比较加入前后；负责最后的验收清单。</div>
+                  <div class="pair-card"><strong>孩子驾驶</strong><br>选择最喜欢的三个效果，调整颜色和强度，设计结算画面文案。</div>
+                </div>
+                <p>先画场景和攻击范围，再加粒子与震屏，最后画 HUD 和结算。按 S 切换震屏。</p>
+                <button class="copy" type="button">复制</button>
+                <pre><code>.venv/bin/python tutorial/lesson08.py</code></pre>
+                <div class="checkpoint"><strong>最终通关：</strong>从开始到 Boss 战可以完整游玩；胜利后显示分数并可按 R 重新开始，旧敌人和粒子不会残留。</div>
+              </details>
+              <label class="complete-row"><input type="checkbox"> 我们一起完成了通关结算</label>
+            </div>
+          </article>
+          <article class="mission" id="mission-09" style="scroll-margin-top:100px" data-mission="9">
+            <div class="mission-index">09</div>
+            <div class="mission-body">
+              <div class="mission-meta"><span class="chip">75 分钟</span><span class="chip">声音</span></div>
+              <h3>加入游戏音效和背景音乐</h3>
+              <p>一人背对屏幕，另一人挥空、命中、击落。听听能猜对几次。</p>
+              <a class="button" href="lesson09.html">打开第 09 关实操课与试听区</a>　<a href="lesson09.py">查看参考代码</a>
+              <details><summary>试跑完成版</summary>
+                <button class="copy" type="button">复制</button>
+                <pre><code>.venv/bin/python tutorial/lesson09.py</code></pre>
+                <div class="checkpoint">M 控制静音，B 练习机甲战，R 重开。结算只响一次，重开后旧声音停止。</div>
+              </details>
+              <label class="complete-row"><input type="checkbox"> 我们一起验收了音乐和音效</label>
+            </div>
+          </article>
+          <article class="mission" id="mission-10" style="scroll-margin-top:100px" data-mission="10">
+            <div class="mission-index">10</div>
+            <div class="mission-body">
+              <div class="mission-meta"><span class="chip">75 分钟</span><span class="chip">菜单与暂停</span></div>
+              <h3>加入游戏开始菜单和暂停功能</h3>
+              <p>让飞弹停在半空，数五秒。继续和重开，哪一个会保留飞弹的位置？</p>
+              <a class="button" href="lesson10.html">打开第 10 关实操课</a>　<a href="lesson10.py">查看参考代码</a>
+              <details><summary>试跑完成版</summary>
+                <button class="copy" type="button">复制</button>
+                <pre><code>.venv/bin/python tutorial/lesson10.py</code></pre>
+                <div class="checkpoint">↑ ↓ 选择，回车确认。Esc 或 P 暂停和继续。RESTART 从头开始，QUIT 退出。</div>
+              </details>
+              <label class="complete-row"><input type="checkbox"> 我们一起验证了开始、暂停、继续、重开和退出</label>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="debug">
+      <div class="shell">
+        <div class="section-head">
+          <h2>卡住时这样做</h2>
+          <p class="section-intro">调试不是失败，而是游戏开发最真实的部分。导航员按顺序提问，驾驶员负责验证。</p>
+        </div>
+        <div class="debug-grid">
+          <article class="rule-card"><b>01 · 读最后一行</b><p>Python 报错通常在最后一行给出类型。先找到文件和行号，再解释错误词。</p></article>
+          <article class="rule-card"><b>02 · 缩小现场</b><p>临时注释刚加入的部分，确认旧功能是否恢复。不要一次修改五个地方。</p></article>
+          <article class="rule-card"><b>03 · 画出碰撞盒</b><p>按 F1 开启调试层，把玩家、攻击和敌人的矩形画出来，眼睛比猜测可靠。</p></article>
+          <article class="rule-card"><b>04 · 打印状态</b><p>只打印关键状态变化，避免每帧输出。例：进入 BOSS_INTRO 时打印一次。</p></article>
+          <article class="rule-card"><b>05 · 固定复现步骤</b><p>明确“启动后按 D 两秒，再按 J”这样的步骤，修复后用同样步骤复测。</p></article>
+          <article class="rule-card"><b>06 · 保存小胜利</b><p>每关通过后做一次 Git 提交。提交信息写结果，例如：player can jump and land。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="agreement">
+      <div class="shell">
+        <div class="section-head">
+          <h2>三条家庭协定</h2>
+          <p class="section-intro">最重要的成果不只是游戏，而是两个人能持续一起解决问题。</p>
+        </div>
+        <div class="rule-grid">
+          <article class="rule-card"><b>运行胜过争论</b><p>意见不同时，各做一个最小实验，让屏幕结果帮助判断。</p></article>
+          <article class="rule-card"><b>提问胜过接管</b><p>导航员可以提示目标、现象和范围，但不从驾驶员手里拿走键盘。</p></article>
+          <article class="rule-card"><b>可玩胜过完美</b><p>先让彩色矩形完成整局，再替换素材；每次结束都留下一个能运行的版本。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="finale">
+      <div class="shell">
+        <p class="eyebrow">Final checkpoint</p>
+        <h2>轮到你们按下 Start。</h2>
+        <p>第一次结对只做任务 00。窗口成功出现、能够关闭，就是一次完整胜利。别急着追赶最终画面。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <a class="button" href="#mission-map">回到任务地图</a>
+          <button class="button secondary" id="resetProgress" type="button">清空教程进度</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
+
+  <script>
+    const STORAGE_KEY = "neon-pair-tutorial-progress-v1";
+    const checks = [...document.querySelectorAll(".complete-row input")];
+    const fill = document.getElementById("progressFill");
+    const label = document.getElementById("progressLabel");
+    const toast = document.getElementById("toast");
+
+    function loadProgress() {
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+      catch (_) { saved = []; }
+      checks.forEach((check, index) => { check.checked = Boolean(saved[index]); });
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const done = checks.filter(check => check.checked).length;
+      fill.style.width = `${done / checks.length * 100}%`;
+      label.textContent = `${done} / ${checks.length}`;
+      checks.forEach(check => check.closest(".mission").classList.toggle("completed", check.checked));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(checks.map(check => check.checked)));
+    }
+
+    checks.forEach(check => check.addEventListener("change", updateProgress));
+
+    document.querySelectorAll(".copy").forEach(button => {
+      button.addEventListener("click", async () => {
+        const code = button.nextElementSibling.innerText;
+        try {
+          await navigator.clipboard.writeText(code);
+          toast.textContent = "代码已复制";
+        } catch (_) {
+          toast.textContent = "浏览器阻止复制，请手动选择代码";
+        }
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1800);
+      });
+    });
+
+    const video = document.getElementById("referenceVideo");
+    document.querySelectorAll(".chapter").forEach(button => {
+      button.addEventListener("click", () => {
+        video.currentTime = Number(button.dataset.time);
+        video.play().catch(() => {});
+      });
+    });
+
+    let secondsLeft = 25 * 60;
+    let timerId = null;
+    let childDrives = true;
+    const timerView = document.getElementById("timer");
+    const roleStatus = document.getElementById("roleStatus");
+
+    function renderTimer() {
+      const minutes = Math.floor(secondsLeft / 60).toString().padStart(2, "0");
+      const seconds = (secondsLeft % 60).toString().padStart(2, "0");
+      timerView.textContent = `${minutes}:${seconds}`;
+    }
+
+    function pauseTimer() {
+      clearInterval(timerId);
+      timerId = null;
+    }
+
+    function swapRoles() {
+      childDrives = !childDrives;
+      roleStatus.textContent = childDrives ? "当前：孩子驾驶，爸爸导航" : "当前：爸爸驾驶，孩子导航";
+      toast.textContent = "已交换角色";
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    document.getElementById("timerStart").addEventListener("click", () => {
+      if (timerId) return;
+      timerId = setInterval(() => {
+        secondsLeft -= 1;
+        renderTimer();
+        if (secondsLeft <= 0) {
+          pauseTimer();
+          secondsLeft = 25 * 60;
+          swapRoles();
+          renderTimer();
+        }
+      }, 1000);
+    });
+
+    document.getElementById("timerPause").addEventListener("click", pauseTimer);
+    document.getElementById("timerReset").addEventListener("click", () => {
+      pauseTimer();
+      secondsLeft = 25 * 60;
+      renderTimer();
+    });
+    document.getElementById("roleSwap").addEventListener("click", swapRoles);
+
+    document.getElementById("resetProgress").addEventListener("click", () => {
+      if (!confirm("确定清空 11 个任务的完成记录吗？")) return;
+      checks.forEach(check => { check.checked = false; });
+      updateProgress();
+      window.scrollTo({ top: document.getElementById("mission-map").offsetTop - 70, behavior: "smooth" });
+    });
+
+    loadProgress();
+    renderTimer();
+  </script>
+</body>
+</html>

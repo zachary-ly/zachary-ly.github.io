@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 00 关 · 点亮第一块画布｜爸爸实操课</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#eaf8ff;font:17px/1.85 "PingFang SC",system-ui,sans-serif}
+main{width:min(900px,92%);margin:auto;padding-bottom:60px}
+nav,header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+nav{padding:18px 0;border-bottom:1px solid #29465f}
+a,b,summary{color:#22d3e6}summary{cursor:pointer}
+header{padding:36px 0}header div{flex:1 1 320px}
+figure{margin:0;flex:1 1 270px;text-align:center;font-size:14px;color:#afc9dc}
+svg{display:block;width:100%;border:1px solid #42617b;margin-bottom:8px}
+h1,h2{line-height:1.35;margin:12px 0}h1{font-size:clamp(32px,5vw,46px)}
+small{color:#ffc247;font:700 15px monospace}
+section{border-top:1px solid #29465f;padding:30px 0}
+blockquote{margin:16px 0;padding:12px 18px;background:#102a46;border-left:4px solid #ffc247}
+pre{background:#030b14;padding:16px;overflow:auto;line-height:1.55;font-size:15px;border:1px solid #29465f}
+code{font-family:Menlo,Consolas,monospace;overflow-wrap:anywhere}
+li{margin-bottom:10px}ol{padding-left:1.5em}
+@media print{body,pre,blockquote{color:black;background:white}a,b,summary,small{color:#13496c}pre{white-space:pre-wrap}h2{break-after:avoid}nav{display:none}}
+</style>
+<main>
+<nav><a href="dad-guide.html#mission-briefs">← 爸爸手册</a><a href="index.html#mission-map">共同任务地图</a><a href="#answer">核对完整代码 ↓</a></nav>
+<header><div><small>第 00 关　/　父子实操课　45 分钟</small>
+<h1>点亮第一块游戏画布</h1>
+让孩子亲手把紫底红球变成深蓝夜空里的青色小球。最后请他把球移到左半边，再送回中央。</div>
+<figure><svg viewBox="0 0 640 360" role="img" aria-label="深蓝色画布中央的青色小球"><rect width="640" height="360" fill="#071426"/><circle cx="320" cy="180" r="20" fill="#22D3E6"/></svg>通关示意图 · 窗口里小球的直径为 80 像素</figure></header>
+<section><small>课前　/　爸爸先试一次</small><h2>准备编辑器和终端</h2>
+<p>以下按这台 Mac 和 VS Code 写。打开“文件 → 打开文件夹”，选中包含 main.py 和 game.mp4 的 pygamedemo。点击“终端 → 新建终端”。下面的命令逐行输入，每行按回车。</p>
+<pre>cd /Volumes/data/code/python/pygame/pygamedemo
+.venv/bin/python -c "import pygame; print(pygame.version.ver)"
+.venv/bin/python tutorial/lesson00.py</pre>
+<p>看到版本号和右上方示意画面后，点窗口左上角红色关闭按钮。终端重新出现输入提示就准备好了。参考程序无需加载图片。</p>
+<details><summary>没有 .venv 或提示 No module named 'pygame' 时</summary>
+<p>项目使用 uv。首次安装需联网。以下第一条会将依赖写入 pyproject.toml 并更新锁文件。若找不到 uv，先检查是否打开了项目终端以及 uv 是否已安装。</p>
+<pre>uv add pygame==2.6.1
+uv run python tutorial/lesson00.py</pre></details></section>
+<section><small>00–05 分钟　/　孩子拿键盘</small><h2>1　复制一份练习文件</h2>
+<blockquote>爸爸说“今天我们只做一个画面。你挑颜色，我负责提醒每一步怎么检查。”</blockquote>
+<ol><li>在左侧文件列表打开 main.py，按 ⇧⌘S 另存为项目根目录的 <code>play00.py</code>。如果已有同名练习，先打开它确认进度，保留原稿。</li>
+<li>确认编辑器标签是 play00.py。点击下方终端，运行下面这行。先别按移动键，观察紫底红球，再点红色按钮关闭窗口。</li></ol>
+<pre>.venv/bin/python play00.py</pre>
+<p><b>每次试跑都这样做</b>　点编辑器，按 ⌘S 保存。点终端，按 ↑ 调出上一次命令，确认末尾是 play00.py，回车运行。先关游戏窗口，再改下一步。</p></section>
+<section><small>05–15 分钟　/　孩子操作，爸爸指位置</small><h2>2　让小球安静地待在中央</h2>
+<p>原稿中 W、A、S、D 用到的 dt 表示两帧之间的秒数。它在循环末尾才赋值，第一帧就按键可能出错。今天先拿掉移动功能，下一关再把 dt 放在移动计算之前。</p>
+<p>点击 play00.py 的代码区，按 ⌘A，整份替换为下面的起步版。爸爸读注释，孩子找出负责关窗的两行。保留每行开头的空格。</p>
+<pre><code>import pygame
+
+WINDOW_SIZE = (1280, 720)
+
+
+def main():
+    pygame.init()
+    screen = pygame.display.set_mode(WINDOW_SIZE)
+    pygame.display.set_caption("Neon Duo | 00")
+    clock = pygame.time.Clock()
+    running = True
+
+    while running:
+        clock.tick(60)
+
+        # 输入：接收关闭窗口的请求
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+
+        # 更新：本关让小球停在窗口中心
+        center = screen.get_rect().center
+
+        # 绘制：先画背景，再画小球
+        screen.fill("purple")
+        pygame.draw.circle(screen, "red", center, 40)
+        pygame.display.flip()
+
+    pygame.quit()
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+<p><b>试跑</b>　画面仍是紫底红球，标题变成 Neon Duo | 00。按 D 时小球留在中央，点关闭按钮能退出。找不到标题时先核对运行的文件名。</p>
+<blockquote>“电脑一秒能画很多张。它怎么知道我们点了关闭？”　等孩子指向 pygame.QUIT，再一起顺着读到 running = False。下一轮循环就会停下来。</blockquote>
+<p>clock.tick(60) 把帧率上限设为每秒约 60 帧。flip() 把这一帧画好的内容显示出来。pygame.quit() 在循环结束后释放资源。</p></section>
+<section><small>15–25 分钟　/　孩子选色</small><h2>3　一次改一个颜色</h2>
+<p>按 ⌘F 搜索 purple，按 Esc 退出搜索。将 <code>screen.fill("purple")</code> 改成下面第一行，保存试跑。只看到背景变深蓝就对了。关窗，再把画红球的整行改成第二行，保存试跑。</p>
+<pre><code>        screen.fill("#071426")
+        pygame.draw.circle(screen, "#22D3E6", center, 40)</code></pre>
+<blockquote>“如果先画球，最后再把整张纸涂蓝，球还看得见吗？”</blockquote>
+<p>让孩子交换这两行的位置，运行后看球消失。再把 fill 放回上面，确认青色小球重新出现。孩子还可以试试把青色换成 <code>"#FFC247"</code>，看完换回来。</p></section>
+<section><small>25–37 分钟　/　交换角色，爸爸打字</small><h2>4　画在小画布上，放大到窗口</h2>
+<blockquote>“窗口像电视，画布像我们手里的画纸。画纸的宽和高各缩小一半，球的半径也减半，再一起放大两倍。你觉得电视上的球会变多大？”</blockquote>
+<p>请孩子读出要找的位置，爸爸完成下面三处改动后一起运行。</p>
+<ol><li>在文件开头 WINDOW_SIZE 那行的下一行新增一行，顶格写。</li></ol>
+<pre><code>LOGICAL_SIZE = (640, 360)</code></pre>
+<p>② 在 pygame.display.set_caption 那行下方新增一行，和 clock 那行对齐，开头四个空格。</p>
+<pre><code>    canvas = pygame.Surface(LOGICAL_SIZE)</code></pre>
+<p>③ 找到 <code>center = screen.get_rect().center</code>，从这行开始一直选到 <code>pygame.display.flip()</code>，包含这两行，整段替换如下。每行代码前有八个空格。下方的 pygame.quit() 留在原处。</p>
+<pre><code>        center = canvas.get_rect().center
+
+        # 绘制：先画背景，再画小球，最后放大显示
+        canvas.fill("#071426")
+        pygame.draw.circle(canvas, "#22D3E6", center, 20)
+        pygame.transform.scale(canvas, WINDOW_SIZE, screen)
+        pygame.display.flip()</code></pre>
+<p><b>试跑</b>　球看起来和上一步一样大。画布中心为 (320, 180)，对应窗口中心 (640, 360)。画布上半径 20，放大后半径 40。scale 的三个参数依次表示从哪里取画、放多大、送到哪里。这里使用固定窗口。</p>
+<p>把键盘交还孩子。只把 <code>center = canvas.get_rect().center</code> 改成 <code>center = (160, 180)</code>。先猜方向再运行。球心应在窗口宽度的四分之一处，高度不变。最后恢复原行，再跑一次。</p></section>
+<section><small>37–45 分钟　/　孩子演示</small><h2>5　爸爸当观众，孩子讲一遍</h2>
+<ul><li>请孩子自己启动 play00.py，展示深蓝背景、中央青球，随后正常关窗。</li>
+<li>请他指着代码讲一帧发生什么。能说出“看有没有点关闭，确定球的位置，画背景和球，放大显示”就可以。</li>
+<li>问“下一次想让球往哪边跑？”把答案写成文件顶部以 <code>#</code> 开头的注释，保存 play00.py，供第 01 关继续练习。</li></ul>
+<details><summary>卡住时，按现象排查</summary>
+<p><b>找不到文件</b>　终端输入 <code>pwd</code> 和 <code>ls</code>，确认当前目录有 play00.py，检查文件名末尾有没有多出 .txt。</p>
+<p><b>IndentationError</b>　找报错行，对照完整代码。while 里面缩进八格，for 里面十二格，if 里面十六格。pygame.quit() 只缩进四格。</p>
+<p><b>黑屏或只剩背景</b>　从上往下找 fill、circle、scale、flip。前两行都画到 canvas，最后才送到 screen。忘记切换中心坐标也会让球跑到画布外。</p>
+<p><b>窗口卡住</b>　点击终端按 Control+C 停止。检查 for event 是否在 while 内，确认没有把 pygame.quit() 放进循环。</p></details></section>
+<section id="answer"><small>爸爸核对用　/　完整参考</small><h2>第 00 关完成版</h2>
+<p><a href="lesson00.py" download>下载 lesson00.py</a>　项目中已附同名文件。在项目根目录直接运行即可。练习文件中的“窗口中心”和“画布中心”注释可以不同。</p>
+<pre>.venv/bin/python tutorial/lesson00.py</pre>
+<pre><code>import pygame
+
+WINDOW_SIZE = (1280, 720)
+LOGICAL_SIZE = (640, 360)
+
+
+def main():
+    pygame.init()
+    screen = pygame.display.set_mode(WINDOW_SIZE)
+    pygame.display.set_caption("Neon Duo | 00")
+    canvas = pygame.Surface(LOGICAL_SIZE)
+    clock = pygame.time.Clock()
+    running = True
+
+    while running:
+        clock.tick(60)
+
+        # 输入：接收关闭窗口的请求
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+
+        # 更新：本关让小球停在画布中心
+        center = canvas.get_rect().center
+
+        # 绘制：先画背景，再画小球，最后放大显示
+        canvas.fill("#071426")
+        pygame.draw.circle(canvas, "#22D3E6", center, 20)
+        pygame.transform.scale(canvas, WINDOW_SIZE, screen)
+        pygame.display.flip()
+
+    pygame.quit()
+
+
+if __name__ == "__main__":
+    main()</code></pre><a href="index.html#mission-map">回到共同教程，勾选第 00 关 →</a></section>
+<p><a href="lesson01.html">下一课 · 第 01 关　让角色跑起来 →</a></p>
+</main></html>

@@ -1145,6 +1145,15 @@ body::after {
   margin: 0.45rem 0 0.7rem;
 }
 
+/* clamp the paragraph itself: clamping the wrapper lets a third line peek out below the ellipsis */
+.post-entry .entry-content p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+}
+
 .entry-footer {
   color: var(--accent-2);
 }

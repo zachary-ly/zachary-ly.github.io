@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 01 关 · 让角色跑起来｜爸爸实操课</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#eaf8ff;font:17px/1.85 "PingFang SC",system-ui,sans-serif}
+main{width:min(900px,92%);margin:auto;padding-bottom:60px}
+nav,header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+nav{padding:18px 0;border-bottom:1px solid #29465f}
+a,b,summary{color:#22d3e6}summary{cursor:pointer}
+header{padding:36px 0}header div{flex:1 1 320px}
+figure{margin:0;flex:1 1 270px;text-align:center;font-size:14px;color:#afc9dc}
+svg{display:block;width:100%;border:1px solid #42617b;margin-bottom:8px}
+h1,h2{line-height:1.35;margin:12px 0}h1{font-size:clamp(32px,5vw,46px)}
+small{color:#ffc247;font:700 15px monospace}
+section{border-top:1px solid #29465f;padding:30px 0}
+blockquote{margin:16px 0;padding:12px 18px;background:#102a46;border-left:4px solid #ffc247}
+pre{background:#030b14;padding:16px;overflow:auto;line-height:1.55;font-size:15px;border:1px solid #29465f}
+code{font-family:Menlo,Consolas,monospace;overflow-wrap:anywhere}
+li{margin-bottom:10px}ol{padding-left:1.5em}
+@media print{body,pre,blockquote{color:black;background:white}a,b,summary,small{color:#13496c}pre{white-space:pre-wrap}h2{break-after:avoid}nav{display:none}}
+</style>
+<main>
+<nav><a href="lesson00.html#answer">← 第 00 关完成版</a><a href="dad-guide.html#mission-briefs">爸爸手册</a><a href="#answer">核对完整代码 ↓</a></nav>
+<header><div><small>第 01 关　/　父子实操课　60 分钟</small>
+<h1>让角色跑起来</h1>
+今天你们要交给角色三个本领。听懂 A 和 D，换个帧率也跑得一样快，到了画布边缘就停下。最后让孩子当一次测试员，专门找爸爸代码里的问题。</div>
+<figure><svg viewBox="0 0 640 360" role="img" aria-label="青色角色从左侧起跑，左右箭头标出按键方向"><rect width="640" height="360" fill="#071426"/><rect x="80" y="260" width="28" height="48" fill="#22D3E6"/><path d="M68 284H8l12 -12M8 284l12 12M120 284H612l-12 -12M612 284l-12 12" fill="none" stroke="#ffc247" stroke-width="3"/><g fill="#eaf8ff" font-size="24"><text x="26" y="260">A</text><text x="146" y="260">D</text><text x="80" y="235">(80, 260)</text></g></svg>起点示意 · 箭头和文字只用于讲解</figure></header>
+<section><small>课前　/　爸爸先试一次</small><h2>认清起点和终点</h2>
+<p>在 VS Code 打开 pygamedemo 文件夹，选择“终端 → 新建终端”。依次运行下列命令。每看到一个游戏窗口，先观察，再点红色关闭按钮，等终端可以输入后继续。</p>
+<pre>cd /Volumes/data/code/python/pygame/pygamedemo
+.venv/bin/python tutorial/lesson00.py
+.venv/bin/python tutorial/lesson01.py</pre>
+<p>第一份是中央青球。第二份是靠近左下角的青色矩形。点一下游戏窗口，按住 D，再松开，换按 A。若缺少 pygame，按<a href="lesson00.html">上一课的课前准备</a>安装。今天继续使用 640×360 画布和两倍显示。</p></section>
+<section><small>00–05 分钟　/　孩子导航，爸爸操作</small><h2>1　把上一关另存为 play01.py</h2>
+<ol><li>打开根目录的 play00.py。若没有练习文件，或上次做了其他实验，打开 <a href="lesson00.py">tutorial/lesson00.py</a> 作为起点。</li>
+<li>按 ⇧⌘S，选项目根目录，保存为 <code>play01.py</code>，与 main.py 同级。已有同名文件就先核对进度，避免覆盖。确认编辑器标签是 play01.py。</li>
+<li>按 ⌘F 找到 <code>Neon Duo | 00</code>，按 Esc，把引号里的 00 改为 01。按 ⌘S，再到终端运行下面这行。</li></ol>
+<pre>.venv/bin/python play01.py</pre>
+<p><b>检查</b>　标题末尾是 01，球还在中央。接下来每次“试跑”都按这个顺序操作。保存 → 点击终端 → 按 ↑ 确认命令是 play01.py → 回车 → 点游戏窗口测试 → 关窗。</p></section>
+<section><small>05–15 分钟　/　爸爸打字，孩子预测</small><h2>2　给小球换一个矩形身体</h2>
+<blockquote>“把屏幕左上角当成出发点，往右走 80 格，再往下走 260 格。你用手指一下，角色大概站在哪里？”</blockquote>
+<p>① 找 <code>def main():</code>。在它上面、LOGICAL_SIZE 下面插入整段。class 和 def main 都顶格写，中间留空行。</p>
+<pre><code>class Player:
+    def __init__(self):
+        self.rect = pygame.Rect(80, 260, 28, 48)
+        self.x = float(self.rect.x)
+        self.speed = 150
+
+    def draw(self, target):
+        pygame.draw.rect(target, "#22D3E6", self.rect)</code></pre>
+<p>把 Player 想成角色设计图。创建角色时，__init__ 记住它的起点、尺寸和速度。self 指这个角色自己。Rect 的四个数依次是左边的 x、顶部的 y、宽和高。draw 负责把它画到指定画布。</p>
+<p>② 在 main 里，紧接 <code>clock = pygame.time.Clock()</code> 下方插入一行，和 running 对齐，留四个空格。这样开局只创建一次角色。</p>
+<pre><code>    player = Player()</code></pre>
+<p>③ 从包含“# 更新”的注释开始，选到 <code>pygame.draw.circle(...)</code> 那一行末尾，整段替换成下面两行。保留后面的 scale 和 flip。</p>
+<pre><code>        canvas.fill("#071426")
+        player.draw(canvas)</code></pre>
+<p><b>试跑</b>　球消失，左下方出现静止的青色矩形。请孩子算算脚底在哪。260 + 48 = 308，下一关会把这里当成地面。</p></section>
+<section><small>15–25 分钟　/　孩子发指令</small><h2>3　先让按键控制方向</h2>
+<p>① 找到 Player 里的 <code>def draw(self, target):</code>，在它上面插入下面的方法。两个 def 左边对齐。这里暂时让角色每帧走 3 格。</p>
+<pre><code>    def update(self):
+        keys = pygame.key.get_pressed()
+        direction = keys[pygame.K_d] - keys[pygame.K_a]
+        self.x += direction * 3
+        self.rect.x = round(self.x)</code></pre>
+<p>② 回到 main 的循环，在 <code>canvas.fill("#071426")</code> 正上方加入一行，开头八个空格。让它和 fill 对齐，放在处理事件的 for 循环外。</p>
+<pre><code>        player.update()</code></pre>
+<blockquote>“按下算 1，松开算 0。右手的 D 减去左手的 A，如果两只手一起按，答案是多少？”</blockquote>
+<p><b>试跑</b>　先短按 D，方向是 1，向右。单按 A 得到 −1，向左。两键同按或都松开得 0，停下。此时还没有围墙，跑出画面就反向走或关窗重开。</p>
+<p>现在交换键盘。爸爸说“我发现一个问题。如果每帧走 3 格，一秒画 60 帧就走 180 格。换成 30 帧会怎样？”让孩子先算出 90，再动手试。</p></section>
+<section><small>25–40 分钟　/　孩子操作，爸爸计时</small><h2>4　把每帧走几格换成每秒走几格</h2>
+<p>先让孩子把 <code>clock.tick(60)</code> 改成 <code>clock.tick(30)</code>，试跑。每次从起点按住 D 两秒，和刚才相比，速度约减半。现在做四处修改，全部改完再运行。</p>
+<ol><li>把 while 下方原来的 tick 那一行替换为下方代码。只保留一次 tick。它返回距离上一次计时经过的毫秒数，除以 1000 就得到秒数 dt。</li></ol>
+<pre><code>        dt = clock.tick(60) / 1000</code></pre>
+<p>② 在 Player 里，把 <code>def update(self):</code> 改为下面这行，让它接收时间。</p>
+<pre><code>    def update(self, dt):</code></pre>
+<p>③ 在这个方法里，找到 <code>self.x += direction * 3</code>，只替换这一行。保留下方的 round 那行。</p>
+<pre><code>        self.x += direction * self.speed * dt</code></pre>
+<p>④ 在 main 中把 <code>player.update()</code> 改成下面这行，把刚算出的时间传进去。</p>
+<pre><code>        player.update(dt)</code></pre>
+<blockquote>“每秒 150 格，半秒走多少？如果一帧只走 2.5 格，剩下的半格放在哪里？”</blockquote>
+<p>半秒走 75 格。self.x 像记账本，连半格也记下来。self.rect.x 是屏幕上画矩形用的整数。每帧先把位移加到记账本，再用 round 读出最接近的格子。连续两帧走 2.5 格，合起来就走了 5 格。</p>
+<p><b>试跑两次</b>　先用 60，关窗后只把 tick 括号里的 60 改成 30，保存再运行。爸爸计时，孩子每次从起点按 D 约两秒。两次左边缘都应接近 x = 80 + 150 × 2 = 380，略过画布中央。手动计时有误差。最后改回 60，保存。</p></section>
+<section><small>40–50 分钟　/　孩子造两面看不见的墙</small><h2>5　跑到边缘就停</h2>
+<blockquote>“如果把角色左边放到 640，身体还能看见多少？怎样让它的右边刚好贴住墙？”</blockquote>
+<p>画布宽 640，身体宽 28，所以最右边的起笔位置是 612。找到 update 末尾的 <code>self.rect.x = round(self.x)</code>，在它正上方插入两行，与它对齐。</p>
+<pre><code>        max_x = LOGICAL_SIZE[0] - self.rect.width
+        self.x = max(0, min(self.x, max_x))</code></pre>
+<p>LOGICAL_SIZE[0] 取出画布宽度。里面的 min 让超过 612 的数回到 612，外面的 max 让负数回到 0。让孩子把 −5、200、700 代进去，答案依次是 0、200、612。</p>
+<p><b>试跑</b>　按住 A 直到贴左墙，再多按两秒。松开 A，立刻按 D，角色应马上离墙。继续向右跑到尽头，再反向试一次。如果掉头要等，检查限制的是 self.x，且限制发生在 round 之前。</p></section>
+<section><small>50–60 分钟　/　孩子当测试员</small><h2>6　请爸爸故意出一道错题</h2>
+<p>先保存成功版本。爸爸把 <code>self.speed = 150</code> 临时改成 <code>self.speed = 0</code>，让孩子试跑。请他根据“能看到角色，按键却走不动”找出乘法里哪一项变成了零。恢复 150，保存，再做最后检查。</p>
+<ul><li>单按 A、D 能左右走。松手或两键同按时停下。</li><li>左右贴墙时身体完整，反向立即离开。点击关闭按钮能回到终端。</li><li>孩子能解释为什么 30 帧和 60 帧下跑两秒的距离接近，并指出哪行控制速度。</li></ul>
+<details><summary>爸爸排错速查</summary>
+<p><b>始终不动</b>　先点游戏窗口，切到英文输入。检查 player = Player() 在 while 之前，player.update(dt) 在 while 内、for 外。每帧重新创建角色会让位置不断回到 80。</p>
+<p><b>TypeError 提到 dt</b>　对照第 4 步，方法定义和调用需要成对修改。调用时只写 dt，Python 会自动传入 self。</p>
+<p><b>AttributeError 提到 update</b>　检查 update 和 draw 是否都在 Player 内，两个 def 前各有四个空格。</p>
+<p><b>边缘只剩半个身体</b>　检查用的是 640 的逻辑宽度，右侧要减去角色宽度。不要把位置乘两倍，scale 会统一放大。</p></details>
+<p>留下 play01.py。下次从脚底 y = 308 开始，给角色加上跳跃和重力。</p></section>
+<section id="answer"><small>爸爸核对用　/　完整参考</small><h2>第 01 关完成版</h2>
+<p><a href="lesson01.py" download>下载 lesson01.py</a>　项目已附同名文件。在项目根目录运行以下命令，和自己的 play01.py 对照。</p>
+<pre>.venv/bin/python tutorial/lesson01.py</pre>
+<pre><code>import pygame
+
+WINDOW_SIZE = (1280, 720)
+LOGICAL_SIZE = (640, 360)
+
+
+class Player:
+    def __init__(self):
+        self.rect = pygame.Rect(80, 260, 28, 48)
+        self.x = float(self.rect.x)
+        self.speed = 150
+
+    def update(self, dt):
+        keys = pygame.key.get_pressed()
+        direction = keys[pygame.K_d] - keys[pygame.K_a]
+        self.x += direction * self.speed * dt
+        max_x = LOGICAL_SIZE[0] - self.rect.width
+        self.x = max(0, min(self.x, max_x))
+        self.rect.x = round(self.x)
+
+    def draw(self, target):
+        pygame.draw.rect(target, "#22D3E6", self.rect)
+
+
+def main():
+    pygame.init()
+    screen = pygame.display.set_mode(WINDOW_SIZE)
+    pygame.display.set_caption("Neon Duo | 01")
+    canvas = pygame.Surface(LOGICAL_SIZE)
+    clock = pygame.time.Clock()
+    player = Player()
+    running = True
+
+    while running:
+        dt = clock.tick(60) / 1000
+
+        # 输入：接收关闭窗口的请求
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+
+        player.update(dt)
+
+        canvas.fill("#071426")
+        player.draw(canvas)
+        pygame.transform.scale(canvas, WINDOW_SIZE, screen)
+        pygame.display.flip()
+
+    pygame.quit()
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+<a href="index.html#mission-01">回到共同教程，勾选第 01 关 →</a></section>
+<p><a href="lesson02.html">下一课 · 第 02 关　加入重力与角色状态 →</a></p>
+</main></html>

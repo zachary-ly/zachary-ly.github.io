@@ -92,6 +92,14 @@ scripts/sync-rust-lists.sh [课程目录]
 
 脚本会去掉已解压的练习目录（页面只链接 zip），把仅用于 `file://` 预览的 `offline.js` 换成空文件，并在课程首页加一个返回博客的链接。
 
+「霓虹搭档」Pygame 教程同理，放在 `static/learn/neon-duo/`（入口 `/learn/neon-duo/tutorial/`），项目页是 `content/projects/neon-duo/`：
+
+```bash
+scripts/sync-neon-duo.sh [pygamedemo 项目目录]
+```
+
+它只复制教程页面实际链接到的文件（页面、`lessonNN.py`、链接的 zip、引用的素材和 `game.mp4`），保持原目录结构，相对链接不用改。
+
 彩蛋：在任意页面按 ↑↑↓↓←→←→BA。
 
 ## 6. 部署到 GitHub Pages
