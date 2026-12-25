@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旧链去哪了？</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render"><!-- hold the first frame until the player exists, so the page transition can run -->
+</head>
+<body>
+<script>const nativeAudio=window.Audio</script>
+<script src="audio/zh/offline.js"></script>
+<script src="../lib/engine.js"></script>
+<script>window.Audio=nativeAudio</script>
+<!-- <script src="../lib/math.js"></script>  a chapter that uses the maths helpers (number lines, tiles, planes, sorter, ...) -->
+<!-- <script src="../refs.js"></script>  a book that cites works: the sources for cite(); built by scripts/refs.py -->
+<!-- <script src="items.js"></script>  choice questions for mcq(id); built by scripts/items.py from books/<book>/items/chNN.items.json -->
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER={number:1,next:'../ch02/index.html',title:'旧链去哪了？',minutes:3,language:'zh'};
+const mint='#78dfce',gold='#ffb568',white='#fff4de',dim='#aec4c9',ink='#10232d';
+function label(p,s,x,y,size=34,fill=white,anchor='start'){
+return T(p,s,{x,y,size,fill,weight:600,anchor})}
+function box(p,x,y,w,h,fill,stroke='none'){
+mk('rect',{x,y,width:w,height:h,rx:16,fill,stroke,'stroke-width':3},p)}
+function enter(p,x,y,t){
+let g=G(p,{x,y:y+24,o:0});tw(g,{y,o:1},t,.65,out);return g}
+function page(id,title,code,note,t){
+let p=panel(0);label(p,'RUST     /     01      +      '+id,112,109,26,mint)
+label(p,title,108,203,62)
+box(p,110,603,1380,107,'#091921')
+let c=label(p,code,155,673,39,gold);c.setAttribute('font-family','Menlo, monospace')
+label(enter(p,110,775,t),note,0,0,32,dim);return p}
+function node(p,n,t=0){
+let x=n===4?970:560,color=n===4?mint:gold,g=enter(p,x,400,t);
+box(g,-135,-72,270,144,'#17323c',color);box(g,-126,-63,120,126,color)
+label(g,''+n,-66,20,60,ink,'middle');label(g,'next',62,10,31,color,'middle');return g}
+function linkArrow(p,x,end,t=0,color=mint){
+let g=G(p,{x,y:400,o:0});let w=end-x;
+mk('path',{d:'M0 0H'+(w-10),stroke:color,'stroke-width':5},g)
+mk('path',{d:'M'+w+' 0l-22 -13v26Z',fill:color},g);show(g,t,.5);return g}
+function head(p,name='head',t=0,x=212){
+let g=enter(p,x,400,t);label(g,name,0,13,42,white,'middle');return g}
+function tail(p,t=0){node(p,4,t);linkArrow(p,1107,1240,t+.45);label(enter(p,1270,413,t+.75),'Empty',0,0,40,dim)}
+function ask(id,title,q,a,correct,why,hints){
+return [id,title,()=>panel(0),{ask:done=>quiz(SCREEN,[{id:(id==='q1'?'c-':'p-')+id,prompt:[q],build:choice(a.map(s=>[s]),correct,why,hints)}],done,title)}]}
+const BEATS=[
+['intro','旧链去哪了？',m=>{
+let p=page('STACK','把 7 压到 4 上面，再弹一次','push(7)       →       pop()       →       ?','追踪橙色的 7，留意绿色的 4。',m(1))
+head(p);linkArrow(p,320,827,.3);tail(p,.6);label(enter(p,565,333,m(1)),'7 从哪里接入？',0,0,35,gold,'middle')
+}],
+['layout','读懂一条链接',m=>{
+let p=page('LAYOUT','一个节点，两个字段','Link::More(Box<Node>)    |    Link::Empty','Box 让递归结构有固定大小的间接层。',m(2))
+head(p);linkArrow(p,320,827,.6);tail(p,m(1));label(enter(p,904,300,m(1,.6)),'elem',0,0,29,mint,'middle');label(enter(p,1032,527,m(1,2)),'下一条链接',0,0,28,mint,'middle')
+}],
+['borrow','借用的边界',m=>{
+let p=page('BORROW','能改写，就能直接拿走吗？','let old = self.head;     // E0507','&mut self 允许改写，但这里不能直接移出非 Copy 的 Link。',m(2))
+head(p,'self.head');linkArrow(p,365,827);tail(p);label(enter(p,590,323,m(1)),'×  直接移出',0,0,40,'#ff9285','middle')
+}],
+['swap','用空链换出旧链',m=>{
+let p=page('REPLACE','先给 head 留一个合法的值','mem::replace(&mut self.head, Link::Empty)','返回值是原来的 Link，记作 old。堆上的 4 没有搬家。',m(2))
+let h=head(p),a=linkArrow(p,320,827);tail(p);tw(h,{y:280},m(1),.65);let e=enter(p,365,293,m(1));label(e,'→  Empty',0,0,40,dim);head(p,'old',m(1));tw(a,{o:.4},m(1),.3);tw(a,{o:1},m(1,.3),.45)
+}],
+ask('q1','预测下一步','替换刚完成，新节点还没创建。哪一个值拥有装着 4 的 Box？',['self.head','返回的旧链接 old','没有，4 已被释放'],1,'old 是非空链接，里面的 Box 仍然拥有节点 4。',['表头已被写入 Empty。',null,'替换会返回原值。想想谁接住了它。']),
+['push','新节点接管旧链',m=>{
+let p=page('PUSH','把 7 接到旧链前面','Node { elem: 7, next: old }','把新节点装进 Box，再用 Link::More 包装后写入 head。',m(2))
+tail(p);let h=head(p,'head',0,212);tw(h,{y:275},.02,.4)
+let e=label(p,'→  Empty',365,288,40,dim),old=head(p,'old',0,556),a=linkArrow(p,696,827)
+hide(old,m(1),.35);node(p,7,m(1,.35));hide(e,m(2));tw(h,{y:400},m(2),.7);linkArrow(p,320,422,m(2,.6),gold)
+}],
+['pop','后继回到表头',m=>{
+let p=page('POP','拿走 7，留下 4','self.head = node.next;','非空分支返回 Some(7)，剩余链表从 4 开始。',m(3))
+tail(p);let n=node(p,7),h=head(p),a=linkArrow(p,320,422,0,gold),b=linkArrow(p,696,827)
+tw(h,{y:260},m(1),.55);let e=enter(p,355,273,m(1));label(e,'→  Empty',0,0,40,dim);let o=head(p,'old',m(1))
+hide(o,m(2));hide(e,m(2));hide(a,m(2));hide(b,m(2));tw(n,{y:503},m(2),.7);tw(h,{y:400},m(2),.7);linkArrow(p,320,827,m(2,.7));hide(n,m(3));label(enter(p,560,520,m(3,.45)),'Some(7)',0,0,46,gold,'middle')
+}],
+['empty','空栈再弹一次',m=>{
+let p=page('EMPTY','空链接和空返回值有什么区别？','Link::Empty  =>  None','Empty 描述内部链接，None 告诉调用者没有元素。',m(2))
+head(p);let g=G(p);linkArrow(g,320,827);tail(g);hide(g,m(1,-1));label(enter(p,336,413,m(1,-.5)),'→  Empty',0,0,42,mint);label(enter(p,875,413,m(2)),'pop()   →   None',0,0,48,gold)
+}],
+['wrap','复盘所有权',m=>{
+let p=page('RECAP','每次换手，都检查谁拥有旧链','&mut List     →     replace     →     Link','自己画一次箭头，再做下一题。',m(2))
+;['借用栈     可以改写 head','换出旧值     head 留下 Empty','入栈     old → next          出栈     next → head'].forEach((s,i)=>label(enter(p,145,320+i*103,m(i)),s,0,0,42,i===2?gold:mint))
+}],
+ask('final1','出栈推演','从空栈依次 push(2)、push(9)、pop()、push(5)。再弹两次会得到什么？',['9 和 2','5 和 2','5 和 9'],1,'9 在中途已弹出，5 的下一条链接接回了 2。',['最后压入的是 5。',null,'中途那次 pop 已经取走了 9。']),
+['finish','开始练习',()=>panel(0),{ask:finishCard}]
+].map(([id,title,run,extra])=>({id,title,run,...extra}));boot();
+if(location.protocol==='file:')document.getElementById('bHome').href='../index.html';
+</script></body></html>

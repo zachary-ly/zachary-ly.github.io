@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>用链表学 Rust</title>
+<style>
+*{box-sizing:border-box}body{background:#0d202a;color:#fff4de;font:17px/1.75 system-ui;margin:0}main{max-width:1080px;margin:auto;padding:4vw 5%}header,section,article{border-bottom:1px solid #34505a;padding:24px 0}header,small,a{color:#78dfce}header{letter-spacing:3px;font:bold 14px monospace}h1{font-size:clamp(40px,6vw,72px);line-height:1.15;margin:12px 0}h2{font-size:26px;margin:0 0 10px}p{color:#bfd0d4;margin:10px 0 20px}b,code{color:#ffb568}button,.play{display:inline-block;background:#ffb568;color:#10232d;text-decoration:none;font:600 16px system-ui;padding:13px 20px;border:none;border-radius:8px;margin:4px 12px 4px 0;cursor:pointer}button{background:#21434c;color:white}button:hover,.play:hover{background:#78dfce;color:#10232d}#chain{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:21px monospace;margin:24px 0}#chain strong{padding:12px 17px;border-radius:10px;background:#78dfce;color:#10232d;animation:up .35s}#chain strong:first-of-type{background:#ffb568}@keyframes up{from{transform:translateY(-10px);opacity:0}}output{display:block;margin-top:10px;color:#bfd0d4}article{display:grid;grid-template-columns:60px 1fr;gap:10px}article p{margin:0}summary{cursor:pointer;color:#78dfce}details{margin:12px 0}footer{padding:30px 0;font-size:14px}
+</style><main>
+<a class="lw-back" href="/projects/rust-lists/" style="display:inline-block;margin-bottom:14px;font:bold 14px monospace;letter-spacing:2px">← LW NOTES</a>
+<header>RUST &nbsp; / &nbsp; LINKED LISTS &nbsp; · &nbsp; 中文交互课</header>
+<nav><a href="#ch01">01　基础栈</a>　 /　 <a href="#ch02">02　泛型栈与迭代器</a></nav>
+<section id="ch01"><small>第 01 课　／　原书 §2.1–2.6 选讲</small><h1>用链表学 Rust</h1><h2>旧链去哪了？</h2><p>把 7 压到 4 上面，再弹出 7。跟着箭头找出每一步谁拥有 4，弄懂为什么需要 <code>mem::replace</code>。</p>
+<a class="play" href="ch01/index.html">▶　播放第一课</a> <a href="#lab">动手练习 ↓</a><p>普通话约 2 分钟 · 两道预测题 · 播放器 CC 可开关字幕</p></section>
+<section><h2>自己试一遍</h2>按下 push(7)，再连续 pop 三次。哪一次开始返回 None？
+<div id="chain"></div><button onclick="step(7)">push(7)</button><button onclick="step(2)">push(2)</button><button onclick="step()">pop()</button><button onclick="resetStack()">重置</button><output aria-live="polite"></output></section>
+<section id="lab"><h2>在本机写出第一个栈</h2><p>解压练习包，在含有 Cargo.toml 的目录中打开 <code>src/lib.rs</code>。只需 Rust 和 Cargo，无第三方依赖。</p>
+<a href="lab.zip" download>下载 Rust 练习包 ↓</a>
+<ol><li>实现 new 和 pop 的空栈分支，运行 <code>cargo test empty</code>。</li><li>实现 push 和非空 pop，运行 <code>cargo test round_trip</code>，核对 7、4、None。</li><li>运行 <code>cargo test</code>，让三项测试全部通过。再解释为什么 0 与 None 不同。</li></ol>
+<details><summary>提示一 · 为什么出现 E0507？</summary>方法只借用了栈。试着用 std::mem::replace 在取出 head 的同时写回 Link::Empty。思考返回值的类型。</details>
+<details><summary>提示二 · 第二次弹出就丢了 4？</summary>检查新节点的 next 是否保存了旧链，以及弹出时是否把后继交还给 head。避免用 clone 绕开所有权练习。</details>
+</section><section id="ch02"><small>第 02 课　／　原书 §3.1–3.6</small>
+<h2>遍历之后，栈还在吗？</h2>
+<p>同一个 <code>List&lt;String&gt;</code>，三种遍历方式。观察谁拥有字符串、游标怎样前进，以及两个可变引用为什么能同时存在。</p>
+<a class="play" href="ch02/index.html">▶　播放第二课</a><a href="#lab02">动手练习 ↓</a><p>普通话 3 分 42 秒 · 三道预测题 · CC 中文字幕</p>
+<details open><summary>逐步执行 next()</summary>
+<p>选择一种遍历方式，每按一次就前进一步。切换方式会重新创建示例栈。</p>
+<div id="modes"><button>into_iter()</button><button>iter()</button><button>iter_mut()</button></div>
+<div id="view" aria-live="polite"></div>
+<button id="advance">执行 next() →</button><button id="again">重置本轮</button>
+</details>
+<style>
+#modes button[aria-pressed=true],#advance{background:#78dfce;color:#0d202a}
+#view{background:#091921;padding:20px;margin:18px 0;border-radius:12px;line-height:2}
+#view strong{display:inline-block;color:#78dfce;padding:2px 14px;border:1px solid currentColor;border-radius:8px}
+#view .at{background:#ffb568;color:#091921}
+#view small{display:block;color:#bfd0d4;font-size:15px}
+</style>
+<script>
+(()=>{
+const buttons=[...document.querySelectorAll('#modes button')],view=document.querySelector('#view');
+let mode=1,i=0;
+function draw(){
+buttons.forEach((el,j)=>el.setAttribute('aria-pressed',j===mode));
+let vals=['蓝','绿'],result=i===0?'尚未调用':i===3?'None':'Some(' + ['','&','&mut '][mode] + '「'+vals[i-1]+'」)';
+let nodes=vals.map((s,k)=>mode===0&&k<i?'':'<strong class="'+(k===i?'at':'')+'">'+s+(mode===2&&k<i?'!':'')+'</strong> → ').join('');
+view.innerHTML='<small>'+['原栈已经移入迭代器，下面显示剩余部分。','共享借用，表头不变。','每拿到一个可变引用，就调用 push 添加感叹号。'][mode]+'</small>'+(mode?'head':'迭代器内部')+' → '+nodes+'None<small>橙色代表下次要访问的节点。'+(i>=2?'游标已到末尾。':'')+'</small><code>Option&lt;'+['String','&amp;String','&amp;mut String'][mode]+'&gt;</code>　'+result+(mode===2&&i>0&&i<3?'　→ 写入「'+vals[i-1]+'!」':'')
+}
+buttons.forEach((el,j)=>el.onclick=()=>{i=0;mode=j;draw()});
+document.querySelector('#advance').onclick=()=>{i=Math.min(i+1,3);draw()};
+document.querySelector('#again').onclick=()=>{i=0;draw()};draw()
+})()
+</script>
+</section>
+<section id="lab02"><h2>第二课练习 · 自己写迭代器</h2>
+<a download href="lab02.zip">下载第二课 Rust 练习包 ↓</a>
+<p>解压后打开 <code>src/lib.rs</code>，在含 Cargo.toml 的目录运行测试。测试已提供双节点样例，可独立练习。</p>
+<ol><li>实现 peek 和 peek_mut。先运行 <code>cargo test peek_only</code>，再运行 <code>cargo test edit_top</code>。</li>
+<li>实现 pop 和消费迭代器，通过 <code>cargo test take_owned</code>。</li>
+<li>让共享游标只前进、不拆链，通过 <code>cargo test shared</code>。</li>
+<li>保留两个可变引用并分别写入，通过 <code>cargo test exclusive</code>。</li></ol>
+<details><summary>卡在生命周期上？</summary><p>比较 <code>Option&lt;&amp;Node&lt;T&gt;&gt;</code> 和 <code>Option&lt;&amp;mut Node&lt;T&gt;&gt;</code>。共享引用能复制，独占引用不能。思考 take() 应该作用于栈的 head 还是迭代器的 next。</p></details>
+<p>最后用 <code>cargo test</code> 验收五项测试。练习把原书的固有方法 into_iter 改为标准 IntoIterator trait，调用方式不变。</p>
+</section>
+<section><h2>全书学习路线</h2><p>前两课已可播放。以下各阶段链接直达英文原书，后续动画待制作。</p><div id="route"></div></section>
+<footer>依据 <a href="https://rust-unofficial.github.io/too-many-lists/index.html">Learning Rust With Entirely Too Many Linked Lists</a> 编写 · Papermorph</footer>
+<script>
+let stack;function draw(s){document.querySelector('#chain').innerHTML='head → '+stack.map(n=>'<strong>'+n+'</strong> → ').join('')+'Empty';document.querySelector('output').textContent=s}
+function resetStack(){stack=[4];draw('初始栈顶为 4。橙色标出当前栈顶。')}
+function step(n){if(n===undefined){let x=stack.shift();draw('pop() → '+(x===undefined?'None':'Some('+x+')'))}else if(stack.length>=6)draw('演示最多显示六个节点，请先弹出一个。');else{stack.unshift(n);draw('新栈顶是 '+n+'，原来的链成为它的后继。')}}resetStack()
+document.querySelector('#route').innerHTML=[
+['first','基础栈','画出 Box 和 Link 的布局，完成入栈与出栈。接着用循环拆链，避免长链递归析构。'],
+['second','泛型栈','用 Option 简化空链，比较消费元素、共享借用和可变借用三种迭代方式。'],
+['third','持久化栈','让两个版本共享尾部。画出 Rc 引用计数，预测丢弃一个版本会释放哪些节点。'],
+['fourth','安全双端队列','用 Rc 和 RefCell 连接前后节点，找出运行时借用冲突与引用环。'],
+['fifth','不安全队列','为尾指针写出有效性条件，用 Miri 检查入队和出队操作。'],
+['sixth','双端队列进阶','审查 panic 安全、型变、Send 与 Sync，给游标操作补上边界测试。']
+].map(([slug,t,s],i)=>'<article><b>0'+(i+1)+'</b><div><a href="https://rust-unofficial.github.io/too-many-lists/'+slug+'.html">第 '+(i+2)+' 章 · '+t+' ↗</a><p>'+s+'</p></div></article>').join('')
+</script></main></html>

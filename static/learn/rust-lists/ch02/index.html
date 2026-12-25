@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>遍历之后，栈还在吗？</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render"><!-- hold the first frame until the player exists, so the page transition can run -->
+</head>
+<body>
+<script>const nativeAudio=window.Audio</script>
+<script src="audio/zh/offline.js"></script>
+<script src="../lib/engine.js"></script>
+<script>window.Audio=nativeAudio</script>
+<!-- <script src="../lib/math.js"></script>  a chapter that uses the maths helpers (number lines, tiles, planes, sorter, ...) -->
+<!-- <script src="../refs.js"></script>  a book that cites works: the sources for cite(); built by scripts/refs.py -->
+<!-- <script src="items.js"></script>  choice questions for mcq(id); built by scripts/items.py from books/<book>/items/chNN.items.json -->
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER={number:2,title:'遍历之后，栈还在吗？',minutes:4,language:'zh'};
+const mint='#78dfce',gold='#ffb568',white='#fff4de',dim='#aec4c9',ink='#10232d';
+function label(p,s,x,y,size=34,fill=white,anchor='start'){
+return T(p,s,{x,y,size,fill,weight:600,anchor})}
+function box(p,x,y,w,h,fill,stroke='none'){
+mk('rect',{x,y,width:w,height:h,rx:16,fill,stroke,'stroke-width':3},p)}
+function enter(p,x,y,t){
+let g=G(p,{x,y:y+24,o:0});tw(g,{y,o:1},t,.65,out);return g}
+function page(id,title,code,note,t){
+let p=panel(0);label(p,'RUST     /     02      +      '+id,112,109,26,mint)
+label(p,title,108,203,62)
+box(p,110,603,1380,107,'#091921')
+let c=label(p,code,155,673,36,gold);c.setAttribute('font-family','Menlo, monospace')
+label(enter(p,110,775,t),note,0,0,32,dim);return p}
+function linkArrow(p,x,end,t=0,color=mint){
+let g=G(p,{x,y:400,o:0});let w=end-x;
+mk('path',{d:'M0 0H'+(w-10),stroke:color,'stroke-width':5},g)
+mk('path',{d:'M'+w+' 0l-22 -13v26Z',fill:color},g);show(g,t,.5);return g}
+function head(p,name='head',t=0,x=212){
+let g=enter(p,x,400,t);label(g,name,0,13,42,white,'middle');return g}
+function ask(id,title,q,a,correct,why,hints){
+return [id,title,()=>panel(0),{ask:done=>quiz(SCREEN,[{id:(id.startsWith('q')?'c-':'p-')+id,prompt:[q],build:choice(a.map(s=>[s]),correct,why,hints)}],done,title)}]}
+function words(p,x,y,s,t,c=white,z=38){let g=enter(p,x,y,t);label(g,s,0,0,z,c,'middle');return g}
+function row(p,items,times){
+items.forEach((s,i)=>{let g=enter(p,800,310+i*108,times[i]);box(g,-660,-57,1320,89,'#17323c');label(g,s[0],-615,0,36,mint);label(g,'→',-10,0,40,dim);label(g,s[1],90,0,36,gold)})}
+function chain(p,t=0,a='蓝',b='绿',name='head'){
+let h=head(p,name,t),l=linkArrow(p,320,423,t+.2,gold);
+let nodes=[a,b].map((s,i)=>{let x=560+410*i,c=i?mint:gold,g=enter(p,x,400,t+.3+i*.3)
+box(g,-135,-72,270,144,'#17323c',c);box(g,-126,-63,136,126,c)
+let value=label(g,s,-58,16,46,ink,'middle');label(g,'next',73,10,30,c,'middle')
+return {g,value,edge:linkArrow(p,x+137,x+267,t+.6+i*.3,i?mint:gold)}})
+let end=words(p,1325,414,'None',t+1,dim);return {h,l,nodes,end}}
+function cursor(p,m,mut=false){
+let g=words(p,560,300,'next  ↓',.9,white,32)
+;[970,1325].forEach((x,i)=>{tw(g,{x},m(i+1,.45),.85,out)
+})}
+function change(p,c,i,s,t){hide(c.nodes[i].value,t,.3);words(c.nodes[i].g,-58,16,s,t+.3,ink,45)}
+const BEATS=[
+['intro','遍历之后，栈还在吗？',m=>{
+let p=page('LIST<T>','读完两个词，栈还在吗？','List<String>     // 栈顶是「蓝」','拿走 T　　只读 &T　　原地改 &mut T',m(2))
+let c=chain(p,0,'7','4');[0,1].forEach(i=>change(p,c,i,['蓝','绿'][i],m(1,-2+i*.6)))
+words(p,800,550,'一定要 pop() 吗？',m(1),gold)
+}],
+['option','简化链接',m=>{
+let p=page('OPTION','给同一条链换个写法','type Link<T> = Option<Box<Node<T>>>;','Option 表示有无，Box 提供间接层。两者各有分工。',m(2))
+row(p,[['Link::Empty','None'],['Link::More(boxed)','Some(boxed)'],['Box<Node<T>>','仍然拥有堆上的节点']],[m(1),m(1,1.6),m(2)])
+}],
+['take','换出整条链',m=>{
+let p=page('TAKE','take() 取走的是整条链接','let old = self.head.take();','相当于 mem::replace(&mut self.head, None)，没有拆开节点。',m(2))
+let c=chain(p);tw(c.h,{y:265},m(1),.65);words(p,445,279,'→  None',m(1),dim);head(p,'old',m(1))
+}],
+['generic','类型参数 T',m=>{
+let p=page('GENERIC','一份定义，两种栈','struct Node<T> { elem: T, next: Link<T> }','每个栈确定一个 T，同一条链上的节点共用这个类型。',m(2))
+row(p,[['List<T>','Link<T>  →  Node<T>'],['List<String>','蓝   →   绿'],['List<i32>','7    →    4']],[m(1),m(2),m(2,2)])
+}],
+['peek','只借栈顶',m=>{
+let p=page('PEEK','看一眼，表头不动','self.head.as_ref().map(|n| &n.elem)','peek_mut 用 as_mut 取得独占借用，返回 Option<&mut T>。',m(2))
+chain(p);words(p,500,302,'&蓝  ↓',m(1),gold);words(p,800,550,'Option<&Box<Node<T>>>   →   Option<&T>',m(1,2),mint,35)
+}],
+ask('q1','预测栈顶','栈顶是蓝，后面是绿。两次 peek() 的借用都结束后，pop() 取到什么？',['蓝','绿','None'],0,'peek 只读，两个节点都在。pop 才会取走蓝。',[null,'peek 没有移动表头。','查看两次并不会消耗元素。']),
+['consume','IntoIter · 拿走',m=>{
+let p=page('INTO_ITER','栈归迭代器，元素归调用者','let mut it = list.into_iter();','Item = String　·　原变量 list 已移入迭代器。',m(1))
+let c=chain(p,0,'蓝','绿','it 内部');let long=linkArrow(p,320,827,m(1,.6));linkArrow(p,320,1240,m(2,.6),dim)
+;[0,1].forEach(i=>{let t=m(i+1);hide(c.nodes[i].g,t);hide(c.nodes[i].edge,t);words(p,520+430*i,550,'交出「'+(i?'绿':'蓝')+'」',t+.3,i?mint:gold)
+if(!i)hide(c.l,t);else hide(long,t)})
+}],
+['read','Iter · 只读',m=>{
+let p=page('ITER','游标前进，链保持原样','let mut it = list.iter();','Item = &String　·　游标持有 Option<&Node<T>>。',m(3))
+chain(p);cursor(p,m);words(p,515,550,'Some(&蓝)',m(1),gold);words(p,965,550,'Some(&绿)',m(2),mint)
+}],
+['write','IterMut · 原地修改',m=>{
+let p=page('ITER_MUT','借到哪个，就改哪个',"for s in list.iter_mut() { s.push('!'); }",'Item = &mut String　·　借用结束后，栈顶是「蓝!」。',m(3))
+let c=chain(p);cursor(p,m);[0,1].forEach(i=>change(p,c,i,i?'绿!':'蓝!',m(i+1,1)));words(p,800,550,'独占借用，写回原节点',m(1),mint)
+}],
+['split','拆开两个字段',m=>{
+let p=page('BORROW','为什么不会借出两次「蓝」？','self.next.take()     // 取走游标里的 &mut Node<T>','只取走游标里的引用。栈的 head 和节点之间的链接仍然存在。',m(3))
+let a=words(p,800,307,'游标  →  Some(&mut 蓝节点)',0);hide(a,m(1))
+let b=words(p,800,307,'游标  →  None',m(1),dim);hide(b,m(2))
+words(p,800,307,'当前节点',m(2));words(p,530,408,'↙  elem',m(2,.5),gold);words(p,1070,408,'next  ↘',m(2,1.6),mint)
+words(p,500,524,'交出 &mut 蓝',m(2,1),gold);words(p,1100,524,'游标 → &mut 绿节点',m(2,2),mint)
+}],
+ask('q2','预测游标','对这个栈调用 iter_mut()，保留第一次返回的引用，再调用 next() 会怎样？',['又借到蓝','借到绿','一定编译失败'],1,'两个引用指向不同元素。游标已前进，无法再次返回第一个元素。',['游标没有停留在蓝。',null,'第一次返回的引用关联原栈的借用期，不会一直占用迭代器本身。']),
+['wrap','按需求选迭代器',m=>{
+let p=page('RECAP','先决定要不要保留原栈','fn next(&mut self) -> Option<Self::Item>','Item 描述每次交出的值。None 表示这次没有下一个元素。',m(3))
+row(p,[['into_iter(self)','T             拿走'],['iter(&self)','&T          只读'],['iter_mut(&mut self)','&mut T    原地改']],[m(1),m(2),m(2,2)])
+}],
+ask('final1','类型推演','要原地修改 List<String> 的每个词，迭代器的 next() 返回什么？',['Option<String>','Option<&String>','Option<&mut String>'],2,'next 用 Option 表示是否还有元素，里面的独占引用允许原地修改。',['这会拿走字符串。','共享引用不能调用需要可变借用的 push。',null]),
+['finish','开始练习',()=>panel(0),{ask:finishCard}]
+].map(([id,title,run,extra])=>({id,title,run,...extra}));boot();
+if(location.protocol==='file:')document.getElementById('bHome').href='../index.html#ch02';
+</script></body></html>

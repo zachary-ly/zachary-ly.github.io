@@ -82,6 +82,16 @@ pip install fonttools brotli
 python3 scripts/subset-fonts.py
 ```
 
+### 独立页面：用链表学 Rust
+
+交互课程原样放在 `static/learn/rust-lists/`，发布在 `/learn/rust-lists/`，入口是 Projects 里的 `content/projects/rust-lists/`。课程更新后重新同步一次再提交：
+
+```bash
+scripts/sync-rust-lists.sh [课程目录]
+```
+
+脚本会去掉已解压的练习目录（页面只链接 zip），把仅用于 `file://` 预览的 `offline.js` 换成空文件，并在课程首页加一个返回博客的链接。
+
 彩蛋：在任意页面按 ↑↑↓↓←→←→BA。
 
 ## 6. 部署到 GitHub Pages
