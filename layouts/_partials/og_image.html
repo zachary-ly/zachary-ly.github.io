@@ -10,7 +10,7 @@
 {{- if and $base $font }}
 
   {{- /* ---- text ---- */}}
-  {{- $title := .Title | default site.Title | plainify | htmlUnescape }}
+  {{- $title := .Title | default site.Title | htmlUnescape }}
   {{- $eyebrow := "" }}
   {{- $meta := "" }}
   {{- if .IsHome }}
@@ -69,11 +69,11 @@
   {{- end }}
   {{- $px := dict "font" $font }}
   {{- $filters = $filters | append
-      (images.Text (upper site.Title) (merge $px (dict "size" 24 "x" 60 "y" 50 "color" "#ff6a1f")))
-      (images.Text "PRESS START" (merge $px (dict "size" 24 "x" 1140 "y" 50 "color" "#7fe3b2" "alignx" "right")))
-      (images.Text $eyebrow (merge $px (dict "size" 24 "x" 84 "y" 110 "color" "#7fe3b2")))
-      (images.Text $titleText (merge $px (dict "size" $size "x" 66 "y" 166 "color" "#b8461a" "linespacing" 8)))
-      (images.Text $titleText (merge $px (dict "size" $size "x" 60 "y" 160 "color" "#ffd166" "linespacing" 8)))
+      (images.Text (upper site.Title) (merge $px (dict "size" 24 "x" 60 "y" 50 "color" "#e5482f")))
+      (images.Text "PRESS START" (merge $px (dict "size" 24 "x" 1140 "y" 50 "color" "#cdbf9e" "alignx" "right")))
+      (images.Text $eyebrow (merge $px (dict "size" 24 "x" 84 "y" 110 "color" "#cdbf9e")))
+      (images.Text $titleText (merge $px (dict "size" $size "x" 66 "y" 166 "color" "#e5482f" "linespacing" 8)))
+      (images.Text $titleText (merge $px (dict "size" $size "x" 60 "y" 160 "color" "#f2e6cc" "linespacing" 8)))
   }}
   {{- with $metaText }}
     {{- $filters = $filters | append (images.Text . (merge $px (dict "size" 24 "x" 60 "y" 480 "color" "#f7edd3"))) }}

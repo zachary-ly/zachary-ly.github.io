@@ -58,27 +58,27 @@
   --mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
 
   /* fixed palette */
-  --ink: #0b0a12;
-  --orange: #ff6a1f;
-  --gold: #ffd166;
+  --ink: #0c0c0e;
+  --orange: #e5482f;
+  --gold: #e6b94a;
   --mint: #7fe3b2;
   --red: #e5482f;
   --vcr: #7fff8a;
 
   /* pixel frames, generated: transparent corners, ink ring, highlight, fill, shadow */
-  --frame-panel: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230b0a12'/><rect x='2' y='0' width='1' height='1' fill='%230b0a12'/><rect x='3' y='0' width='1' height='1' fill='%230b0a12'/><rect x='4' y='0' width='1' height='1' fill='%230b0a12'/><rect x='0' y='1' width='1' height='1' fill='%230b0a12'/><rect x='1' y='1' width='1' height='1' fill='%234a4775'/><rect x='2' y='1' width='1' height='1' fill='%234a4775'/><rect x='3' y='1' width='1' height='1' fill='%234a4775'/><rect x='4' y='1' width='1' height='1' fill='%2312101f'/><rect x='5' y='1' width='1' height='1' fill='%230b0a12'/><rect x='0' y='2' width='1' height='1' fill='%230b0a12'/><rect x='1' y='2' width='1' height='1' fill='%234a4775'/><rect x='2' y='2' width='1' height='1' fill='%231c1a33'/><rect x='3' y='2' width='1' height='1' fill='%231c1a33'/><rect x='4' y='2' width='1' height='1' fill='%2312101f'/><rect x='5' y='2' width='1' height='1' fill='%230b0a12'/><rect x='0' y='3' width='1' height='1' fill='%230b0a12'/><rect x='1' y='3' width='1' height='1' fill='%234a4775'/><rect x='2' y='3' width='1' height='1' fill='%231c1a33'/><rect x='3' y='3' width='1' height='1' fill='%231c1a33'/><rect x='4' y='3' width='1' height='1' fill='%2312101f'/><rect x='5' y='3' width='1' height='1' fill='%230b0a12'/><rect x='0' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='4' width='1' height='1' fill='%2312101f'/><rect x='2' y='4' width='1' height='1' fill='%2312101f'/><rect x='3' y='4' width='1' height='1' fill='%2312101f'/><rect x='4' y='4' width='1' height='1' fill='%2312101f'/><rect x='5' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='5' width='1' height='1' fill='%230b0a12'/><rect x='2' y='5' width='1' height='1' fill='%230b0a12'/><rect x='3' y='5' width='1' height='1' fill='%230b0a12'/><rect x='4' y='5' width='1' height='1' fill='%230b0a12'/></svg>");
-  --frame-code: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230b0a12'/><rect x='2' y='0' width='1' height='1' fill='%230b0a12'/><rect x='3' y='0' width='1' height='1' fill='%230b0a12'/><rect x='4' y='0' width='1' height='1' fill='%230b0a12'/><rect x='0' y='1' width='1' height='1' fill='%230b0a12'/><rect x='1' y='1' width='1' height='1' fill='%233e3d52'/><rect x='2' y='1' width='1' height='1' fill='%233e3d52'/><rect x='3' y='1' width='1' height='1' fill='%233e3d52'/><rect x='4' y='1' width='1' height='1' fill='%230d0c15'/><rect x='5' y='1' width='1' height='1' fill='%230b0a12'/><rect x='0' y='2' width='1' height='1' fill='%230b0a12'/><rect x='1' y='2' width='1' height='1' fill='%233e3d52'/><rect x='2' y='2' width='1' height='1' fill='%2315141f'/><rect x='3' y='2' width='1' height='1' fill='%2315141f'/><rect x='4' y='2' width='1' height='1' fill='%230d0c15'/><rect x='5' y='2' width='1' height='1' fill='%230b0a12'/><rect x='0' y='3' width='1' height='1' fill='%230b0a12'/><rect x='1' y='3' width='1' height='1' fill='%233e3d52'/><rect x='2' y='3' width='1' height='1' fill='%2315141f'/><rect x='3' y='3' width='1' height='1' fill='%2315141f'/><rect x='4' y='3' width='1' height='1' fill='%230d0c15'/><rect x='5' y='3' width='1' height='1' fill='%230b0a12'/><rect x='0' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='4' width='1' height='1' fill='%230d0c15'/><rect x='2' y='4' width='1' height='1' fill='%230d0c15'/><rect x='3' y='4' width='1' height='1' fill='%230d0c15'/><rect x='4' y='4' width='1' height='1' fill='%230d0c15'/><rect x='5' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='5' width='1' height='1' fill='%230b0a12'/><rect x='2' y='5' width='1' height='1' fill='%230b0a12'/><rect x='3' y='5' width='1' height='1' fill='%230b0a12'/><rect x='4' y='5' width='1' height='1' fill='%230b0a12'/></svg>");
+  --frame-panel: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='1' width='1' height='1' fill='%233a3a44'/><rect x='2' y='1' width='1' height='1' fill='%233a3a44'/><rect x='3' y='1' width='1' height='1' fill='%233a3a44'/><rect x='4' y='1' width='1' height='1' fill='%23151518'/><rect x='5' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='2' width='1' height='1' fill='%233a3a44'/><rect x='2' y='2' width='1' height='1' fill='%231a1a1f'/><rect x='3' y='2' width='1' height='1' fill='%231a1a1f'/><rect x='4' y='2' width='1' height='1' fill='%23151518'/><rect x='5' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='3' width='1' height='1' fill='%233a3a44'/><rect x='2' y='3' width='1' height='1' fill='%231a1a1f'/><rect x='3' y='3' width='1' height='1' fill='%231a1a1f'/><rect x='4' y='3' width='1' height='1' fill='%23151518'/><rect x='5' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='4' width='1' height='1' fill='%23151518'/><rect x='2' y='4' width='1' height='1' fill='%23151518'/><rect x='3' y='4' width='1' height='1' fill='%23151518'/><rect x='4' y='4' width='1' height='1' fill='%23151518'/><rect x='5' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='5' width='1' height='1' fill='%230c0c0e'/></svg>");
+  --frame-code: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='1' width='1' height='1' fill='%233d3d45'/><rect x='2' y='1' width='1' height='1' fill='%233d3d45'/><rect x='3' y='1' width='1' height='1' fill='%233d3d45'/><rect x='4' y='1' width='1' height='1' fill='%230f0f11'/><rect x='5' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='2' width='1' height='1' fill='%233d3d45'/><rect x='2' y='2' width='1' height='1' fill='%23141417'/><rect x='3' y='2' width='1' height='1' fill='%23141417'/><rect x='4' y='2' width='1' height='1' fill='%230f0f11'/><rect x='5' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='3' width='1' height='1' fill='%233d3d45'/><rect x='2' y='3' width='1' height='1' fill='%23141417'/><rect x='3' y='3' width='1' height='1' fill='%23141417'/><rect x='4' y='3' width='1' height='1' fill='%230f0f11'/><rect x='5' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='4' width='1' height='1' fill='%230f0f11'/><rect x='2' y='4' width='1' height='1' fill='%230f0f11'/><rect x='3' y='4' width='1' height='1' fill='%230f0f11'/><rect x='4' y='4' width='1' height='1' fill='%230f0f11'/><rect x='5' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='5' width='1' height='1' fill='%230c0c0e'/></svg>");
   --frame-paper: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%233a2216'/><rect x='2' y='0' width='1' height='1' fill='%233a2216'/><rect x='3' y='0' width='1' height='1' fill='%233a2216'/><rect x='4' y='0' width='1' height='1' fill='%233a2216'/><rect x='0' y='1' width='1' height='1' fill='%233a2216'/><rect x='1' y='1' width='1' height='1' fill='%23fffdf6'/><rect x='2' y='1' width='1' height='1' fill='%23fffdf6'/><rect x='3' y='1' width='1' height='1' fill='%23fffdf6'/><rect x='4' y='1' width='1' height='1' fill='%23d8b277'/><rect x='5' y='1' width='1' height='1' fill='%233a2216'/><rect x='0' y='2' width='1' height='1' fill='%233a2216'/><rect x='1' y='2' width='1' height='1' fill='%23fffdf6'/><rect x='2' y='2' width='1' height='1' fill='%23f7edd3'/><rect x='3' y='2' width='1' height='1' fill='%23f7edd3'/><rect x='4' y='2' width='1' height='1' fill='%23d8b277'/><rect x='5' y='2' width='1' height='1' fill='%233a2216'/><rect x='0' y='3' width='1' height='1' fill='%233a2216'/><rect x='1' y='3' width='1' height='1' fill='%23fffdf6'/><rect x='2' y='3' width='1' height='1' fill='%23f7edd3'/><rect x='3' y='3' width='1' height='1' fill='%23f7edd3'/><rect x='4' y='3' width='1' height='1' fill='%23d8b277'/><rect x='5' y='3' width='1' height='1' fill='%233a2216'/><rect x='0' y='4' width='1' height='1' fill='%233a2216'/><rect x='1' y='4' width='1' height='1' fill='%23d8b277'/><rect x='2' y='4' width='1' height='1' fill='%23d8b277'/><rect x='3' y='4' width='1' height='1' fill='%23d8b277'/><rect x='4' y='4' width='1' height='1' fill='%23d8b277'/><rect x='5' y='4' width='1' height='1' fill='%233a2216'/><rect x='1' y='5' width='1' height='1' fill='%233a2216'/><rect x='2' y='5' width='1' height='1' fill='%233a2216'/><rect x='3' y='5' width='1' height='1' fill='%233a2216'/><rect x='4' y='5' width='1' height='1' fill='%233a2216'/></svg>");
   --frame-sheet: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%233a2216'/><rect x='2' y='0' width='1' height='1' fill='%233a2216'/><rect x='3' y='0' width='1' height='1' fill='%233a2216'/><rect x='4' y='0' width='1' height='1' fill='%233a2216'/><rect x='0' y='1' width='1' height='1' fill='%233a2216'/><rect x='1' y='1' width='1' height='1' fill='%23ffffff'/><rect x='2' y='1' width='1' height='1' fill='%23ffffff'/><rect x='3' y='1' width='1' height='1' fill='%23ffffff'/><rect x='4' y='1' width='1' height='1' fill='%23e3cfa6'/><rect x='5' y='1' width='1' height='1' fill='%233a2216'/><rect x='0' y='2' width='1' height='1' fill='%233a2216'/><rect x='1' y='2' width='1' height='1' fill='%23ffffff'/><rect x='2' y='2' width='1' height='1' fill='%23fffaf0'/><rect x='3' y='2' width='1' height='1' fill='%23fffaf0'/><rect x='4' y='2' width='1' height='1' fill='%23e3cfa6'/><rect x='5' y='2' width='1' height='1' fill='%233a2216'/><rect x='0' y='3' width='1' height='1' fill='%233a2216'/><rect x='1' y='3' width='1' height='1' fill='%23ffffff'/><rect x='2' y='3' width='1' height='1' fill='%23fffaf0'/><rect x='3' y='3' width='1' height='1' fill='%23fffaf0'/><rect x='4' y='3' width='1' height='1' fill='%23e3cfa6'/><rect x='5' y='3' width='1' height='1' fill='%233a2216'/><rect x='0' y='4' width='1' height='1' fill='%233a2216'/><rect x='1' y='4' width='1' height='1' fill='%23e3cfa6'/><rect x='2' y='4' width='1' height='1' fill='%23e3cfa6'/><rect x='3' y='4' width='1' height='1' fill='%23e3cfa6'/><rect x='4' y='4' width='1' height='1' fill='%23e3cfa6'/><rect x='5' y='4' width='1' height='1' fill='%233a2216'/><rect x='1' y='5' width='1' height='1' fill='%233a2216'/><rect x='2' y='5' width='1' height='1' fill='%233a2216'/><rect x='3' y='5' width='1' height='1' fill='%233a2216'/><rect x='4' y='5' width='1' height='1' fill='%233a2216'/></svg>");
-  --frame-orange: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230b0a12'/><rect x='2' y='0' width='1' height='1' fill='%230b0a12'/><rect x='3' y='0' width='1' height='1' fill='%230b0a12'/><rect x='4' y='0' width='1' height='1' fill='%230b0a12'/><rect x='0' y='1' width='1' height='1' fill='%230b0a12'/><rect x='1' y='1' width='1' height='1' fill='%23ffb37a'/><rect x='2' y='1' width='1' height='1' fill='%23ffb37a'/><rect x='3' y='1' width='1' height='1' fill='%23ffb37a'/><rect x='4' y='1' width='1' height='1' fill='%23b8461a'/><rect x='5' y='1' width='1' height='1' fill='%230b0a12'/><rect x='0' y='2' width='1' height='1' fill='%230b0a12'/><rect x='1' y='2' width='1' height='1' fill='%23ffb37a'/><rect x='2' y='2' width='1' height='1' fill='%23ff6a1f'/><rect x='3' y='2' width='1' height='1' fill='%23ff6a1f'/><rect x='4' y='2' width='1' height='1' fill='%23b8461a'/><rect x='5' y='2' width='1' height='1' fill='%230b0a12'/><rect x='0' y='3' width='1' height='1' fill='%230b0a12'/><rect x='1' y='3' width='1' height='1' fill='%23ffb37a'/><rect x='2' y='3' width='1' height='1' fill='%23ff6a1f'/><rect x='3' y='3' width='1' height='1' fill='%23ff6a1f'/><rect x='4' y='3' width='1' height='1' fill='%23b8461a'/><rect x='5' y='3' width='1' height='1' fill='%230b0a12'/><rect x='0' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='4' width='1' height='1' fill='%23b8461a'/><rect x='2' y='4' width='1' height='1' fill='%23b8461a'/><rect x='3' y='4' width='1' height='1' fill='%23b8461a'/><rect x='4' y='4' width='1' height='1' fill='%23b8461a'/><rect x='5' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='5' width='1' height='1' fill='%230b0a12'/><rect x='2' y='5' width='1' height='1' fill='%230b0a12'/><rect x='3' y='5' width='1' height='1' fill='%230b0a12'/><rect x='4' y='5' width='1' height='1' fill='%230b0a12'/></svg>");
-  --frame-gold: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230b0a12'/><rect x='2' y='0' width='1' height='1' fill='%230b0a12'/><rect x='3' y='0' width='1' height='1' fill='%230b0a12'/><rect x='4' y='0' width='1' height='1' fill='%230b0a12'/><rect x='0' y='1' width='1' height='1' fill='%230b0a12'/><rect x='1' y='1' width='1' height='1' fill='%23fff6c8'/><rect x='2' y='1' width='1' height='1' fill='%23fff6c8'/><rect x='3' y='1' width='1' height='1' fill='%23fff6c8'/><rect x='4' y='1' width='1' height='1' fill='%23b9864f'/><rect x='5' y='1' width='1' height='1' fill='%230b0a12'/><rect x='0' y='2' width='1' height='1' fill='%230b0a12'/><rect x='1' y='2' width='1' height='1' fill='%23fff6c8'/><rect x='2' y='2' width='1' height='1' fill='%23ffd166'/><rect x='3' y='2' width='1' height='1' fill='%23ffd166'/><rect x='4' y='2' width='1' height='1' fill='%23b9864f'/><rect x='5' y='2' width='1' height='1' fill='%230b0a12'/><rect x='0' y='3' width='1' height='1' fill='%230b0a12'/><rect x='1' y='3' width='1' height='1' fill='%23fff6c8'/><rect x='2' y='3' width='1' height='1' fill='%23ffd166'/><rect x='3' y='3' width='1' height='1' fill='%23ffd166'/><rect x='4' y='3' width='1' height='1' fill='%23b9864f'/><rect x='5' y='3' width='1' height='1' fill='%230b0a12'/><rect x='0' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='4' width='1' height='1' fill='%23b9864f'/><rect x='2' y='4' width='1' height='1' fill='%23b9864f'/><rect x='3' y='4' width='1' height='1' fill='%23b9864f'/><rect x='4' y='4' width='1' height='1' fill='%23b9864f'/><rect x='5' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='5' width='1' height='1' fill='%230b0a12'/><rect x='2' y='5' width='1' height='1' fill='%230b0a12'/><rect x='3' y='5' width='1' height='1' fill='%230b0a12'/><rect x='4' y='5' width='1' height='1' fill='%230b0a12'/></svg>");
-  --frame-mint: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230b0a12'/><rect x='2' y='0' width='1' height='1' fill='%230b0a12'/><rect x='3' y='0' width='1' height='1' fill='%230b0a12'/><rect x='4' y='0' width='1' height='1' fill='%230b0a12'/><rect x='0' y='1' width='1' height='1' fill='%230b0a12'/><rect x='1' y='1' width='1' height='1' fill='%23d4fbe8'/><rect x='2' y='1' width='1' height='1' fill='%23d4fbe8'/><rect x='3' y='1' width='1' height='1' fill='%23d4fbe8'/><rect x='4' y='1' width='1' height='1' fill='%232c8c84'/><rect x='5' y='1' width='1' height='1' fill='%230b0a12'/><rect x='0' y='2' width='1' height='1' fill='%230b0a12'/><rect x='1' y='2' width='1' height='1' fill='%23d4fbe8'/><rect x='2' y='2' width='1' height='1' fill='%237fe3b2'/><rect x='3' y='2' width='1' height='1' fill='%237fe3b2'/><rect x='4' y='2' width='1' height='1' fill='%232c8c84'/><rect x='5' y='2' width='1' height='1' fill='%230b0a12'/><rect x='0' y='3' width='1' height='1' fill='%230b0a12'/><rect x='1' y='3' width='1' height='1' fill='%23d4fbe8'/><rect x='2' y='3' width='1' height='1' fill='%237fe3b2'/><rect x='3' y='3' width='1' height='1' fill='%237fe3b2'/><rect x='4' y='3' width='1' height='1' fill='%232c8c84'/><rect x='5' y='3' width='1' height='1' fill='%230b0a12'/><rect x='0' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='4' width='1' height='1' fill='%232c8c84'/><rect x='2' y='4' width='1' height='1' fill='%232c8c84'/><rect x='3' y='4' width='1' height='1' fill='%232c8c84'/><rect x='4' y='4' width='1' height='1' fill='%232c8c84'/><rect x='5' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='5' width='1' height='1' fill='%230b0a12'/><rect x='2' y='5' width='1' height='1' fill='%230b0a12'/><rect x='3' y='5' width='1' height='1' fill='%230b0a12'/><rect x='4' y='5' width='1' height='1' fill='%230b0a12'/></svg>");
-  --frame-blue: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230b0a12'/><rect x='2' y='0' width='1' height='1' fill='%230b0a12'/><rect x='3' y='0' width='1' height='1' fill='%230b0a12'/><rect x='4' y='0' width='1' height='1' fill='%230b0a12'/><rect x='0' y='1' width='1' height='1' fill='%230b0a12'/><rect x='1' y='1' width='1' height='1' fill='%238fb4ff'/><rect x='2' y='1' width='1' height='1' fill='%238fb4ff'/><rect x='3' y='1' width='1' height='1' fill='%238fb4ff'/><rect x='4' y='1' width='1' height='1' fill='%231f418f'/><rect x='5' y='1' width='1' height='1' fill='%230b0a12'/><rect x='0' y='2' width='1' height='1' fill='%230b0a12'/><rect x='1' y='2' width='1' height='1' fill='%238fb4ff'/><rect x='2' y='2' width='1' height='1' fill='%233a6ad4'/><rect x='3' y='2' width='1' height='1' fill='%233a6ad4'/><rect x='4' y='2' width='1' height='1' fill='%231f418f'/><rect x='5' y='2' width='1' height='1' fill='%230b0a12'/><rect x='0' y='3' width='1' height='1' fill='%230b0a12'/><rect x='1' y='3' width='1' height='1' fill='%238fb4ff'/><rect x='2' y='3' width='1' height='1' fill='%233a6ad4'/><rect x='3' y='3' width='1' height='1' fill='%233a6ad4'/><rect x='4' y='3' width='1' height='1' fill='%231f418f'/><rect x='5' y='3' width='1' height='1' fill='%230b0a12'/><rect x='0' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='4' width='1' height='1' fill='%231f418f'/><rect x='2' y='4' width='1' height='1' fill='%231f418f'/><rect x='3' y='4' width='1' height='1' fill='%231f418f'/><rect x='4' y='4' width='1' height='1' fill='%231f418f'/><rect x='5' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='5' width='1' height='1' fill='%230b0a12'/><rect x='2' y='5' width='1' height='1' fill='%230b0a12'/><rect x='3' y='5' width='1' height='1' fill='%230b0a12'/><rect x='4' y='5' width='1' height='1' fill='%230b0a12'/></svg>");
-  --frame-red: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230b0a12'/><rect x='2' y='0' width='1' height='1' fill='%230b0a12'/><rect x='3' y='0' width='1' height='1' fill='%230b0a12'/><rect x='4' y='0' width='1' height='1' fill='%230b0a12'/><rect x='0' y='1' width='1' height='1' fill='%230b0a12'/><rect x='1' y='1' width='1' height='1' fill='%23ff9a86'/><rect x='2' y='1' width='1' height='1' fill='%23ff9a86'/><rect x='3' y='1' width='1' height='1' fill='%23ff9a86'/><rect x='4' y='1' width='1' height='1' fill='%239c2a1a'/><rect x='5' y='1' width='1' height='1' fill='%230b0a12'/><rect x='0' y='2' width='1' height='1' fill='%230b0a12'/><rect x='1' y='2' width='1' height='1' fill='%23ff9a86'/><rect x='2' y='2' width='1' height='1' fill='%23e5482f'/><rect x='3' y='2' width='1' height='1' fill='%23e5482f'/><rect x='4' y='2' width='1' height='1' fill='%239c2a1a'/><rect x='5' y='2' width='1' height='1' fill='%230b0a12'/><rect x='0' y='3' width='1' height='1' fill='%230b0a12'/><rect x='1' y='3' width='1' height='1' fill='%23ff9a86'/><rect x='2' y='3' width='1' height='1' fill='%23e5482f'/><rect x='3' y='3' width='1' height='1' fill='%23e5482f'/><rect x='4' y='3' width='1' height='1' fill='%239c2a1a'/><rect x='5' y='3' width='1' height='1' fill='%230b0a12'/><rect x='0' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='4' width='1' height='1' fill='%239c2a1a'/><rect x='2' y='4' width='1' height='1' fill='%239c2a1a'/><rect x='3' y='4' width='1' height='1' fill='%239c2a1a'/><rect x='4' y='4' width='1' height='1' fill='%239c2a1a'/><rect x='5' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='5' width='1' height='1' fill='%230b0a12'/><rect x='2' y='5' width='1' height='1' fill='%230b0a12'/><rect x='3' y='5' width='1' height='1' fill='%230b0a12'/><rect x='4' y='5' width='1' height='1' fill='%230b0a12'/></svg>");
-  --frame-panel-hot: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%23ff6a1f'/><rect x='2' y='0' width='1' height='1' fill='%23ff6a1f'/><rect x='3' y='0' width='1' height='1' fill='%23ff6a1f'/><rect x='4' y='0' width='1' height='1' fill='%23ff6a1f'/><rect x='0' y='1' width='1' height='1' fill='%23ff6a1f'/><rect x='1' y='1' width='1' height='1' fill='%234a4775'/><rect x='2' y='1' width='1' height='1' fill='%234a4775'/><rect x='3' y='1' width='1' height='1' fill='%234a4775'/><rect x='4' y='1' width='1' height='1' fill='%2312101f'/><rect x='5' y='1' width='1' height='1' fill='%23ff6a1f'/><rect x='0' y='2' width='1' height='1' fill='%23ff6a1f'/><rect x='1' y='2' width='1' height='1' fill='%234a4775'/><rect x='2' y='2' width='1' height='1' fill='%231c1a33'/><rect x='3' y='2' width='1' height='1' fill='%231c1a33'/><rect x='4' y='2' width='1' height='1' fill='%2312101f'/><rect x='5' y='2' width='1' height='1' fill='%23ff6a1f'/><rect x='0' y='3' width='1' height='1' fill='%23ff6a1f'/><rect x='1' y='3' width='1' height='1' fill='%234a4775'/><rect x='2' y='3' width='1' height='1' fill='%231c1a33'/><rect x='3' y='3' width='1' height='1' fill='%231c1a33'/><rect x='4' y='3' width='1' height='1' fill='%2312101f'/><rect x='5' y='3' width='1' height='1' fill='%23ff6a1f'/><rect x='0' y='4' width='1' height='1' fill='%23ff6a1f'/><rect x='1' y='4' width='1' height='1' fill='%2312101f'/><rect x='2' y='4' width='1' height='1' fill='%2312101f'/><rect x='3' y='4' width='1' height='1' fill='%2312101f'/><rect x='4' y='4' width='1' height='1' fill='%2312101f'/><rect x='5' y='4' width='1' height='1' fill='%23ff6a1f'/><rect x='1' y='5' width='1' height='1' fill='%23ff6a1f'/><rect x='2' y='5' width='1' height='1' fill='%23ff6a1f'/><rect x='3' y='5' width='1' height='1' fill='%23ff6a1f'/><rect x='4' y='5' width='1' height='1' fill='%23ff6a1f'/></svg>");
-  --frame-sheet-hot: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%23c2410c'/><rect x='2' y='0' width='1' height='1' fill='%23c2410c'/><rect x='3' y='0' width='1' height='1' fill='%23c2410c'/><rect x='4' y='0' width='1' height='1' fill='%23c2410c'/><rect x='0' y='1' width='1' height='1' fill='%23c2410c'/><rect x='1' y='1' width='1' height='1' fill='%23ffffff'/><rect x='2' y='1' width='1' height='1' fill='%23ffffff'/><rect x='3' y='1' width='1' height='1' fill='%23ffffff'/><rect x='4' y='1' width='1' height='1' fill='%23e3cfa6'/><rect x='5' y='1' width='1' height='1' fill='%23c2410c'/><rect x='0' y='2' width='1' height='1' fill='%23c2410c'/><rect x='1' y='2' width='1' height='1' fill='%23ffffff'/><rect x='2' y='2' width='1' height='1' fill='%23fffaf0'/><rect x='3' y='2' width='1' height='1' fill='%23fffaf0'/><rect x='4' y='2' width='1' height='1' fill='%23e3cfa6'/><rect x='5' y='2' width='1' height='1' fill='%23c2410c'/><rect x='0' y='3' width='1' height='1' fill='%23c2410c'/><rect x='1' y='3' width='1' height='1' fill='%23ffffff'/><rect x='2' y='3' width='1' height='1' fill='%23fffaf0'/><rect x='3' y='3' width='1' height='1' fill='%23fffaf0'/><rect x='4' y='3' width='1' height='1' fill='%23e3cfa6'/><rect x='5' y='3' width='1' height='1' fill='%23c2410c'/><rect x='0' y='4' width='1' height='1' fill='%23c2410c'/><rect x='1' y='4' width='1' height='1' fill='%23e3cfa6'/><rect x='2' y='4' width='1' height='1' fill='%23e3cfa6'/><rect x='3' y='4' width='1' height='1' fill='%23e3cfa6'/><rect x='4' y='4' width='1' height='1' fill='%23e3cfa6'/><rect x='5' y='4' width='1' height='1' fill='%23c2410c'/><rect x='1' y='5' width='1' height='1' fill='%23c2410c'/><rect x='2' y='5' width='1' height='1' fill='%23c2410c'/><rect x='3' y='5' width='1' height='1' fill='%23c2410c'/><rect x='4' y='5' width='1' height='1' fill='%23c2410c'/></svg>");
-  --frame-hud: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230b0a12'/><rect x='2' y='0' width='1' height='1' fill='%230b0a12'/><rect x='3' y='0' width='1' height='1' fill='%230b0a12'/><rect x='4' y='0' width='1' height='1' fill='%230b0a12'/><rect x='0' y='1' width='1' height='1' fill='%230b0a12'/><rect x='1' y='1' width='1' height='1' fill='%232a2845'/><rect x='2' y='1' width='1' height='1' fill='%232a2845'/><rect x='3' y='1' width='1' height='1' fill='%232a2845'/><rect x='4' y='1' width='1' height='1' fill='%230b0a14'/><rect x='5' y='1' width='1' height='1' fill='%230b0a12'/><rect x='0' y='2' width='1' height='1' fill='%230b0a12'/><rect x='1' y='2' width='1' height='1' fill='%232a2845'/><rect x='2' y='2' width='1' height='1' fill='%2312111f'/><rect x='3' y='2' width='1' height='1' fill='%2312111f'/><rect x='4' y='2' width='1' height='1' fill='%230b0a14'/><rect x='5' y='2' width='1' height='1' fill='%230b0a12'/><rect x='0' y='3' width='1' height='1' fill='%230b0a12'/><rect x='1' y='3' width='1' height='1' fill='%232a2845'/><rect x='2' y='3' width='1' height='1' fill='%2312111f'/><rect x='3' y='3' width='1' height='1' fill='%2312111f'/><rect x='4' y='3' width='1' height='1' fill='%230b0a14'/><rect x='5' y='3' width='1' height='1' fill='%230b0a12'/><rect x='0' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='4' width='1' height='1' fill='%230b0a14'/><rect x='2' y='4' width='1' height='1' fill='%230b0a14'/><rect x='3' y='4' width='1' height='1' fill='%230b0a14'/><rect x='4' y='4' width='1' height='1' fill='%230b0a14'/><rect x='5' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='5' width='1' height='1' fill='%230b0a12'/><rect x='2' y='5' width='1' height='1' fill='%230b0a12'/><rect x='3' y='5' width='1' height='1' fill='%230b0a12'/><rect x='4' y='5' width='1' height='1' fill='%230b0a12'/></svg>");
-  --frame-screen: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230b0a12'/><rect x='2' y='0' width='1' height='1' fill='%230b0a12'/><rect x='3' y='0' width='1' height='1' fill='%230b0a12'/><rect x='4' y='0' width='1' height='1' fill='%230b0a12'/><rect x='0' y='1' width='1' height='1' fill='%230b0a12'/><rect x='1' y='1' width='1' height='1' fill='%232c2a4a'/><rect x='2' y='1' width='1' height='1' fill='%232c2a4a'/><rect x='3' y='1' width='1' height='1' fill='%232c2a4a'/><rect x='4' y='1' width='1' height='1' fill='%2308070f'/><rect x='5' y='1' width='1' height='1' fill='%230b0a12'/><rect x='0' y='2' width='1' height='1' fill='%230b0a12'/><rect x='1' y='2' width='1' height='1' fill='%232c2a4a'/><rect x='2' y='2' width='1' height='1' fill='%230f0e1c'/><rect x='3' y='2' width='1' height='1' fill='%230f0e1c'/><rect x='4' y='2' width='1' height='1' fill='%2308070f'/><rect x='5' y='2' width='1' height='1' fill='%230b0a12'/><rect x='0' y='3' width='1' height='1' fill='%230b0a12'/><rect x='1' y='3' width='1' height='1' fill='%232c2a4a'/><rect x='2' y='3' width='1' height='1' fill='%230f0e1c'/><rect x='3' y='3' width='1' height='1' fill='%230f0e1c'/><rect x='4' y='3' width='1' height='1' fill='%2308070f'/><rect x='5' y='3' width='1' height='1' fill='%230b0a12'/><rect x='0' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='4' width='1' height='1' fill='%2308070f'/><rect x='2' y='4' width='1' height='1' fill='%2308070f'/><rect x='3' y='4' width='1' height='1' fill='%2308070f'/><rect x='4' y='4' width='1' height='1' fill='%2308070f'/><rect x='5' y='4' width='1' height='1' fill='%230b0a12'/><rect x='1' y='5' width='1' height='1' fill='%230b0a12'/><rect x='2' y='5' width='1' height='1' fill='%230b0a12'/><rect x='3' y='5' width='1' height='1' fill='%230b0a12'/><rect x='4' y='5' width='1' height='1' fill='%230b0a12'/></svg>");
+  --frame-orange: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='1' width='1' height='1' fill='%23f2806a'/><rect x='2' y='1' width='1' height='1' fill='%23f2806a'/><rect x='3' y='1' width='1' height='1' fill='%23f2806a'/><rect x='4' y='1' width='1' height='1' fill='%23b3361f'/><rect x='5' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='2' width='1' height='1' fill='%23f2806a'/><rect x='2' y='2' width='1' height='1' fill='%23e5482f'/><rect x='3' y='2' width='1' height='1' fill='%23e5482f'/><rect x='4' y='2' width='1' height='1' fill='%23b3361f'/><rect x='5' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='3' width='1' height='1' fill='%23f2806a'/><rect x='2' y='3' width='1' height='1' fill='%23e5482f'/><rect x='3' y='3' width='1' height='1' fill='%23e5482f'/><rect x='4' y='3' width='1' height='1' fill='%23b3361f'/><rect x='5' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='4' width='1' height='1' fill='%23b3361f'/><rect x='2' y='4' width='1' height='1' fill='%23b3361f'/><rect x='3' y='4' width='1' height='1' fill='%23b3361f'/><rect x='4' y='4' width='1' height='1' fill='%23b3361f'/><rect x='5' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='5' width='1' height='1' fill='%230c0c0e'/></svg>");
+  --frame-gold: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='1' width='1' height='1' fill='%23f5dc94'/><rect x='2' y='1' width='1' height='1' fill='%23f5dc94'/><rect x='3' y='1' width='1' height='1' fill='%23f5dc94'/><rect x='4' y='1' width='1' height='1' fill='%23b9864f'/><rect x='5' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='2' width='1' height='1' fill='%23f5dc94'/><rect x='2' y='2' width='1' height='1' fill='%23e6b94a'/><rect x='3' y='2' width='1' height='1' fill='%23e6b94a'/><rect x='4' y='2' width='1' height='1' fill='%23b9864f'/><rect x='5' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='3' width='1' height='1' fill='%23f5dc94'/><rect x='2' y='3' width='1' height='1' fill='%23e6b94a'/><rect x='3' y='3' width='1' height='1' fill='%23e6b94a'/><rect x='4' y='3' width='1' height='1' fill='%23b9864f'/><rect x='5' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='4' width='1' height='1' fill='%23b9864f'/><rect x='2' y='4' width='1' height='1' fill='%23b9864f'/><rect x='3' y='4' width='1' height='1' fill='%23b9864f'/><rect x='4' y='4' width='1' height='1' fill='%23b9864f'/><rect x='5' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='5' width='1' height='1' fill='%230c0c0e'/></svg>");
+  --frame-mint: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='1' width='1' height='1' fill='%23d4fbe8'/><rect x='2' y='1' width='1' height='1' fill='%23d4fbe8'/><rect x='3' y='1' width='1' height='1' fill='%23d4fbe8'/><rect x='4' y='1' width='1' height='1' fill='%238a5a2b'/><rect x='5' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='2' width='1' height='1' fill='%23d4fbe8'/><rect x='2' y='2' width='1' height='1' fill='%237fe3b2'/><rect x='3' y='2' width='1' height='1' fill='%237fe3b2'/><rect x='4' y='2' width='1' height='1' fill='%238a5a2b'/><rect x='5' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='3' width='1' height='1' fill='%23d4fbe8'/><rect x='2' y='3' width='1' height='1' fill='%237fe3b2'/><rect x='3' y='3' width='1' height='1' fill='%237fe3b2'/><rect x='4' y='3' width='1' height='1' fill='%238a5a2b'/><rect x='5' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='4' width='1' height='1' fill='%238a5a2b'/><rect x='2' y='4' width='1' height='1' fill='%238a5a2b'/><rect x='3' y='4' width='1' height='1' fill='%238a5a2b'/><rect x='4' y='4' width='1' height='1' fill='%238a5a2b'/><rect x='5' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='5' width='1' height='1' fill='%230c0c0e'/></svg>");
+  --frame-blue: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='1' width='1' height='1' fill='%238fb4ff'/><rect x='2' y='1' width='1' height='1' fill='%238fb4ff'/><rect x='3' y='1' width='1' height='1' fill='%238fb4ff'/><rect x='4' y='1' width='1' height='1' fill='%231f418f'/><rect x='5' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='2' width='1' height='1' fill='%238fb4ff'/><rect x='2' y='2' width='1' height='1' fill='%233a6ad4'/><rect x='3' y='2' width='1' height='1' fill='%233a6ad4'/><rect x='4' y='2' width='1' height='1' fill='%231f418f'/><rect x='5' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='3' width='1' height='1' fill='%238fb4ff'/><rect x='2' y='3' width='1' height='1' fill='%233a6ad4'/><rect x='3' y='3' width='1' height='1' fill='%233a6ad4'/><rect x='4' y='3' width='1' height='1' fill='%231f418f'/><rect x='5' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='4' width='1' height='1' fill='%231f418f'/><rect x='2' y='4' width='1' height='1' fill='%231f418f'/><rect x='3' y='4' width='1' height='1' fill='%231f418f'/><rect x='4' y='4' width='1' height='1' fill='%231f418f'/><rect x='5' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='5' width='1' height='1' fill='%230c0c0e'/></svg>");
+  --frame-red: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='1' width='1' height='1' fill='%23ff9a86'/><rect x='2' y='1' width='1' height='1' fill='%23ff9a86'/><rect x='3' y='1' width='1' height='1' fill='%23ff9a86'/><rect x='4' y='1' width='1' height='1' fill='%239c2a1a'/><rect x='5' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='2' width='1' height='1' fill='%23ff9a86'/><rect x='2' y='2' width='1' height='1' fill='%23e5482f'/><rect x='3' y='2' width='1' height='1' fill='%23e5482f'/><rect x='4' y='2' width='1' height='1' fill='%239c2a1a'/><rect x='5' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='3' width='1' height='1' fill='%23ff9a86'/><rect x='2' y='3' width='1' height='1' fill='%23e5482f'/><rect x='3' y='3' width='1' height='1' fill='%23e5482f'/><rect x='4' y='3' width='1' height='1' fill='%239c2a1a'/><rect x='5' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='4' width='1' height='1' fill='%239c2a1a'/><rect x='2' y='4' width='1' height='1' fill='%239c2a1a'/><rect x='3' y='4' width='1' height='1' fill='%239c2a1a'/><rect x='4' y='4' width='1' height='1' fill='%239c2a1a'/><rect x='5' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='5' width='1' height='1' fill='%230c0c0e'/></svg>");
+  --frame-panel-hot: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%23e5482f'/><rect x='2' y='0' width='1' height='1' fill='%23e5482f'/><rect x='3' y='0' width='1' height='1' fill='%23e5482f'/><rect x='4' y='0' width='1' height='1' fill='%23e5482f'/><rect x='0' y='1' width='1' height='1' fill='%23e5482f'/><rect x='1' y='1' width='1' height='1' fill='%233a3a44'/><rect x='2' y='1' width='1' height='1' fill='%233a3a44'/><rect x='3' y='1' width='1' height='1' fill='%233a3a44'/><rect x='4' y='1' width='1' height='1' fill='%23151518'/><rect x='5' y='1' width='1' height='1' fill='%23e5482f'/><rect x='0' y='2' width='1' height='1' fill='%23e5482f'/><rect x='1' y='2' width='1' height='1' fill='%233a3a44'/><rect x='2' y='2' width='1' height='1' fill='%231a1a1f'/><rect x='3' y='2' width='1' height='1' fill='%231a1a1f'/><rect x='4' y='2' width='1' height='1' fill='%23151518'/><rect x='5' y='2' width='1' height='1' fill='%23e5482f'/><rect x='0' y='3' width='1' height='1' fill='%23e5482f'/><rect x='1' y='3' width='1' height='1' fill='%233a3a44'/><rect x='2' y='3' width='1' height='1' fill='%231a1a1f'/><rect x='3' y='3' width='1' height='1' fill='%231a1a1f'/><rect x='4' y='3' width='1' height='1' fill='%23151518'/><rect x='5' y='3' width='1' height='1' fill='%23e5482f'/><rect x='0' y='4' width='1' height='1' fill='%23e5482f'/><rect x='1' y='4' width='1' height='1' fill='%23151518'/><rect x='2' y='4' width='1' height='1' fill='%23151518'/><rect x='3' y='4' width='1' height='1' fill='%23151518'/><rect x='4' y='4' width='1' height='1' fill='%23151518'/><rect x='5' y='4' width='1' height='1' fill='%23e5482f'/><rect x='1' y='5' width='1' height='1' fill='%23e5482f'/><rect x='2' y='5' width='1' height='1' fill='%23e5482f'/><rect x='3' y='5' width='1' height='1' fill='%23e5482f'/><rect x='4' y='5' width='1' height='1' fill='%23e5482f'/></svg>");
+  --frame-sheet-hot: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%23c4371f'/><rect x='2' y='0' width='1' height='1' fill='%23c4371f'/><rect x='3' y='0' width='1' height='1' fill='%23c4371f'/><rect x='4' y='0' width='1' height='1' fill='%23c4371f'/><rect x='0' y='1' width='1' height='1' fill='%23c4371f'/><rect x='1' y='1' width='1' height='1' fill='%23ffffff'/><rect x='2' y='1' width='1' height='1' fill='%23ffffff'/><rect x='3' y='1' width='1' height='1' fill='%23ffffff'/><rect x='4' y='1' width='1' height='1' fill='%23e3cfa6'/><rect x='5' y='1' width='1' height='1' fill='%23c4371f'/><rect x='0' y='2' width='1' height='1' fill='%23c4371f'/><rect x='1' y='2' width='1' height='1' fill='%23ffffff'/><rect x='2' y='2' width='1' height='1' fill='%23fffaf0'/><rect x='3' y='2' width='1' height='1' fill='%23fffaf0'/><rect x='4' y='2' width='1' height='1' fill='%23e3cfa6'/><rect x='5' y='2' width='1' height='1' fill='%23c4371f'/><rect x='0' y='3' width='1' height='1' fill='%23c4371f'/><rect x='1' y='3' width='1' height='1' fill='%23ffffff'/><rect x='2' y='3' width='1' height='1' fill='%23fffaf0'/><rect x='3' y='3' width='1' height='1' fill='%23fffaf0'/><rect x='4' y='3' width='1' height='1' fill='%23e3cfa6'/><rect x='5' y='3' width='1' height='1' fill='%23c4371f'/><rect x='0' y='4' width='1' height='1' fill='%23c4371f'/><rect x='1' y='4' width='1' height='1' fill='%23e3cfa6'/><rect x='2' y='4' width='1' height='1' fill='%23e3cfa6'/><rect x='3' y='4' width='1' height='1' fill='%23e3cfa6'/><rect x='4' y='4' width='1' height='1' fill='%23e3cfa6'/><rect x='5' y='4' width='1' height='1' fill='%23c4371f'/><rect x='1' y='5' width='1' height='1' fill='%23c4371f'/><rect x='2' y='5' width='1' height='1' fill='%23c4371f'/><rect x='3' y='5' width='1' height='1' fill='%23c4371f'/><rect x='4' y='5' width='1' height='1' fill='%23c4371f'/></svg>");
+  --frame-hud: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='1' width='1' height='1' fill='%2327272e'/><rect x='2' y='1' width='1' height='1' fill='%2327272e'/><rect x='3' y='1' width='1' height='1' fill='%2327272e'/><rect x='4' y='1' width='1' height='1' fill='%230d0d0f'/><rect x='5' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='2' width='1' height='1' fill='%2327272e'/><rect x='2' y='2' width='1' height='1' fill='%23141416'/><rect x='3' y='2' width='1' height='1' fill='%23141416'/><rect x='4' y='2' width='1' height='1' fill='%230d0d0f'/><rect x='5' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='3' width='1' height='1' fill='%2327272e'/><rect x='2' y='3' width='1' height='1' fill='%23141416'/><rect x='3' y='3' width='1' height='1' fill='%23141416'/><rect x='4' y='3' width='1' height='1' fill='%230d0d0f'/><rect x='5' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='4' width='1' height='1' fill='%230d0d0f'/><rect x='2' y='4' width='1' height='1' fill='%230d0d0f'/><rect x='3' y='4' width='1' height='1' fill='%230d0d0f'/><rect x='4' y='4' width='1' height='1' fill='%230d0d0f'/><rect x='5' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='5' width='1' height='1' fill='%230c0c0e'/></svg>");
+  --frame-screen: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'><rect x='1' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='0' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='1' width='1' height='1' fill='%232a2a31'/><rect x='2' y='1' width='1' height='1' fill='%232a2a31'/><rect x='3' y='1' width='1' height='1' fill='%232a2a31'/><rect x='4' y='1' width='1' height='1' fill='%2309090a'/><rect x='5' y='1' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='2' width='1' height='1' fill='%232a2a31'/><rect x='2' y='2' width='1' height='1' fill='%23111113'/><rect x='3' y='2' width='1' height='1' fill='%23111113'/><rect x='4' y='2' width='1' height='1' fill='%2309090a'/><rect x='5' y='2' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='3' width='1' height='1' fill='%232a2a31'/><rect x='2' y='3' width='1' height='1' fill='%23111113'/><rect x='3' y='3' width='1' height='1' fill='%23111113'/><rect x='4' y='3' width='1' height='1' fill='%2309090a'/><rect x='5' y='3' width='1' height='1' fill='%230c0c0e'/><rect x='0' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='4' width='1' height='1' fill='%2309090a'/><rect x='2' y='4' width='1' height='1' fill='%2309090a'/><rect x='3' y='4' width='1' height='1' fill='%2309090a'/><rect x='4' y='4' width='1' height='1' fill='%2309090a'/><rect x='5' y='4' width='1' height='1' fill='%230c0c0e'/><rect x='1' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='2' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='3' y='5' width='1' height='1' fill='%230c0c0e'/><rect x='4' y='5' width='1' height='1' fill='%230c0c0e'/></svg>");
 
   /* light: cream paper */
   --bg-canvas: #f2e6c9;
@@ -86,20 +86,20 @@
   --star-a: transparent;
   --star-b: transparent;
   --scan: transparent;
-  --text: #1f1c3a;
-  --copy: #2e2a45;
+  --text: #1a1a1f;
+  --copy: #2b2a2e;
   --muted: #6b5a48;
   --line: #3a221633;
   --line-strong: #3a2216;
-  --accent: #c2410c;
-  --accent-2: #2c8c84;
-  --accent-soft: #c2410c14;
-  --accent-border: #c2410c66;
+  --accent: #c4371f;
+  --accent-2: #8a5a2b;
+  --accent-soft: #c4371f14;
+  --accent-border: #c4371f66;
   --surface-tint: #3a22160d;
-  --selection-bg: #ff6a1f;
-  --selection-fg: #0b0a12;
+  --selection-bg: #e5482f;
+  --selection-fg: #0c0c0e;
   --outline-color: #fffaf0;
-  --title-color: #1f1c3a;
+  --title-color: #1a1a1f;
   --frame-card: var(--frame-sheet);
   --frame-card-hot: var(--frame-sheet-hot);
   --frame-nav: var(--frame-sheet);
@@ -115,47 +115,47 @@
   --tertiary: var(--line);
   --content: var(--copy);
   --code-bg: #3a22160f;
-  --code-block-bg: #15141f;
+  --code-block-bg: #141417;
   --border: var(--line);
 }
 
 :root[data-theme="dark"] {
   /* dark: arcade cabinet */
-  --bg-canvas: #0b0a12;
+  --bg-canvas: #0c0c0e;
   --dot: #f7edd30a;
   --star-a: #f7edd38c;
-  --star-b: #ffd16673;
+  --star-b: #e6b94a73;
   --scan: #00000038;
   --text: #f7edd3;
   --copy: #f2e6ccd9;
-  --muted: #a49cb8;
-  --line: #4a477566;
-  --line-strong: #4a4775;
-  --accent: #ff8a4c;
-  --accent-2: #7fe3b2;
-  --accent-soft: #ff6a1f1a;
-  --accent-border: #ff6a1f80;
+  --muted: #a39a88;
+  --line: #3a3a4466;
+  --line-strong: #3a3a44;
+  --accent: #ef5b40;
+  --accent-2: #cdbf9e;
+  --accent-soft: #e5482f1a;
+  --accent-border: #e5482f80;
   --surface-tint: #ffffff08;
-  --outline-color: #0b0a12;
+  --outline-color: #0c0c0e;
   --title-color: #f7edd3;
   --frame-card: var(--frame-panel);
   --frame-card-hot: var(--frame-panel-hot);
   --frame-nav: var(--frame-panel);
   --frame-toc: var(--frame-paper);
-  --toc-text: #1f1c3a;
+  --toc-text: #1a1a1f;
   --shadow: #00000099;
   --year-color: var(--gold);
 
   /* re-map: PaperMod's own :root[data-theme="dark"] block outranks plain :root */
   --theme: var(--bg-canvas);
-  --entry: #1c1a33;
+  --entry: #1a1a1f;
   --primary: var(--text);
   --secondary: var(--muted);
   --tertiary: var(--line);
   --content: var(--copy);
   --border: var(--line);
-  --code-bg: #ff6a1f1f;
-  --code-block-bg: #15141f;
+  --code-bg: #e5482f1f;
+  --code-block-bg: #141417;
 }
 
 @media (max-width: 767px) {
@@ -449,7 +449,7 @@ body::after {
   font-family: var(--pixel);
   font-size: 16px;
   line-height: 1.6;
-  color: #1f1c3a;
+  color: #1a1a1f;
   white-space: nowrap;
   border-style: solid;
   border-width: calc(var(--u) * 2);
@@ -516,7 +516,7 @@ body::after {
 }
 
 :root:not([data-theme="dark"]) .hud {
-  color: #a49cb8;
+  color: #a39a88;
 }
 
 .hud b {
@@ -566,13 +566,13 @@ body::after {
   font-weight: 400;
   font-size: 96px;
   line-height: 1;
-  color: var(--gold);
-  text-shadow: 8px 8px 0 #b8461a, 16px 16px 0 var(--shadow);
+  color: #f2e6cc;
+  text-shadow: 8px 8px 0 var(--orange), 16px 16px 0 var(--shadow);
 }
 
 :root:not([data-theme="dark"]) .hero-title {
   color: var(--orange);
-  text-shadow: 8px 8px 0 #1f1c3a, 16px 16px 0 var(--shadow);
+  text-shadow: 8px 8px 0 #1a1a1f, 16px 16px 0 var(--shadow);
 }
 
 .hero-class {
@@ -602,9 +602,9 @@ body::after {
   margin-top: 1.6rem;
 }
 
-.hero-buttons .px-btn:nth-child(5n + 2) { border-image-source: var(--frame-gold); }
-.hero-buttons .px-btn:nth-child(5n + 3) { border-image-source: var(--frame-mint); }
-.hero-buttons .px-btn:nth-child(5n + 4) { border-image-source: var(--frame-blue); color: #fffaf0; }
+.hero-buttons .px-btn:nth-child(5n + 2) { border-image-source: var(--frame-paper); }
+.hero-buttons .px-btn:nth-child(5n + 3) { border-image-source: var(--frame-panel); color: #f7edd3; }
+.hero-buttons .px-btn:nth-child(5n + 4) { border-image-source: var(--frame-paper); }
 .hero-buttons .px-btn:nth-child(5n + 5) { border-image-source: var(--frame-paper); }
 
 .press-start {
@@ -639,7 +639,7 @@ body::after {
   border-width: calc(var(--u) * 2);
   border-image: var(--frame-screen) 2 fill / calc(var(--u) * 2) stretch;
   background-clip: padding-box;
-  background-image: linear-gradient(180deg, #14122b 0 40%, #2a1f4a 40% 62%, #4a2a55 62% 78%, #7a3a4a 78%);
+  background-image: linear-gradient(180deg, #17171b 0 40%, #2a2226 40% 62%, #4a2c2c 62% 78%, #7a3a32 78%);
 }
 
 /* scanlines on the screen */
@@ -689,7 +689,7 @@ body::after {
   height: 36px;
   z-index: 1;
   background:
-    conic-gradient(#7fe3b2 25%, #2c8c84 0 50%, #7fe3b2 0 75%, #2c8c84 0) 0 0 / 12px 12px repeat-x,
+    conic-gradient(#7fe3b2 25%, #8a5a2b 0 50%, #7fe3b2 0 75%, #8a5a2b 0) 0 0 / 12px 12px repeat-x,
     repeating-linear-gradient(90deg, #6b3f26 0 22px, #3a2216 22px 24px) 0 12px / 100% 12px repeat-x,
     repeating-linear-gradient(90deg, #6b3f26 0 10px, #3a2216 10px 12px, #6b3f26 12px 24px) 0 24px / 100% 12px repeat-x;
   background-color: #3a2216;
@@ -724,9 +724,9 @@ body::after {
   font-family: var(--pixel);
   font-size: 16px;
   line-height: 1.8;
-  color: #7fe3b2;
-  border: 2px solid #2c8c84;
-  background: #7fe3b214;
+  color: #f2e6cc;
+  border: 2px solid #3a3a44;
+  background: #ffffff08;
 }
 
 /* tag ticker */
@@ -736,7 +736,7 @@ body::after {
   padding: 0.25rem 0;
   border-style: solid;
   border-width: calc(var(--u) * 2);
-  border-image: var(--frame-gold) 2 fill / calc(var(--u) * 2) stretch;
+  border-image: var(--frame-orange) 2 fill / calc(var(--u) * 2) stretch;
   image-rendering: pixelated;
   transform: rotate(-1deg);
   filter: drop-shadow(calc(var(--u) * 2) calc(var(--u) * 2) 0 var(--shadow));
@@ -758,15 +758,15 @@ body::after {
 }
 
 .ticker a {
-  color: #1f1c3a;
+  color: #0c0c0e;
 }
 
 .ticker a:hover {
-  color: #c2410c;
+  color: #fffaf0;
 }
 
 .ticker span {
-  color: #b8461a;
+  color: #fff3e0;
 }
 
 /* section heading */
@@ -921,9 +921,9 @@ body::after {
   padding: 0 0.45rem;
   font-family: var(--pixel);
   font-size: 16px;
-  color: #1f1c3a;
+  color: #1a1a1f;
   background: var(--mint);
-  box-shadow: 0 0 0 2px #1f1c3a;
+  box-shadow: 0 0 0 2px #1a1a1f;
 }
 
 .loot-title {
@@ -1016,7 +1016,7 @@ body::after {
   gap: 8px;
   padding: 5px 10px;
   background: var(--ink);
-  border-bottom: 2px solid #4a4775;
+  border-bottom: 2px solid #3a3a44;
   transform: translateY(-100%);
   transition: transform 160ms steps(3);
 }
@@ -1037,8 +1037,8 @@ body::after {
   position: relative;
   flex: 1;
   height: 8px;
-  background: #1c1a33;
-  box-shadow: 0 0 0 2px #0b0a12;
+  background: #1a1a1f;
+  box-shadow: 0 0 0 2px #0c0c0e;
 }
 
 .hp-fill {
@@ -1046,7 +1046,7 @@ body::after {
   inset: 0;
   transform-origin: left center;
   transform: scaleX(0);
-  background: linear-gradient(90deg, var(--red), var(--orange) 40%, var(--gold) 75%, var(--mint));
+  background: linear-gradient(90deg, #b3361f, var(--orange) 55%, var(--gold));
   transition: transform 120ms steps(2);
 }
 
@@ -1055,7 +1055,7 @@ body::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(90deg, transparent 0 10px, #0b0a12 10px 12px);
+  background: repeating-linear-gradient(90deg, transparent 0 10px, #0c0c0e 10px 12px);
 }
 
 /* ---------- post list: framed cards that pop in ---------- */
@@ -1165,7 +1165,7 @@ body::after {
 
 /* pagination */
 .page-footer .pagination a {
-  color: #1f1c3a;
+  color: #1a1a1f;
   border-image-source: var(--frame-gold);
   line-height: 34px;
   padding: 0 1rem;
@@ -1223,7 +1223,7 @@ body::after {
   display: inline-block;
   margin-right: 0.6rem;
   padding: 0 0.3rem;
-  color: #1f1c3a;
+  color: #1a1a1f;
   background: var(--orange);
   box-shadow: 3px 3px 0 var(--shadow);
 }
@@ -1318,7 +1318,7 @@ body::after {
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border-bottom: 2px solid #2a2845;
+  border-bottom: 2px solid #27272e;
 }
 
 .code-bar i {
@@ -1338,7 +1338,7 @@ body::after {
   font-family: var(--pixel);
   font-size: 16px;
   line-height: 1;
-  color: #8a86a8;
+  color: #8f897d;
   text-transform: uppercase;
   -webkit-font-smoothing: none;
 }
@@ -1353,15 +1353,25 @@ body::after {
 }
 
 .post-content pre code {
-  color: #e6e1f0;
+  color: #ece6da;
   font-size: 0.84rem;
   line-height: 1.65;
 }
 
 .post-content .chroma .lnt,
 .post-content .chroma .ln {
-  color: #5d5b8c;
+  color: #5a5a64;
 }
+
+/* warm syntax palette on the charcoal code window: red-orange keywords, gold strings, cream names */
+.post-content .chroma :is(.k, .kd, .kn, .kp, .kr, .kt) { color: #ef5b40; }
+.post-content .chroma :is(.kc, .m, .mi, .mf, .mh, .mo, .il) { color: #f2806a; }
+.post-content .chroma :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss) { color: #e6b94a; }
+.post-content .chroma :is(.nf, .fm, .nc, .nn, .ne) { color: #f7edd3; }
+.post-content .chroma :is(.nb, .bp, .nt, .nd, .na) { color: #e8a87c; }
+.post-content .chroma :is(.c, .c1, .cm, .ch, .cs, .cp, .cpf) { color: #7d776c; font-style: italic; }
+.post-content .chroma :is(.o, .ow, .p) { color: #cdbf9e; }
+.post-content .chroma :is(.n, .nv, .nx, .vc, .vg, .vi) { color: #ece6da; }
 
 .copy-code {
   top: 6px;
@@ -1369,7 +1379,7 @@ body::after {
   padding: 0 0.6rem;
   line-height: 1.6;
   font-size: 16px;
-  color: #1f1c3a;
+  color: #1a1a1f;
   border-image-source: var(--frame-gold);
   opacity: 0.9;
 }
@@ -1435,8 +1445,8 @@ details.toc .inner a:hover {
 /* tags */
 .post-tags a,
 .terms-tags a {
-  color: #1f1c3a;
-  border-image-source: var(--frame-mint);
+  color: #1a1a1f;
+  border-image-source: var(--frame-paper);
   line-height: 28px;
   padding: 0 0.7rem;
   font-size: 0.9rem;
@@ -1447,10 +1457,6 @@ details.toc .inner a:hover {
 .terms-tags a:hover {
   background: none;
   transform: translateY(calc(var(--u) * -1));
-}
-
-.terms-tags a sup {
-  color: #2c8c84;
 }
 
 /* prev / next */
@@ -1537,7 +1543,7 @@ details.toc .inner a:hover {
   padding: 2.6rem var(--gap) 1.6rem;
   font-size: 16px;
   background:
-    conic-gradient(#7fe3b2 25%, #2c8c84 0 50%, #7fe3b2 0 75%, #2c8c84 0) 0 0 / 12px 12px repeat-x,
+    conic-gradient(#7fe3b2 25%, #8a5a2b 0 50%, #7fe3b2 0 75%, #8a5a2b 0) 0 0 / 12px 12px repeat-x,
     repeating-linear-gradient(90deg, #6b3f26 0 22px, #3a2216 22px 24px) 0 12px / 100% 10px no-repeat;
 }
 
@@ -1562,7 +1568,7 @@ details.toc .inner a:hover {
 .top-link {
   z-index: 2;
   border-image-source: var(--frame-orange);
-  color: #1f1c3a;
+  color: #1a1a1f;
   padding: 6px;
 }
 
@@ -1647,7 +1653,7 @@ details.toc .inner a:hover {
   .hero-title,
   .go-title {
     font-size: 60px;
-    text-shadow: 5px 5px 0 #b8461a, 10px 10px 0 var(--shadow);
+    text-shadow: 5px 5px 0 #b3361f, 10px 10px 0 var(--shadow);
   }
 
   .quest-grid {
@@ -1710,8 +1716,8 @@ details.toc .inner a:hover {
   margin-right: 0.9em;
   padding-right: 0.5em;
   text-align: right;
-  color: #5d5b8c;
-  border-right: 2px solid #2a2845;
+  color: #5a5a64;
+  border-right: 2px solid #27272e;
   -webkit-user-select: none;
   user-select: none;
 }
@@ -1777,8 +1783,8 @@ details.toc .inner a:hover {
   font-family: var(--pixel);
   font-size: 48px;
   color: var(--gold);
-  text-shadow: 6px 6px 0 #b8461a;
-  background: repeating-linear-gradient(180deg, #0b0a12cc 0 3px, #0b0a1299 3px 6px);
+  text-shadow: 6px 6px 0 #b3361f;
+  background: repeating-linear-gradient(180deg, #0c0c0ecc 0 3px, #0c0c0e99 3px 6px);
   animation: px-konami 2.4s steps(12) forwards;
   -webkit-font-smoothing: none;
 }
@@ -1823,7 +1829,7 @@ html.konami body::before {
 }
 
 .inventory-head span:last-child {
-  color: #a49cb8;
+  color: #a39a88;
 }
 
 .inventory-grid {
@@ -1840,21 +1846,21 @@ html.konami body::before {
   min-height: 150px;
   padding: 0.8rem 0.8rem 0.9rem;
   color: #f7edd3;
-  background: #1c1a33;
-  box-shadow: inset 3px 3px 0 #4a4775, inset -3px -3px 0 #0b0a12;
+  background: #1a1a1f;
+  box-shadow: inset 3px 3px 0 #3a3a44, inset -3px -3px 0 #0c0c0e;
   transition: transform 80ms steps(1);
 }
 
 a.slot:hover {
   transform: translateY(-3px);
-  box-shadow: inset 3px 3px 0 #ff6a1f, inset -3px -3px 0 #b8461a;
+  box-shadow: inset 3px 3px 0 #e5482f, inset -3px -3px 0 #b3361f;
 }
 
 .slot--empty {
   background:
     repeating-linear-gradient(45deg, transparent 0 6px, #ffffff06 6px 12px),
-    #15141f;
-  box-shadow: inset 3px 3px 0 #0b0a12, inset -3px -3px 0 #2a2845;
+    #141417;
+  box-shadow: inset 3px 3px 0 #0c0c0e, inset -3px -3px 0 #27272e;
 }
 
 .slot-icon {
@@ -1871,7 +1877,7 @@ a.slot:hover {
 .slot-status {
   font-family: var(--pixel);
   font-size: 12px;
-  color: #a49cb8;
+  color: #a39a88;
   -webkit-font-smoothing: none;
 }
 
@@ -1886,7 +1892,7 @@ a.slot:hover {
   flex: 1;
   font-size: 0.82rem;
   line-height: 1.5;
-  color: #a49cb8;
+  color: #a39a88;
 }
 
 .slot-status {
@@ -1894,12 +1900,12 @@ a.slot:hover {
   top: 0.7rem;
   right: 0.7rem;
   padding: 0 0.35rem;
-  color: #1f1c3a;
+  color: #1a1a1f;
   background: var(--gold);
 }
 
 .slot-status--done { background: var(--mint); }
-.slot-status--todo { background: #a49cb8; }
+.slot-status--todo { background: #a39a88; }
 
 /* ---------- about: character profile ---------- */
 
@@ -1941,12 +1947,12 @@ a.slot:hover {
   display: flex;
   gap: 1rem;
   padding-bottom: 0.4rem;
-  border-bottom: 2px dashed #2a2845;
+  border-bottom: 2px dashed #27272e;
 }
 
 .sheet-stats dt {
   width: 5.5em;
-  color: #a49cb8;
+  color: #a39a88;
 }
 
 .sheet-stats dd {
@@ -1981,10 +1987,10 @@ a.slot:hover {
   padding: 0.1rem 0.8rem 0.2rem;
   font-family: var(--pixel);
   font-size: 16px;
-  color: #1f1c3a;
+  color: #1a1a1f;
   border-style: solid;
   border-width: calc(var(--u) * 2);
-  border-image: var(--frame-mint) 2 fill / calc(var(--u) * 2) stretch;
+  border-image: var(--frame-paper) 2 fill / calc(var(--u) * 2) stretch;
   image-rendering: pixelated;
   -webkit-font-smoothing: none;
 }
@@ -2098,7 +2104,7 @@ a.slot:hover {
   font-size: 12px;
   padding: 0 0.3rem;
   color: #fffaf0;
-  background: #2c8c84;
+  background: var(--orange);
 }
 
 /* ---------- search results ---------- */

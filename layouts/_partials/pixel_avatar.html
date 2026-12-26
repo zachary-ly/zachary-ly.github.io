@@ -9,8 +9,8 @@
 {{- $out := false }}
 {{- with resources.Get "images/avatar.png" }}
   {{- $palette := slice
-      "#0b0a12" "#1f1c3a" "#4a4775" "#3a2216" "#6b3f26" "#b9864f" "#d8b277" "#f7edd3"
-      "#fffaf0" "#b8461a" "#ff6a1f" "#ffd166" "#e5482f" "#7fe3b2" "#2c8c84" "#3a6ad4"
+      "#0c0c0e" "#1a1a1f" "#3a3a44" "#3a2216" "#6b3f26" "#b9864f" "#d8b277" "#f7edd3"
+      "#fffaf0" "#b3361f" "#e5482f" "#e6b94a" "#e5482f" "#7fe3b2" "#8a5a2b" "#3a6ad4"
       "#efb455" "#e09a45" "#f6d3a8" "#d9a77c" "#8a5a34" "#2a1a12" }}
   {{- $small := .Resize (printf "%dx%d Box png" $grid $grid) }}
   {{- $small = $small.Filter (images.Dither (dict "colors" $palette "method" "Atkinson" "strength" $strength)) }}

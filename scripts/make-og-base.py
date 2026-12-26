@@ -24,13 +24,13 @@ def hexrgb(h):
     return bytes(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
-INK, PANEL, HI, SH = map(hexrgb, ("#0b0a12", "#1c1a33", "#4a4775", "#12101f"))
-DOT = hexrgb("#262441")
-GOLD, GOLD_HI, GOLD_SH = map(hexrgb, ("#ffd166", "#fff6c8", "#b9864f"))
-MINT, TEAL = hexrgb("#7fe3b2"), hexrgb("#2c8c84")
+INK, PANEL, HI, SH = map(hexrgb, ("#0c0c0e", "#1a1a1f", "#3a3a44", "#151518"))
+DOT = hexrgb("#25252b")
+GOLD, GOLD_HI, GOLD_SH = map(hexrgb, ("#e6b94a", "#f5dc94", "#b9864f"))
+MINT, TEAL = hexrgb("#7fe3b2"), hexrgb("#8a5a2b")
 BRICK, MORTAR = hexrgb("#6b3f26"), hexrgb("#3a2216")
-STAR, STAR_DIM = hexrgb("#f7edd3"), hexrgb("#6d6890")
-ORANGE = hexrgb("#ff6a1f")
+STAR, STAR_DIM = hexrgb("#f7edd3"), hexrgb("#6e6a62")
+ORANGE = hexrgb("#e5482f")
 
 px = [bytearray(INK * W) for _ in range(H)]
 
