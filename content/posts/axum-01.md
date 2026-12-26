@@ -5,7 +5,6 @@ aliases = ["/blog/axum-01/"]
 tags = ["Rust", "axum", "微服务"]
 categories = ["后端工程"]
 draft = false
-AUTHOR = "LW"
 +++
 
 一直想使用 `axum` 完成工作中的一些服务功能，发现版本已经更新到了 `0.8.x` 重新梳理并学习一步一实现一个小的功能

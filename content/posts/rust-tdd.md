@@ -5,7 +5,6 @@ aliases = ["/blog/rust-tdd/"]
 tags = ["Rust", "CLI"]
 categories = ["Rust 基础"]
 draft = false
-AUTHOR = "LW"
 +++
 
 rust zuowei sdlfjskafjlsjfksjflsjfksjf

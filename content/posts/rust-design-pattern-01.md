@@ -4,7 +4,6 @@ date = 2026-07-10T14:29:00+08:00
 tags = ["Rust", "设计模式", "内存管理"]
 categories = ["设计模式"]
 draft = false
-AUTHOR = "LW"
 +++
 
 ## 使用内存处理大量结构化数据 <span class="tag"><span class="ATTACH">ATTACH</span></span> {#使用内存处理大量结构化数据}

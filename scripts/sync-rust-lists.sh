@@ -7,7 +7,7 @@
 # Run again whenever the course gains a chapter, then commit static/learn/.
 set -euo pipefail
 
-SRC="${1:-$HOME/Documents/Codex/2026-12-16/papermorph-users-liwei-agents-skills-papermorph/outputs/rust-lists}"
+SRC="${1:-$(ls -d "$HOME"/Documents/Codex/*/papermorph-*/outputs/rust-lists 2>/dev/null | tail -n 1)}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="$ROOT/static/learn/rust-lists"
 
@@ -29,11 +29,11 @@ done
 python3 -I - "$DEST/index.html" <<'EOF'
 import sys, pathlib
 p = pathlib.Path(sys.argv[1]); s = p.read_text()
-mark = 'class="lw-back"'
+mark = 'class="home-back"'
 if mark not in s:
-    link = ('<a class="lw-back" href="/projects/rust-lists/" '
+    link = ('<a class="home-back" href="/projects/rust-lists/" '
             'style="display:inline-block;margin-bottom:14px;font:bold 14px monospace;letter-spacing:2px">'
-            '← LW NOTES</a>\n')
+            '← OXIDE ARCADE</a>\n')
     assert '<header>' in s, "course index has no <header>"
     s = s.replace('<header>', link + '<header>', 1)
     p.write_text(s)

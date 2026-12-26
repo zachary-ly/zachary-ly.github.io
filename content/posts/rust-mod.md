@@ -5,7 +5,6 @@ aliases = ["/blog/rust-mod/"]
 tags = ["Rust", "设计模式"]
 categories = ["设计模式"]
 draft = false
-AUTHOR = "LW"
 +++
 
 > `工厂方法模式` 是一种创建型设计模式，在父类中提供一个创建对象方法，允许子类

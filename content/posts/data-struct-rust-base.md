@@ -5,7 +5,6 @@ aliases = ["/blog/data-struct-rust-base/"]
 tags = ["Rust", "数据结构"]
 categories = ["数据结构与算法"]
 draft = false
-AUTHOR = "LW"
 +++
 
 ## 线性数据结构 {#线性数据结构}

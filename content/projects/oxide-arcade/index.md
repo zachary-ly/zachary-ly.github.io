@@ -1,8 +1,9 @@
 ---
-title: "LW Notes"
+title: "Oxide Arcade"
 summary: "这个站点本身：基于 Hugo + PaperMod 的个人博客，自定义了像素街机风格的主题。"
 date: 2026-10-01
 weight: 10
+aliases: ["/projects/lvnote/"]
 status: "active"
 stack: ["Hugo", "PaperMod", "CSS"]
 repo: ""

@@ -47,10 +47,10 @@ for f in sorted(files):
 # A way back to the blog, above the tutorial.
 index = dest / "tutorial" / "index.html"
 s = index.read_text(encoding="utf-8")
-if 'class="lw-back"' not in s:
-    link = ('\n<a class="lw-back" href="/projects/neon-duo/" style="display:block;padding:10px 16px;'
+if 'class="home-back"' not in s:
+    link = ('\n<a class="home-back" href="/projects/neon-duo/" style="display:block;padding:10px 16px;'
             'background:#071426;color:#22d3e6;font:bold 13px monospace;letter-spacing:2px;'
-            'text-decoration:none;border-bottom:1px solid #27445f">← LW NOTES</a>')
+            'text-decoration:none;border-bottom:1px solid #27445f">← OXIDE ARCADE</a>')
     s, n = re.subn(r"(<body[^>]*>)", r"\1" + link.replace("\\", "\\\\"), s, count=1)
     assert n == 1, "tutorial index has no <body>"
     index.write_text(s, encoding="utf-8")

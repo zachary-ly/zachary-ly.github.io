@@ -5,7 +5,6 @@ aliases = ["/blog/rust-box/"]
 tags = ["Rust", "内存管理"]
 categories = ["Rust 基础"]
 draft = false
-AUTHOR = "LW"
 +++
 
 `BOX<T>` 是一个用于在堆上分配内存的智能指针，提供对堆内存的所有权管理。

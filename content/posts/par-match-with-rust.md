@@ -5,7 +5,6 @@ aliases = ["/blog/par-match-with-rust/"]
 tags = ["Rust", "数据结构", "算法"]
 categories = ["数据结构与算法"]
 draft = false
-AUTHOR = "LW"
 +++
 
 {{< figure src="/ox-hugo/2025-05-20_10-36-49_screenshot.jpg" >}}

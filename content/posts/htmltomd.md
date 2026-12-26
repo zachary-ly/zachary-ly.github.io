@@ -5,7 +5,6 @@ aliases = ["/blog/htmltomd/"]
 tags = ["TypeScript", "设计模式"]
 categories = ["设计模式"]
 draft = false
-AUTHOR = "LW"
 +++
 
 > 根据 typescript 项目实战一书，整理的的实现一个markdown预览器的实现思路

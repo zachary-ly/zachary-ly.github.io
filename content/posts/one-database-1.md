@@ -5,7 +5,6 @@ aliases = ["/blog/one-database-1/"]
 tags = ["数据库"]
 categories = ["后端工程"]
 draft = false
-AUTHOR = "LW"
 +++
 
 -   设计实现一款怎么样的数据库

@@ -1,7 +1,7 @@
 baseURL: https://fe.rustic.org.cn/
 locale: zh_CN
 defaultContentLanguage: zh
-title: LW Notes
+title: Oxide Arcade
 theme: PaperMod
 pagination:
   pagerSize: 8
@@ -38,7 +38,7 @@ markup:
 params:
   env: production
   description: 技术、工具和写作。
-  author: LW
+  author: OXIDE
   defaultTheme: dark
   disableThemeToggle: false
   DateFormat: "2006.01.02"
@@ -58,11 +58,11 @@ params:
     - posts
   profileMode:
     enabled: true
-    title: Li
+    title: OXIDE
     subtitle: >
       Software Developer Engineer with interests in Backend Systems, Distributed Systems, Microservices, Cloud Infrastructure, and Open Source. Loves clean APIs, containerization, and building scalable systems.
     imageUrl: /avatar.png
-    imageTitle: Liwei avatar
+    imageTitle: OXIDE avatar
     imageWidth: 164
     imageHeight: 164
     buttons:
